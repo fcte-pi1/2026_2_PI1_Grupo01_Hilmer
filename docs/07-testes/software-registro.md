@@ -4227,8 +4227,8 @@ Para conferir se os testes pegam erros, e não só passam, foram feitas alteraç
 | Tarefa | [#482 Completar os testes da PoliticaReenvio pedidos na revisão](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/482) |
 | Origem | Revisão da Ana Carolina no PR [#412](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/pull/412) (*buffer* e reenvio, [#238](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/238)): na prova de mutação dela, 25 de 31 alterações foram detectadas, e 4 comportamentos ficaram sem teste |
 | História de usuário | HU-16 · Estabilização de Conexão ([#46](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/46)); RF16 e RNF05 |
-| Código testado | `src/firmware/lib/comunicacao` (`PoliticaReenvio` e `ControladorEnvio`) na `main` de 26/10/2026 (commit `9612a3b`), com os testes novos da branch `test/482-politica-reenvio` (commit `2a627ec`) |
-| Data da execução | 03/11/2026 |
+| Código testado | `src/firmware/lib/comunicacao` (`PoliticaReenvio` e `ControladorEnvio`) na `main` de 26/10/2026 (commit `9612a3b`), com os testes novos da branch `test/482-politica-reenvio` (commit `2a627ec`); suíte reexecutada na `main` de 21/11/2026 (commit `039368c`), que já tem os testes (PR [#495](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/pull/495)) |
+| Data da execução | 03/11/2026 (reexecução da suíte em 23/11/2026) |
 | Executado por | Eduardo Viana |
 | Tipo de teste | Unitário e de integração, no computador, com o servidor simulado `EnvioSimulado` |
 | Documentação do código | [Comunicação: envio da telemetria ao Supabase, *buffer* e reenvio](../04-projeto-conceitual/firmware.md#comunicacao-envio-da-telemetria-ao-supabase-buffer-e-reenvio) |
@@ -4242,7 +4242,7 @@ O código da `main` já tinha o teto da espera, a faixa `2xx` sem o `300` e a vo
 | Critério da #482 | Como foi atendido | Situação |
 |---|---|:-:|
 | Os 4 casos da revisão em `test/test_reenvio_telemetria`, cada um falhando antes da correção e passando depois | 4 casos novos, um por pedido da revisão (tabela abaixo); cada um falhou com o defeito correspondente e passa com o código da `main` | Aprovado |
-| Suíte nativa e cobertura sem regressão | 801 aprovados (eram 797; os 4 casos novos) e cobertura de `lib/` igual, 98,0% | Aprovado |
+| Suíte nativa e cobertura sem regressão | Os 4 casos novos passam, e a suíte completa não teve falha. Na `main` de 21/11, são 810 aprovados em 44 suítes, e a cobertura de `lib/` no CI é de 96%, acima da meta de 80% | Aprovado |
 
 | Pedido da revisão | Teste | Com o defeito | Com o código da `main` |
 |---|---|---|:-:|
@@ -4329,9 +4329,11 @@ gcovr --root . --filter 'lib/' --object-directory .pio/build/native_cobertura --
 
 | Verificação | Resultado |
 |---|---|
-| Suíte completa (as 42 suítes do `native`) | **801 aprovados, 0 falhas** |
-| Cobertura das linhas de `lib/`, somando todas as suítes | **98,0%** (3824 de 3901), igual à de antes, acima da meta de 80% |
-| `PoliticaReenvio.cpp` e `ControladorEnvio.cpp` | 100% (22 e 109 linhas), como antes |
+| Suíte completa na `main` de 21/11/2026 (as 44 suítes do `native`, reexecução de 23/11) | **810 aprovados, 0 falhas** |
+| Cobertura das linhas de `lib/` no CI da mesma `main` (`native_cobertura` com gcovr) | **96%** (4118 de 4251), acima da meta de 80% |
+| `PoliticaReenvio.cpp` e `ControladorEnvio.cpp` | 100% (22 e 109 linhas), antes e depois dos testes novos |
+
+Em 03/11, os 4 casos novos passaram e a suíte toda passou sem falhas. O total daquele dia não vale mais, porque a remoção do LiDAR ([#504](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/pull/504)) e os módulos que entraram depois mudaram a contagem; por isso a tabela traz a reexecução na `main` atual. A `PoliticaReenvio`, o `ControladorEnvio`, o `EnvioSimulado` e o `test_reenvio_telemetria` não mudaram desde o commit `2a627ec`, então a saída da suíte acima e a prova de mutação abaixo continuam valendo.
 
 Os dois arquivos já tinham 100% de cobertura, e mesmo assim 8 das 26 alterações da prova de mutação passavam despercebidas. A cobertura mostra que a linha rodou; não mostra que algum teste conferiu o resultado dela.
 
@@ -4350,5 +4352,5 @@ As 8 que passavam antes: `300`, `199` e `600` fora da classe certa, qualquer có
 
 #### Pendências desta etapa
 
-- **Wi-Fi real:** as esperas (1 s dobrando até 30 s) continuam provisórias; o teste com a rede caindo de verdade é a [#478](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/478).
+- **Wi-Fi real:** a queda de rede de verdade foi testada na bancada em [Telemetria por Wi-Fi: rede da demonstração, rede reserva e reenvio](integracao/telemetria-wifi-rede-reserva.md) ([#478](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/478), [#491](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/491)). As esperas (1 s dobrando até 30 s) continuam as provisórias.
 - **Log da pausa:** o `envio_pausado` sai com o `motivo` `credenciais_recusadas` também num `3xx`, porque o `ControladorEnvio` não guarda o último código HTTP. Se isso atrapalhar na bancada, dá para guardar o código e pô-lo no log.
