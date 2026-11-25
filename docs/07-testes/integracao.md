@@ -5,36 +5,102 @@
 | 5.1 | [Ensaio Integrado em Protoboard (Energia, Hardware, Firmware e Telemetria Supabase)](integracao/ensaio-integrado-protoboard.md) | 29/10/2026 | 29/10/2026 | Energia, Eletrônica e Software | Elias Oliveira e Cláudio Henrique | Circuito completo energizado em protoboard (sem resistores/capacitores discretos externos), saídas dos 3 reguladores Buck estáveis ($3{,}3\text{ V}$, $5{,}0\text{ V}$ e $6{,}0\text{ V}$), operação da ESP32 DevKit V1, driver DRV8833, motores N20, sensores VL53L0X/MPU6050 e envio de telemetria via Wi-Fi para as Edge Functions do Supabase | Circuito 100% energizado e aferido com multímetro; leitura em tempo real dos sensores ToF no firmware; driver acionando o motor esquerdo (motor direito e os dois motores juntos pendentes na #483); conexão Wi-Fi e chamadas HTTPS (`POST /corridas` $\rightarrow$ `201` e `POST /telemetria` $\rightarrow$ `200`) gravando lotes diretamente na tabela `public.telemetria` do Supabase | S | — | Detalhamento completo, plano de ligação, aferição com multímetro, foto e vídeos em [7.5.1 Ensaio Integrado em Protoboard](integracao/ensaio-integrado-protoboard.md) |
 | 5.2 | [Telemetria por Wi-Fi: rede da demonstração, rede reserva e reenvio](integracao/telemetria-wifi-rede-reserva.md) | 10/11/2026 | 10/11/2026 | Software | Cláudio Henrique | Rede principal e reserva em 2,4 GHz definidas e testadas; troca automática entre elas; com o Wi-Fi caindo ou sem rede, a telemetria fica no buffer (600 amostras) e chega toda ao banco ao reconectar, sem perda e sem duplicata; com o buffer cheio, as amostras mais antigas são descartadas | Principal: hotspot Android; reserva: iPhone. Troca para a reserva em 11 s e de volta à principal em 12 s; queda real de 39 s com 239 amostras gravadas sem perda e sem duplicata; corrida inteira sem rede (600 amostras) enviada em 6 s; com 650 amostras, as 50 mais antigas descartadas. Contagens conferidas no banco | S | — | Ensaio em bancada numa ESP32-S3 avulsa. Detalhes, varredura das redes do laboratório e conferência no banco em [7.5.2](integracao/telemetria-wifi-rede-reserva.md) |
 | 5.3 | [Integração de Energia na PCB Física, Segurança Elétrica e Alimentação do Sistema](energia/integracao-pcb-alimentacao.md) | 17/11/2026 | 19/11/2026 | Energia, Eletrônica e Software | Elias, Cláudio, Bruno, Aline, Ana Carolina e Paulo | PCB física soldada (3× Bucks MP1584EN, MPU6050, DRV8833, soquete removível para ESP32 DevKit V1, chicote XT60 e conectores de 6 pinos) sem curtos entre barramentos; polaridade e chave geral validadas com checklist; LiPo 2S alimentando ESP32 (via `VIN` sem USB), sensores, driver e motores com tensões estáveis | PCB soldada e validada sem curtos entre barramentos; ESP32 DevKit V1 montada em dois barramentos fêmea removíveis; chicote XT60 polarizado e chave geral conferidos com checklist pré-corrida; sistema alimentado pela LiPo 2S sem cabo USB com saídas estáveis em **3,3 V**, **5,1 V** e **6,6 V** (folga positiva para os motores, pequenas variações dentro do esperado). Sem LM2596/BMS/PPTC e INA226 desconectado | S | — | Issues `#212`, `#537` e `#103`. Detalhamento completo, checklist pré-corrida e espaço para evidências em [7.2.2 Integração de Energia na PCB e Sistema](energia/integracao-pcb-alimentacao.md) |
-| 5.4 | [Corrida autônoma no labirinto 4×4 com o sistema completo](corrida-completa.md) | 21/11/2026 | 23/11/2026 | Software, Eletrônica, Energia e Estrutura | Cláudio Henrique | O robô sai da célula de largada, descobre as paredes e chega ao canto oposto sem intervenção, dentro de 10 minutos; ao esgotar o tempo, a corrida é encerrada como não concluída | Corridas concluídas nos dois desenhos de labirinto, em 21,8 s a 22,9 s no primeiro e 31,2 s no segundo; corridas que passaram de 10 minutos foram registradas como não concluídas | S | — | Issue `#185`. As conclusões vieram após tentativas de ajuste; ainda não há série de repetições com o firmware final |
-| 5.5 | [Ponta a ponta: robô, banco de dados e dashboard](corrida-completa.md#teste-ponta-a-ponta-esp32-ate-o-dashboard-232) | 21/11/2026 | 23/11/2026 | Software | Cláudio Henrique | A largada é dada pelo dashboard; telemetria, logs e mapa aparecem ao vivo durante a corrida; ao final, a corrida fica no histórico com tempo, velocidade média, bateria e situação | Largada pelo botão INICIAR sem tocar no robô; dados ao vivo no painel; corridas gravadas no histórico com os campos esperados | S | — | Issue `#232` |
-| 5.6 | [Mapeamento de um labirinto com becos e entradas laterais](corrida-completa.md#completude-do-labirinto-mapa-descoberto-pelo-robo) | 21/11/2026 | 23/11/2026 | Software e Eletrônica | Cláudio Henrique | O mapa é montado durante a corrida, com paredes e aberturas, e exibido no dashboard junto com o trajeto | No segundo desenho, o mapa se completou até o objetivo, com as entradas laterais e o beco sem saída registrados | S | — | Exigiu ajustar o limiar de abertura lateral para 190 mm |
-| 5.7 | [Integração dos motores de tração (DRV8833, N20 e operação autônoma)](integracao/integracao-motores.md) | 19/11/2026 | 23/11/2026 | Energia, Eletrônica, Estrutura e Software | Paulo Melo | Acionamento simultâneo dos dois N20 pelo `DRV8833` na `ESP32 DevKit V1` com LiPo 2S ($V_M = 6{,}0\text{ V}$ / $6{,}6\text{ V}$ na PCB), realizando avanço reto, giro no eixo e freio ativo sem *brownout* (`#483`) | Os dois N20 operaram juntos no robô autônomo (sem USB) em avanço reto, giro contínuo no eixo e parada limpa (PWM $20\text{ kHz}$, zona morta $60\%$, limite $80\%$). Na `main`, concluiu corridas 4×4 ($21{,}8\text{ s}$–$31{,}2\text{ s}$) | S | — | Fecha `#483` da `5.1`. Resumo abaixo; detalhes em [7.5.3](integracao/integracao-motores.md) |
+| 5.4 | [Corrida autônoma no labirinto 4×4 com o sistema completo](#54-corrida-autonoma-no-labirinto-44) | 21/11/2026 | 23/11/2026 | Software, Eletrônica, Energia e Estrutura | Cláudio Henrique | Com o robô na célula oficial de largada, sem nenhum toque depois da largada: explorar o labirinto, detectar as paredes, chegar ao canto oposto em até 10 minutos e parar no centro da célula do objetivo. Ao passar de 10 minutos, encerrar a corrida como não concluída | Corridas concluídas nos dois desenhos de labirinto 4×4: tentativas 56, 57, 60, 61 e 64 no primeiro desenho, de 21,8 s a 22,9 s, e tentativa 68 no segundo, com becos e entradas laterais, em 31,2 s. As tentativas 47 (10:00,541) e 66 (10:00,608) passaram do limite e foram encerradas como "Não concluída". Todas aparecem no histórico do dashboard com "Desafio cumprido: SIM" ou "NÃO" | S | — | Issue `#185`. As conclusões vieram depois de ajustes no firmware (detalhes em 5.4 abaixo); ainda não há série de repetições seguidas com o firmware final |
+| 5.5 | [Ponta a ponta: robô, Edge Functions, banco e dashboard](#55-ponta-a-ponta-robo-banco-e-dashboard) | 21/11/2026 | 23/11/2026 | Software | Cláudio Henrique | A corrida criada pelo robô aparece no painel ao vivo; telemetria (posição, orientação, velocidade, tensão e tempo), logs e situação chegam em tempo real; ao final, a corrida fica gravada no histórico com tempo final, velocidade média e de pico, bateria e desafio cumprido (S/N); nenhuma amostra perdida ou duplicada | Corridas acompanhadas ao vivo no dashboard e gravadas no histórico com os campos esperados. Exemplo (corrida 70): 22,830 s, velocidade média 0,07 m/s e pico 0,16 m/s, com o trajeto da largada ao objetivo e os logs do robô. Numeração das amostras consecutiva no console (por exemplo 181 a 190 e 387 a 391) | S | — | Issue `#232`. Pendentes: conferir lacunas e duplicatas no banco (consulta SQL em 5.5 abaixo) e corrigir a leitura da bateria, que aparece como 12,7 V numa LiPo 2S (máximo de 8,4 V) |
+| 5.6 | [Mapeamento de um labirinto com becos e entradas laterais](#56-mapeamento-de-um-labirinto-com-becos-e-entradas-laterais) | 21/11/2026 | 23/11/2026 | Software e Eletrônica | Cláudio Henrique | O robô monta o mapa durante a corrida (paredes e aberturas de cada célula), não marca abertura como parede e chega ao objetivo sem precisar reiniciar o mapa; o mapa e o trajeto aparecem no dashboard | No segundo desenho, depois do ajuste das aberturas laterais, as entradas laterais da 2ª e da 3ª célula do corredor e o beco sem saída foram mapeados e o robô seguiu até o objetivo sem reiniciar o mapa. Nas leituras do labirinto de teste, paredes laterais ficaram entre 105 e 146 mm e aberturas entre 200 e 237 mm | S | — | Exigiu o limiar de abertura lateral de 190 mm em 4 amostras seguidas. No histórico, as corridas consultadas em 22/11 não tinham o mapa gravado (tabela `mapa_celulas` vazia): só o trajeto aparece |
+| 5.7 | [Integração dos motores de tração (DRV8833, N20 e operação autônoma)](#57-integracao-dos-motores-de-tracao) | 19/11/2026 | 23/11/2026 | Energia, Eletrônica, Estrutura e Software | Paulo Melo | Acionamento simultâneo dos dois N20 pelo `DRV8833` na `ESP32 DevKit V1` com LiPo 2S ($V_M = 6{,}0\text{ V}$ / $6{,}6\text{ V}$ na PCB), realizando avanço reto, giro no eixo e freio ativo sem *brownout* (`#483`) | Os dois N20 operaram juntos no robô autônomo (sem USB) em avanço reto, giro contínuo no eixo e parada limpa (PWM $20\text{ kHz}$, zona morta $60\%$, limite $80\%$). Na `main`, concluiu corridas 4×4 ($21{,}8\text{ s}$–$31{,}2\text{ s}$) | S | — | Fecha `#483` da `5.1`. Resumo abaixo; detalhes em [7.5.3](integracao/integracao-motores.md) |
+| 5.8 | [Largada e parada remotas pelo dashboard](#58-largada-e-parada-remotas-pelo-dashboard) | 17/11/2026 | 23/11/2026 | Software e Eletrônica | Cláudio Henrique | O robô não tem botão de largada: o operador dá a largada pelo botão INICIAR do dashboard. O comando chega ao robô, que confirma nos logs e larga; o botão de parar interrompe a corrida | Nas corridas da 5.4, a largada foi dada pelo INICIAR sem tocar no robô. Os logs da corrida 70 mostram a sequência completa: "Comando do painel recebido (comando=iniciar)", "Largada pedida", "Largada liberada: o robô começou" e o início da navegação, no mesmo segundo | S | — | Parada de emergência também pelo console remoto (telnet, comando `X`) e pela chave geral. O parar do painel pode levar até 1,5 s mais a chamada HTTPS |
+| 5.9 | [Consulta das corridas concluídas no dashboard (histórico)](#59-consulta-das-corridas-concluidas-no-dashboard) | 22/11/2026 | 23/11/2026 | Software | Ana Carolina Fialho | Com o robô desligado, escolher um labirinto ou todos e abrir uma corrida concluída: ver mapa, trajeto (com reprodução), gráfico de velocidade × tempo, tempo final, velocidade média e de pico, bateria, desafio cumprido (S/N) e logs do robô daquela corrida | Feito com os dados reais do banco (70 corridas): as corridas 66 (não concluída, 10:00,608) e 70 (concluída, 22,830 s) abriram com trajeto, gráfico, cartões e logs. O teste revelou três falhas: velocidade média mostrada como 0,00 m/s em corrida que andou (corrigida no PR #559), mapa não gravado e bateria com 12,7 V | S | — | Issue `#557`, PR `#559`. 184 testes automatizados do frontend passando, com o Supabase simulado |
 
-## Parte de software na integração
+## Detalhamento dos testes
 
-O teste de integração avalia o sistema completo resolvendo um labirinto, com os dados exibidos no software. O caminho dos dados é:
+Cada teste da tabela tem abaixo o procedimento, os resultados e as pendências. Os testes 5.1 a 5.3 estão detalhados nas páginas citadas na própria tabela.
 
-1. O robô (ESP32 DevKit V1) lê os sensores, decide o movimento e monta o mapa.
-2. A telemetria segue por Wi-Fi para as Edge Functions do Supabase, que gravam no banco. Sem rede, as amostras ficam no buffer e são reenviadas ([7.5.2](integracao/telemetria-wifi-rede-reserva.md)).
-3. O dashboard recebe os dados em tempo real, guarda o histórico e envia os comandos de largada ao robô.
+O teste de integração avalia o sistema completo resolvendo o labirinto, com os dados exibidos no software. O caminho dos dados é:
 
-| Dado ou função exigida no tema | Onde aparece | Verificação |
+1. O robô (ESP32 DevKit V1) lê os 3 sensores VL53L0X, a IMU e os encoders, decide o movimento e monta o mapa.
+2. A telemetria segue por Wi-Fi para as Edge Functions do Supabase, que gravam no banco. Sem rede, as amostras ficam num buffer de 600 posições e são reenviadas ao reconectar (5.2).
+3. O dashboard recebe os dados em tempo real, guarda o histórico e envia ao robô os comandos de largada e parada.
+
+### 5.4 Corrida autônoma no labirinto 4×4
+
+**Procedimento.** Robô na célula oficial de largada (canto, com paredes atrás e de lado), virado para a parede da frente e na mesma rede Wi-Fi do computador. Largada pelo botão INICIAR do dashboard, sem tocar no robô durante a corrida. Acompanhamento ao vivo pelo dashboard (trajeto, velocidade e logs) e pelo console remoto (telnet). O objetivo é o canto oposto à largada, como no tema. Foram usados dois desenhos de labirinto 4×4: o primeiro, em que o robô foi calibrado, e um segundo, montado depois, com becos e entradas laterais.
+
+| Critério | Resultado | Evidência |
 |---|---|---|
-| Tipo do labirinto | Painel ao vivo e histórico | Corridas no robô real (5.5) |
-| Trajeto no labirinto | Mapa descoberto pelo robô | Corridas no robô real (5.6) |
-| Consumo de bateria | Painel ao vivo e histórico | Campo exibido nas corridas (5.5) |
-| Velocidade média | Painel ao vivo e histórico | Corridas no robô real (5.5) |
-| Tempo de conclusão | Painel ao vivo e histórico | Corridas no robô real (5.4) |
-| Desafio cumprido (S/N) | Histórico | Corridas no robô real (5.4) |
-| Consulta por um labirinto ou por todos | Filtro do histórico | Testes automatizados do frontend |
+| Percorrer o 4×4 do início ao objetivo sem intervenção | Aprovado nos dois desenhos | Tentativas 56, 57, 60, 61 e 64 (primeiro desenho, de 21,8 s a 22,9 s) e 68 (segundo desenho, 31,2 s), todas com "Desafio cumprido: SIM" |
+| Tempo registrado, com limite de 10 minutos | Aprovado | Coluna "Tempo final" do histórico; o cronômetro do dashboard para em 10:00 |
+| Encerrar como "Não concluída" ao esgotar o tempo | Aprovado | Tentativas 47 (10:00,541) e 66 (10:00,608) |
 
----
+**Problemas encontrados e correções no firmware.**
 
-## Parte de motores na integração (5.7)
+| Problema | Correção |
+|---|---|
+| Robô preso em quinas de parede | Desvio de quina (afasta-se 10° de uma parede lateral a menos de 115 mm, com o outro lado livre) e ré curta antes do giro |
+| Robô parava antes do centro da última célula | Ajuste de chegada pelo sensor frontal, com teto maior na última célula antes da borda |
+| Abertura lateral lida como parede (os sensores laterais ficam na diagonal e batem na quina vizinha) | Perfil das leituras laterais durante o avanço: o lado é livre se ler pelo menos 190 mm em 4 amostras seguidas |
+| Ré que não andava encerrava a corrida | O ciclo segue para perceber e girar |
+| Velocidade sempre 0 no dashboard | Velocidade real calculada pelo deslocamento das rodas, a cada 1 s |
 
-Fecha a pendência `#483` da `5.1`, validando o acionamento conjunto dos dois micromotores N20 pelo `DRV8833` na `ESP32 DevKit V1` com bateria LiPo 2S embarcada. Detalhes em [7.5.3](integracao/integracao-motores.md).
+**Limitações.** As conclusões vieram depois de várias tentativas de ajuste; ainda não há uma série de repetições seguidas, por labirinto, com o firmware final. O primeiro desenho não foi repetido com o limiar final de abertura (190 mm). A "Nota" do dashboard sai 0 porque as tentativas de teste passaram de 3. Os labirintos 8×4 e 12×4 não foram montados (custo e transporte).
+
+### 5.5 Ponta a ponta: robô, banco e dashboard
+
+**Procedimento.** Durante as corridas da 5.4, conferir no dashboard ao vivo a chegada da telemetria e dos logs e, depois de cada corrida, o registro no histórico.
+
+| Dado ou função exigida no tema | Onde aparece | Resultado |
+|---|---|---|
+| Tipo do labirinto | Painel ao vivo e histórico | Aprovado: o robô informa o tamanho que descobriu e a corrida fica com o labirinto 4×4 |
+| Trajeto no labirinto | Painel ao vivo e detalhe da corrida no histórico | Aprovado para o trajeto; o mapa de paredes não ficou gravado no histórico (ver 5.6) |
+| Velocidade média | Painel ao vivo e histórico | Aprovado com o firmware que envia a velocidade real (ex.: 0,07 m/s, pico 0,16 m/s) |
+| Tempo de conclusão | Painel ao vivo e histórico | Aprovado (ex.: 22,830 s) |
+| Desafio cumprido (S/N) | Histórico | Aprovado |
+| Consumo de bateria | Painel ao vivo e histórico | Campo exibido, mas com valor errado: 12,7 V e 100% numa LiPo 2S (máximo de 8,4 V). Falta corrigir a conversão do ADC no GPIO34 |
+| Consulta por um labirinto ou por todos | Filtro do histórico | Aprovado (5.9) |
+
+**Perda e duplicação de amostras.** No console, a numeração das amostras seguiu consecutiva (por exemplo, 181 a 190 e 387 a 391 na mesma sessão). Falta a conferência no banco, com a consulta abaixo (trocar `ID_DA_CORRIDA`). Sem duplicatas: `amostras = distintas`; sem lacunas: `lacunas = 0`. O buffer e o reenvio já foram aprovados com queda real de Wi-Fi na 5.2.
+
+```sql
+select count(*) as amostras,
+       count(distinct numero_sequencia) as distintas,
+       max(numero_sequencia) - min(numero_sequencia) + 1 - count(distinct numero_sequencia) as lacunas
+from telemetria
+where corrida_id = ID_DA_CORRIDA;
+```
+
+### 5.6 Mapeamento de um labirinto com becos e entradas laterais
+
+O robô guarda as leituras laterais durante cada avanço e marca o lado como livre quando lê pelo menos 190 mm em 4 amostras seguidas. No labirinto de teste, as paredes laterais leram de 105 a 146 mm e as aberturas, de 200 a 237 mm. Quando o mapa fecha sem caminho para o objetivo, o robô o reinicia (até 3 vezes), mantendo a posição; foi o que aconteceu antes do ajuste das aberturas. No segundo desenho, depois do ajuste, as entradas laterais da 2ª e da 3ª célula do corredor e o beco sem saída foram mapeados e o robô chegou ao objetivo sem reiniciar o mapa.
+
+**Pendência.** As corridas consultadas no histórico em 22/11 (5.9) não tinham o mapa de paredes gravado: a tabela `mapa_celulas` estava vazia para elas, e o detalhe mostra só o trajeto.
+
+### 5.7 Integração dos motores de tração
+
+Fecha a pendência `#483` da `5.1`, validando o acionamento conjunto dos dois micromotores N20 pelo `DRV8833` na `ESP32 DevKit V1` com bateria LiPo 2S embarcada. Detalhes em [7.5.3 Integração dos motores de tração](integracao/integracao-motores.md).
 
 * **Elétrica e pinagem:** `VM` em $6{,}0\text{ V}$ na protoboard (`5.1`) / $6{,}6\text{ V}$ na PCB (`5.3`), `nSLEEP` em $3{,}3\text{ V}$; motor esquerdo em `GPIO 25/26` (`IN1/IN2`) e direito em `GPIO 27/14` (`IN3/IN4`, invertido por software; Rev 2.1 prevê `GPIO 13`, firmware usa `GPIO 14` com freio na 1ª linha do `setup()`).
 * **PWM e proteção:** $20\text{ kHz}$, $10\text{ bits}$, zona morta em $60\%$, limite em $80\%$, freio ativo em $100\%$ e travas de segurança (`#50` boot I²C, `#341` motor travado em $500\text{ ms}$, `#241` falha I²C).
 * **Ensaio autônomo (19/11/2026):** sem cabo USB, o robô executou avanço reto (`00:00–00:02`), giro diferencial contínuo no próprio eixo (`00:04–00:13`) e parada limpa sem *brownout*. Vídeo: [`docs/videos/integracao-motores.mp4`](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/blob/documentacao/docs/videos/integracao-motores.mp4).
 * **Pista 4×4 (`main` / `#185`):** corridas autônomas concluídas nos dois desenhos de labirinto ($21{,}8\text{ s}$–$22{,}9\text{ s}$ no 1º; $31{,}2\text{ s}$ no 2º), após ajustes de desvio de quina, recuo antes do giro ($45\text{ mm}$), parada frontal ($105\text{ mm}$), tratamento de ré e cálculo da velocidade real pelas rodas.
+
+### 5.8 Largada e parada remotas pelo dashboard
+
+O robô não tem botão de largada: a chave geral liga a energia direto da bateria. O operador dá a largada pelo botão INICIAR do dashboard, que grava o comando no Supabase; o robô busca o comando por HTTPS e o executa, e os eventos voltam ao dashboard como logs. Nas corridas da 5.4, a largada foi sempre dada assim, sem tocar no robô. Os logs da corrida 70 registram, no mesmo segundo, "Comando do painel recebido (comando=iniciar)", "Largada pedida", "Largada liberada: o robô começou" e o início da navegação. Para parar, há o botão do painel (até 1,5 s mais a chamada HTTPS), o console remoto (comando `X`) e a chave geral.
+
+### 5.9 Consulta das corridas concluídas no dashboard
+
+**Procedimento.** Com o robô desligado, abrir o histórico com os dados reais do banco (70 corridas), filtrar por labirinto e abrir corridas concluídas e não concluídas.
+
+**Resultados.**
+
+- A corrida 70 (concluída, 22,830 s) abriu com o trajeto da largada ao objetivo, a reprodução do trajeto, o gráfico de velocidade × tempo (até 23 s), a velocidade média de 0,07 m/s, o pico de 0,16 m/s e os logs do robô.
+- A corrida 66 (não concluída, 10:00,608) abriu com o trajeto parcial, o gráfico de 0 a 601 s e os logs da calibração.
+- Trocar o filtro de labirinto fecha o detalhe de uma corrida de outro labirinto.
+
+**Falhas encontradas.**
+
+1. A velocidade média aparecia como 0,00 m/s numa corrida em que o robô andou pouco e ficou parado até o tempo esgotar. Foi corrigido no PR #559: um valor positivo menor que 0,01 m/s aparece como "< 0.01 m/s", e sem dado aparece "—".
+2. O mapa de paredes não está gravado para essas corridas (ver 5.6).
+3. A bateria aparece com 12,7 V e 100% (ver 5.5).
+
+**Testes automatizados.** 184 testes do frontend passando, com o Supabase simulado: cálculo da velocidade pela distância, detalhe da corrida, corrida sem telemetria ou sem logs, falhas de leitura e filtro.
