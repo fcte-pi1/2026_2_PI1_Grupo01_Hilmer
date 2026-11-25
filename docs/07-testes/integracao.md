@@ -12,6 +12,25 @@
 | 5.8 | [Largada e parada remotas pelo dashboard](#58-largada-e-parada-remotas-pelo-dashboard) | 17/11/2026 | 23/11/2026 | Software e Eletrônica | Cláudio Henrique | O robô não tem botão de largada: o operador dá a largada pelo botão INICIAR do dashboard. O comando chega ao robô, que confirma nos logs e larga; o botão de parar interrompe a corrida | Nas corridas da 5.4, a largada foi dada pelo INICIAR sem tocar no robô. Os logs da corrida 70 mostram a sequência completa: "Comando do painel recebido (comando=iniciar)", "Largada pedida", "Largada liberada: o robô começou" e o início da navegação, no mesmo segundo | S | — | Parada de emergência também pelo console remoto (telnet, comando `X`) e pela chave geral. O parar do painel pode levar até 1,5 s mais a chamada HTTPS |
 | 5.9 | [Consulta das corridas concluídas no dashboard (histórico)](#59-consulta-das-corridas-concluidas-no-dashboard) | 22/11/2026 | 23/11/2026 | Software | Ana Carolina Fialho | Com o robô desligado, escolher um labirinto ou todos e abrir uma corrida concluída: ver mapa, trajeto (com reprodução), gráfico de velocidade × tempo, tempo final, velocidade média e de pico, bateria, desafio cumprido (S/N) e logs do robô daquela corrida | Feito com os dados reais do banco (70 corridas): as corridas 66 (não concluída, 10:00,608) e 70 (concluída, 22,830 s) abriram com trajeto, gráfico, cartões e logs. O teste revelou três falhas: velocidade média mostrada como 0,00 m/s em corrida que andou (corrigida no PR #559), mapa não gravado e bateria com 12,7 V | S | — | Issue `#557`, PR `#559`. 184 testes automatizados do frontend passando, com o Supabase simulado |
 
+## Regras do tema e onde são comprovadas
+
+O tema do projeto define o que o teste de integração deve demonstrar: o sistema completo resolvendo um dos labirintos, com 10 minutos por desafio e os dados exibidos no software. A tabela abaixo liga cada regra ao teste que a comprova.
+
+| Regra do tema | Teste | Resultado |
+|---|---|---|
+| Resolver o labirinto de forma autônoma, sem intervenção humana | 5.4, 5.8 | Aprovado: largada pelo dashboard e nenhum toque no robô durante a corrida |
+| Monitorar a própria localização | 5.4, 5.7 | Aprovado: posição pelos encoders e pela IMU, mostrada ao vivo no dashboard |
+| Descobrir as paredes e mapear o labirinto | 5.6 | Aprovado na corrida; o mapa de paredes não fica gravado no histórico (pendente) |
+| Detectar quando alcançou o objetivo | 5.4 | Aprovado: o robô para na célula do objetivo e a corrida é registrada com "Desafio cumprido: SIM" |
+| Largada num beco sem saída em um canto; objetivo no canto diametralmente oposto | 5.4 | Aprovado: largada na célula oficial do canto e chegada ao canto oposto |
+| Até 10 minutos por desafio | 5.4 | Aprovado: corridas concluídas de 21,8 s a 31,2 s; ao passar de 10:00, a corrida é encerrada como não concluída |
+| Código e memória sobre o labirinto não podem ser alterados durante a corrida | 5.8 | Atendido: durante a corrida o dashboard só envia largada e parada; a gravação do firmware (cabo ou OTA) é feita com o robô parado, e os motores travam quando ela começa |
+| Exibir em tempo real, no sistema web: tipo do labirinto, trajeto, consumo de bateria, velocidade média, tempo de conclusão e desafio cumprido (S/N) | 5.5 | Aprovado para cinco dos seis dados; o consumo de bateria aparece com valor errado (12,7 V numa LiPo 2S) e a correção está pendente |
+| Guardar os dados finais em banco de dados e consultar por um labirinto ou por todos | 5.5, 5.9 | Aprovado |
+| No máximo 16,5 cm de comprimento ou largura | 7.1 (teste 1.8) | Aprovado: 120 × 108,7 mm, com as rodas |
+| Pista 4×4 de testes com condições análogas às da competição | 7.1 (teste 1.22) | Construída: 72 × 72 cm, paredes brancas com topo vermelho e piso preto, em MDF |
+| Nota por tentativa (10; 7,5; 5) e fator 0,75 se os dados não forem mostrados no software | 5.4, 5.5 | O dashboard calcula a nota pela tentativa e mostra os dados; nos testes a nota saiu 0 porque as tentativas passaram de 3 |
+
 ## Detalhamento dos testes
 
 Cada teste da tabela tem abaixo o procedimento, os resultados e as pendências. Os testes 5.1 a 5.3 estão detalhados nas páginas citadas na própria tabela.
