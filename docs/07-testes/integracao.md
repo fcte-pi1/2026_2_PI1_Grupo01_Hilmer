@@ -37,6 +37,16 @@ O tema do projeto define o que o teste de integração deve demonstrar: o sistem
 | Pista 4×4 de testes com condições análogas às da competição | 7.1 (teste 1.22) | Construída: 72 × 72 cm, paredes brancas com topo vermelho e piso preto, em MDF |
 | Nota por tentativa (10; 7,5; 5) e fator 0,75 se os dados não forem mostrados no software | 5.4, 5.5 | O dashboard calcula a nota pela tentativa e mostra os dados; nos testes a nota saiu 0 porque as tentativas passaram de 3 |
 
+## Problemas encontrados na integração
+
+| Problema | O que aconteceu | Ação | Situação |
+|---|---|---|---|
+| **Pino da ESP32 queimado** | Com o robô montado, os sensores deixaram de responder. O robô ainda andava quando controlado remotamente, mas não navegava sozinho: os sensores funcionavam, porém a ESP32 não reconhecia as leituras deles. Cada sensor foi testado separadamente e a falta de resposta persistiu. Foi constatado que um pino da ESP32 queimou | A placa ESP32 DevKit V1 foi substituída por outra. Com a placa nova, os sensores voltaram a ser reconhecidos e o robô voltou a navegar de forma autônoma, até completar as corridas da 5.4 | Resolvido. O que provocou a queima não foi confirmado e permanece como hipótese ([relato da troca](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/blob/documentacao/hw/relatorios/troca-esp32.md); risco 12 da matriz de riscos da eletrônica) |
+| **INA226 fora da montagem** | Há suspeita de que o módulo de medição de corrente INA226 tenha contribuído para a queima do pino da ESP32 | O INA226 foi mantido desconectado na placa final | Em aberto: a relação com a falha não foi confirmada, e o robô está sem medição de corrente |
+| **Leitura da tensão da bateria** | O dashboard mostra 12,7 V e 100% de bateria, mas a LiPo 2S chega no máximo a 8,4 V | Conferir a conversão do ADC no GPIO34 (divisor de 100 kΩ e 33 kΩ) com um multímetro | Em aberto (ver 5.5) |
+| **Mapa de paredes não gravado no histórico** | As corridas consultadas no histórico não têm registros na tabela `mapa_celulas`; o detalhe mostra só o trajeto | Conferir o envio do mapa pelo firmware ao fim da corrida | Em aberto (ver 5.6 e 5.9) |
+| **Robô preso em quinas e aberturas lidas como parede** | Os sensores laterais ficam na diagonal e batiam na quina vizinha | Desvio de quina, ré curta antes do giro e perfil das leituras laterais (190 mm em 4 amostras) | Resolvido (ver 5.4 e 5.6) |
+
 ## Detalhamento dos testes
 
 Cada teste da tabela tem abaixo o procedimento, os resultados e as pendências. Os testes 5.1 a 5.3 estão detalhados nas páginas citadas na própria tabela.
