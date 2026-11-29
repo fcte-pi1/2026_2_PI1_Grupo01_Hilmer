@@ -157,6 +157,14 @@ A queda de $30\text{ mV}$ é desprezível frente à margem dos reguladores Buck 
 
 ---
 
+## Registro de Gestão de Riscos — ED2 (#540) e Pré-APT (#542)
+
+* **Data:** 29/11/2026 | **Responsável:** Paulo Melo
+* **Procedimento:** revisão de probabilidade, impacto e justificativas de todos os riscos da frente de energia em [Matriz de Riscos: Energia](../matriz-riscos/energia.md) com base nos resultados integrados da ED2 (`2.8`–`2.10`, `5.3`, `5.4`, `5.7` e `troca-esp32.md`), preenchimento das colunas `Fechamento (até 23/11)` e `APT (até 01/12)` e execução do script `python docs/scripts/matriz_riscos.py` para regeneração da coluna `Nota` e do mapa de calor.
+* **Resultado consolidado:** nenhum risco em faixa crítica ($\ge 15$); maior nota atual é **10** (Risco 1 — curto/polaridade invertida sem `PPTC`/`P-MOSFET` físicos, mitigado por `XT60` e checklist); Risco 5 (soldagem incorreta na PCB) encerrado como resolvido após a integração `#212`/`5.3`; e inclusão do Risco 10 (dano elétrico sem `PPTC`/`INA226`, nota **8**).
+
+---
+
 ## Histórico de Versão
 
 | Versão | Data | Descrição | Autor(es) | Revisor(es) |
@@ -168,5 +176,6 @@ A queda de $30\text{ mV}$ é desprezível frente à margem dos reguladores Buck 
 | 1.4 | 26/10/2026 | Registro da estimativa teórica do ripple de saída dos reguladores Buck pelo datasheet (#206) | Daniel Rodrigues | Equipe de Energia |
 | 1.5 | 26/10/2026 | Inclusão do ensaio em bancada de continuidade e isolamento da chave geral SW1 e caminho de potência (Procedimento 2.6 — Issue #204) | Daniel Rodrigues e Paulo Melo | Equipe de Energia |
 | 1.6 | 23/11/2026 | Referência na matriz aos testes integrados na PCB física (17 a 19/11) detalhados em [7.2.2 Integração de Energia na PCB e Sistema](energia/integracao-pcb-alimentacao.md) (#212, #537, #103) | Elias, Cláudio, Bruno, Aline, Ana Carolina e Paulo | Equipe de Energia e Hardware |
+| 1.7 | 29/11/2026 | Registro da revisão da matriz de riscos da frente de energia para a ED2 (#540) e preparação da APT (#542) | Paulo Melo | — |
 
 
