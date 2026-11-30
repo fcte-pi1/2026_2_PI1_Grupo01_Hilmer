@@ -17,6 +17,7 @@
 | 5.7 | [Integração dos motores de tração (DRV8833, N20 e operação autônoma)](#57-integracao-dos-motores-de-tracao) | 19/11/2026 | 23/11/2026 | Energia, Eletrônica, Estrutura e Software | Paulo Melo | Acionamento simultâneo dos dois N20 pelo `DRV8833` na `ESP32 DevKit V1` com LiPo 2S ($V_M = 6{,}0\text{ V}$ / $6{,}6\text{ V}$ na PCB), realizando avanço reto, giro no eixo e freio ativo sem *brownout* (`#483`) | Os dois N20 operaram juntos no robô autônomo (sem USB) em avanço reto, giro contínuo no eixo e parada limpa (PWM $20\text{ kHz}$, zona morta $60\%$, limite $80\%$). Na `main`, concluiu corridas 4×4 ($21{,}8\text{ s}$–$31{,}2\text{ s}$) | S | — | Fecha `#483` da `5.1`. Resumo abaixo; detalhes em [7.5.3](integracao/integracao-motores.md) |
 | 5.8 | [Largada e parada remotas pelo dashboard](#58-largada-e-parada-remotas-pelo-dashboard) | 17/11/2026 | 23/11/2026 | Software e Eletrônica | Cláudio Henrique | O robô não tem botão de largada: o operador dá a largada pelo botão INICIAR do dashboard. O comando chega ao robô, que confirma nos logs e larga; o botão de parar interrompe a corrida | Nas corridas da 5.4, a largada foi dada pelo INICIAR sem tocar no robô. Os logs da corrida 70 mostram a sequência completa: "Comando do painel recebido (comando=iniciar)", "Largada pedida", "Largada liberada: o robô começou" e o início da navegação, no mesmo segundo | S | — | Parada de emergência também pelo console remoto (telnet, comando `X`) e pela chave geral. O parar do painel pode levar até 1,5 s mais a chamada HTTPS |
 | 5.9 | [Consulta das corridas concluídas no dashboard (histórico)](#59-consulta-das-corridas-concluidas-no-dashboard) | 22/11/2026 | 23/11/2026 | Software | Ana Carolina Fialho | Com o robô desligado, escolher um labirinto ou todos e abrir uma corrida concluída: ver mapa, trajeto (com reprodução), gráfico de velocidade × tempo, tempo final, velocidade média e de pico, bateria, desafio cumprido (S/N) e logs do robô daquela corrida | Feito com os dados reais do banco (70 corridas): as corridas 66 (não concluída, 10:00,608) e 70 (concluída, 22,830 s) abriram com trajeto, gráfico, cartões e logs. O teste revelou três falhas: velocidade média mostrada como 0,00 m/s em corrida que andou (corrigida no PR #559), mapa não gravado e bateria com 12,7 V | S | — | Issue `#557`, PR `#559`. 184 testes automatizados do frontend passando, com o Supabase simulado |
+| 5.10 | [Regressão da versão da APT (`apt-v1`)](#510-regressao-da-versao-da-apt-apt-v1) | 30/11/2026 | 30/11/2026 | Software | Ana Carolina Fialho | Toda a suíte de testes passando na mesma versão do firmware, com a Flash abaixo de 85%, e essa versão marcada no Git para a APT | Na `main` (commit `38cd9fb`, com o envio do mapa e a bateria sem medida): 847 testes nativos do firmware, 6 ambientes da placa compilando, 73 testes dos scripts de bancada, 145 do backend e 187 do frontend, todos passando. Robô com 36,1% da RAM e 81,7% da Flash. Tag `apt-v1` criada nesse commit | S | — | Issue `#528`. Os labirintos 8×4 e 12×4 não foram construídos (custo e transporte): o ensaio geral da APT é no 4×4 |
 
 ## Regras do tema e onde são comprovadas
 
@@ -139,3 +140,23 @@ O robô não tem botão de largada: a chave geral liga a energia direto da bater
 3. A bateria aparece com 12,7 V e 100% (ver 5.5).
 
 **Testes automatizados.** 184 testes do frontend passando, com o Supabase simulado: cálculo da velocidade pela distância, detalhe da corrida, corrida sem telemetria ou sem logs, falhas de leitura e filtro.
+
+### 5.10 Regressão da versão da APT (`apt-v1`)
+
+**Procedimento.** Em 30/11/2026, na `main` atualizada (commit `38cd9fb`, depois dos PRs #574 e #575), foram rodados os mesmos comandos do CI:
+
+| Parte | Comando | Resultado |
+|---|---|---|
+| Firmware, testes nativos | `pio test -e native` | 847 de 847 passaram |
+| Firmware, compilação | `pio run -e <ambiente>` nos 6 ambientes da placa (robô, robô por OTA, largada fixa por OTA e 3 bancadas) | Todos compilaram |
+| Memória do robô | Saída do `pio run -e esp32_devkit` | RAM 36,1% (118 248 de 327 680 bytes); Flash 81,7% (1 070 669 de 1 310 720 bytes), abaixo da meta de 85% |
+| Scripts de bancada | `python -m unittest discover -s scripts/testes` | 73 de 73 passaram |
+| Backend | `npm run test:cobertura` | 145 de 145 passaram; 99,9% de cobertura de linhas |
+| Frontend | `npm run test:cobertura` e `npm run build` | 187 de 187 passaram; 95,5% de cobertura de linhas; build sem erros |
+
+A cobertura do firmware (mínimo de 80%) e o `deno check` das Edge Functions passaram no CI do GitHub no PR #574, que gerou esse commit.
+
+**Versão marcada.** A tag `apt-v1` aponta para o commit `38cd9fb`. O README do firmware explica como gravar essa versão no robô (pelo cabo ou pelo Wi-Fi).
+
+**Ensaio geral.** A issue previa 3 corridas seguidas, no 4×4, no 8×4 e no 12×4. Como só o labirinto 4×4 foi construído (os de 8×4 e 12×4 foram descartados por custo e transporte, teste de estrutura 1.22), o ensaio geral da APT é feito no 4×4, com a versão `apt-v1` gravada.
+
