@@ -56,6 +56,35 @@ void test_chave_desligada_volta_a_sem_medida() {
   TEST_ASSERT_EQUAL(SituacaoBateria::SemMedida, monitor.situacao());
 }
 
+void test_leitura_acima_de_uma_lipo_2s_e_invalida() {
+  // ADC saturado: cerca de 3150 mV no pino dão 12,7 V pela conta do divisor (o valor visto no painel).
+  const uint32_t saturado = bateriaMvDoPino(3150);
+  TEST_ASSERT_UINT32_WITHIN(50, 12700, saturado);
+  TEST_ASSERT_FALSE(bateriaMedidaValida(saturado));
+  TEST_ASSERT_TRUE(bateriaMedidaValida(BATERIA_PLENA_MV));
+  TEST_ASSERT_TRUE(bateriaMedidaValida(BATERIA_MAXIMA_VALIDA_MV));
+  TEST_ASSERT_FALSE(bateriaMedidaValida(BATERIA_MAXIMA_VALIDA_MV + 1));
+  TEST_ASSERT_FALSE(bateriaMedidaValida(BATERIA_MINIMA_MEDIDA_MV - 1));
+}
+
+void test_telemetria_manda_zero_quando_a_medida_nao_vale() {
+  TEST_ASSERT_EQUAL_UINT16(7800, bateriaMvParaTelemetria(7800));
+  TEST_ASSERT_EQUAL_UINT16(0, bateriaMvParaTelemetria(12735));  // 12,7 V: não é LiPo 2S
+  TEST_ASSERT_EQUAL_UINT16(0, bateriaMvParaTelemetria(30));     // só USB
+  TEST_ASSERT_EQUAL_UINT16(6420, bateriaMvParaTelemetria(6420)); // fraca, mas plausível: vai
+}
+
+void test_monitor_avisa_leitura_invalida_e_volta_ao_normal() {
+  MonitorBateria monitor;
+  monitor.atualizar(7800);
+  TEST_ASSERT_TRUE(monitor.atualizar(12735));
+  TEST_ASSERT_EQUAL(SituacaoBateria::LeituraInvalida, monitor.situacao());
+  TEST_ASSERT_EQUAL_STRING("leitura_invalida", nomeDaSituacaoBateria(monitor.situacao()));
+  TEST_ASSERT_FALSE(monitor.atualizar(11421));  // continua inválida: sem novo aviso
+  TEST_ASSERT_TRUE(monitor.atualizar(7900));
+  TEST_ASSERT_EQUAL(SituacaoBateria::Ok, monitor.situacao());
+}
+
 int main(int, char**) {
   UNITY_BEGIN();
   RUN_TEST(test_divisor_devolve_a_tensao_da_bateria);
@@ -63,5 +92,8 @@ int main(int, char**) {
   RUN_TEST(test_monitor_comeca_sem_medida_e_avisa_cada_mudanca);
   RUN_TEST(test_histerese_evita_o_aviso_piscar);
   RUN_TEST(test_chave_desligada_volta_a_sem_medida);
+  RUN_TEST(test_leitura_acima_de_uma_lipo_2s_e_invalida);
+  RUN_TEST(test_telemetria_manda_zero_quando_a_medida_nao_vale);
+  RUN_TEST(test_monitor_avisa_leitura_invalida_e_volta_ao_normal);
   return UNITY_END();
 }

@@ -672,11 +672,9 @@ static void coletarAmostra(const micromouse::Pose& pose, bool chegouAoObjetivo, 
       pose, decisao.tempoDecorridoMs, velocidadeMmPorS,
       decisao.estado,
       chegouAoObjetivo ? micromouse::EventoTelemetria::ObjetivoAlcancado : micromouse::EventoTelemetria::Nenhum);
-  // A bateria vai na telemetria; sem medida (chave geral desligada), 0, que o banco ignora.
-  const uint32_t bateriaMv = ultimaBateriaMv;
-  amostra.tensaoBateriaMv = bateriaMv < micromouse::BATERIA_MINIMA_MEDIDA_MV
-                                ? 0
-                                : static_cast<uint16_t>(bateriaMv > UINT16_MAX ? UINT16_MAX : bateriaMv);
+  // A bateria vai na telemetria; sem medida (chave geral desligada) ou leitura impossível para uma LiPo 2S
+  // (ADC saturado), 0, que o banco e o painel tratam como "sem medida".
+  amostra.tensaoBateriaMv = micromouse::bateriaMvParaTelemetria(ultimaBateriaMv);
   controladorEnvio.registrar(amostra);
 }
 

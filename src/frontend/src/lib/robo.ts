@@ -172,6 +172,8 @@ export function formatarLog(mensagem: string): LogFormatado {
   let nivel: NivelLog = conhecido?.nivel ?? 'info';
   if (status === 'bateria' && evento.situacao === 'ok') nivel = 'info';
   if (status === 'bateria' && evento.situacao === 'fraca') nivel = 'erro';
+  // Leitura impossível para uma LiPo 2S (ADC saturado ou divisor errado): problema de hardware.
+  if (status === 'bateria' && evento.situacao === 'leitura_invalida') nivel = 'erro';
   if (status === 'i2c' && evento.situacao === 'em_falha') nivel = 'erro';
   if (status === 'navegacao' && evento.estado === 'falha') nivel = 'erro';
   if (status === 'reinicio_i2c' && evento.sucesso === false) nivel = 'erro';

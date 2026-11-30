@@ -126,8 +126,12 @@ export function TelaAoVivo({
       <aside className="ao-vivo__lateral" aria-label="Telemetria">
         <CartaoMetrica
           rotulo="Consumo de bateria"
-          valor={`${percentualBateria(tensao)}%`}
-          detalhe={`${tensao.toFixed(1)}V · ${metricas.correnteMa} mA`}
+          valor={metricas.semMedidaBateria ? '—' : `${percentualBateria(tensao)}%`}
+          detalhe={
+            metricas.semMedidaBateria
+              ? 'Sem medida da tensão'
+              : `${tensao.toFixed(1)}V · ${metricas.correnteMa} mA`
+          }
         />
         <CartaoMetrica
           rotulo="Velocidade média"
