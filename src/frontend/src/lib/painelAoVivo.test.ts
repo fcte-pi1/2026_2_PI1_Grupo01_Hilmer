@@ -132,9 +132,25 @@ describe('aplicarTelemetria', () => {
 });
 
 describe('calcularMetricas', () => {
+  it('tensão 0 é "sem medida": vale a última leitura com a tensão medida', () => {
+    const m = calcularMetricas([
+      leituraSimulada(1, { tensao_bateria: 7.9 }),
+      leituraSimulada(2, { tensao_bateria: 0 }), // o robô descartou uma leitura impossível
+    ]);
+    expect(m.tensao).toBe(7.9);
+    expect(m.semMedidaBateria).toBe(false);
+  });
+
+  it('com leituras, mas todas sem medida, a tensão é nula e o painel mostra "—"', () => {
+    const m = calcularMetricas([leituraSimulada(1, { tensao_bateria: 0 }), leituraSimulada(2, { tensao_bateria: 0 })]);
+    expect(m.tensao).toBeNull();
+    expect(m.semMedidaBateria).toBe(true);
+  });
+
   it('sem leituras, devolve tensão e velocidades nulas (a tela mostra "—", #557)', () => {
     expect(calcularMetricas([])).toEqual({
       tensao: null,
+      semMedidaBateria: false,
       correnteMa: 0,
       velocidadeMedia: null,
       mediaPelaDistancia: false,
