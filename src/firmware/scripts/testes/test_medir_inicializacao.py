@@ -40,12 +40,20 @@ def rodar(linhas, *args):
 
 class TestLeitura(unittest.TestCase):
     def test_separa_um_boot_por_relatorio_e_ignora_o_que_vem_antes(self):
-        linhas = ["lixo antes do boot", '{"status":"calibracao","duracao_ms":999}'] + boot(400, 157) + boot(410, 160)
+        linhas = ["lixo antes do boot", '{"status":"imu_iniciada","who_am_i":"0x68"}'] + boot(400, 157) + boot(410, 160)
         lista = M.boots(linhas)
         self.assertEqual(len(lista), 2)
         self.assertEqual(lista[0]["boot_ms"], 400)
         self.assertEqual(lista[0]["calibracao_ms"], 157)
         self.assertEqual(lista[1]["calibracao_ms"], 160)
+
+    def test_log_do_painel_sem_relatorio_do_boot_conta_cada_calibracao_como_um_boot(self):
+        # Formato do `robo.py logs`: hora e o JSON do robô; o relatório do boot não vai ao painel.
+        linhas = [f'18:5{i}:25  {{"status":"calibracao","estado":"sucesso","duracao_ms":{150 + i},"no_prazo":true}}'
+                  for i in range(3)]
+        lista = M.boots(linhas)
+        self.assertEqual([b["calibracao_ms"] for b in lista], [150, 151, 152])
+        self.assertEqual(M.tempo_pronto(lista[0]), (None, True))  # sem boot_ms, o "pronto" fica sem valor
 
     def test_linhas_que_nao_sao_json_nao_atrapalham(self):
         linhas = ["micromouse: iniciando", "{quebrado"] + boot(400, 157)
@@ -79,6 +87,13 @@ class TestRelatorio(unittest.TestCase):
         codigo, saida = rodar(boot(400, 157) + boot(400, 300, estado="falha_giro"))
         self.assertEqual(codigo, 1)
         self.assertIn("falha_giro", saida)
+
+    def test_log_do_painel_aprova_a_calibracao_e_deixa_o_pronto_sem_valor(self):
+        linhas = [f'{{"status":"calibracao","estado":"sucesso","duracao_ms":{150 + i}}}' for i in range(10)]
+        codigo, saida = rodar(linhas, "--minimo", "10")
+        self.assertEqual(codigo, 0)
+        self.assertIn("| Autocalibração (RNF08) | 154 | 159 | 1000 | sim |", saida)
+        self.assertIn("| Pronto para a largada (RNF09) | — | — | 2000 | — |", saida)
 
     def test_menos_boots_que_o_minimo_reprova(self):
         codigo, saida = rodar(boot(400, 157), "--minimo", "10")

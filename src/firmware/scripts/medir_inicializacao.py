@@ -12,11 +12,19 @@ até "pronto" é estimado como `boot_ms + duracao_ms` da calibração (RNF09, me
 fora só a iniciação da IMU, entre os dois, e por isso é um limite inferior: o script avisa disso. Se a
 linha do `aguardando_largada` trouxer um `pronto_ms`, ele é usado no lugar da estimativa.
 
-Procedimento: com o robô na célula de partida e o telnet aberto, desligar e ligar a chave geral 10
-vezes, esperando o `aguardando_largada` a cada vez, e salvar o log num arquivo. Depois:
+Procedimento (robô **só na bateria**: nunca ligue o USB com a bateria ligada, risco 2 da eletrônica):
 
-    python3 scripts/medir_inicializacao.py log_boot.txt              # tabela em Markdown
-    python3 scripts/medir_inicializacao.py log_boot.txt --minimo 10  # falha se houver menos de 10 boots
+1. Robô na célula de partida, no Wi-Fi do laboratório, com o painel aberto.
+2. Ligar a chave geral, esperar "Calibrado: aguardando a largada" nos logs do painel, desligar, esperar
+   5 s e ligar de novo, até completar 10 boots.
+3. Baixar os logs do banco e gerar a tabela:
+
+    ./scripts/robo.py logs -n 200 > log_boot.txt
+    python3 scripts/medir_inicializacao.py log_boot.txt --minimo 10
+
+Só as linhas `{"status":...}` vão ao painel: a autocalibração (RNF08) chega, mas o relatório do boot
+(`boot_ms`) não. Sem ele, o tempo até "pronto" (RNF09) sai como "—", a menos que o firmware mande o
+`pronto_ms` na linha do `aguardando_largada`. O log da serial ou do telnet, quando houver, traz os dois.
 
 Código de saída: 0 com todos os boots dentro das metas; 1 se algum passou da meta, se algum boot não
 calibrou ou se há menos boots que `--minimo`.
@@ -52,6 +60,10 @@ def boots(linhas):
         if obj.get("tipo") == "boot":
             lista.append({"boot_ms": obj.get("boot_ms"), "calibracao_ms": None, "estado_calibracao": None,
                           "pronto_ms": None})
+        elif obj.get("status") == "calibracao" and (not lista or lista[-1]["calibracao_ms"] is not None):
+            # Log do painel: não tem o relatório do boot, e cada linha da calibração é um boot novo.
+            lista.append({"boot_ms": None, "calibracao_ms": obj.get("duracao_ms"),
+                          "estado_calibracao": obj.get("estado"), "pronto_ms": None})
         elif not lista:
             continue  # linhas de antes do primeiro boot do arquivo
         elif obj.get("status") == "calibracao":
