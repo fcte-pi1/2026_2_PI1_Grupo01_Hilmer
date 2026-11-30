@@ -4,6 +4,26 @@ Firmware do micromouse para o ESP32 DevKit V1 (Arduino Core, C++17), organizado 
 
 A documentação detalhada do código (camadas, tipos, pinagem, interface dos sensores de distância, tarefas e testes) está em [Firmware: implementação](../../docs/04-projeto-conceitual/firmware.md). Os arquivos `.h` têm comentários de documentação no formato Doxygen (`///`).
 
+## Versão da apresentação final (`apt-v1`)
+
+A tag **`apt-v1`** marca o firmware usado na apresentação final (APT). Ela aponta para o commit `38cd9fb` da `main`, que tem o envio do mapa ao banco (#574) e a bateria "sem medida" no lugar de leituras impossíveis (#575).
+
+Regressão dessa versão, em 30/11/2026: 847 testes nativos, os 6 ambientes da placa compilando, 73 testes dos scripts de bancada, 145 do backend e 187 do frontend. O firmware do robô usa 36,1% da RAM e 81,7% da Flash.
+
+Para gravar essa versão no robô:
+
+```bash
+git fetch --tags
+git checkout apt-v1
+cd src/firmware
+# Pelo cabo USB (largada em qualquer célula, o padrão):
+pio run -e esp32_devkit -t upload
+# Pelo Wi-Fi, com o robô ligado e na mesma rede, largada fixa na célula oficial (a usada nas corridas da ED2):
+pio run -e esp32_devkit_largada_fixa_ota -t upload --upload-port <IP do robô ou micromouse.local>
+```
+
+Depois de gravar, volte para a `main` com `git checkout main`. Não grave outra versão na véspera da APT sem repetir a regressão.
+
 ## Estrutura
 
 ```
