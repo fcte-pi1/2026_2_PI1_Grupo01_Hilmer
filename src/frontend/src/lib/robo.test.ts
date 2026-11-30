@@ -106,6 +106,7 @@ describe('formatarLog', () => {
   it('sobe o nível de bateria fraca, falha do I²C e falha de navegação, e desce na recuperação', () => {
     expect(formatarLog('{"status":"bateria","situacao":"fraca","mv":6400}').nivel).toBe('erro');
     expect(formatarLog('{"status":"bateria","situacao":"ok","mv":7800}').nivel).toBe('info');
+    expect(formatarLog('{"status":"bateria","situacao":"leitura_invalida","mv":12735}').nivel).toBe('erro');
     expect(formatarLog('{"status":"i2c","dispositivo":"mpu6050","situacao":"em_falha"}').nivel).toBe('erro');
     expect(formatarLog('{"status":"navegacao","estado":"falha","falha":"tempo_esgotado"}').nivel).toBe('erro');
     expect(formatarLog('{"status":"reinicio_i2c","dispositivo":"tof_esquerdo","sucesso":false}').nivel).toBe('erro');

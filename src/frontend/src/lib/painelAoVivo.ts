@@ -180,8 +180,13 @@ export function velocidadePelaDistancia(leituras: Telemetria[], tempo?: number |
 
 /** Valores dos cards da tela ao vivo, calculados a partir das leituras. */
 export interface MetricasPainel {
-  /** Tensão da última leitura, em V (`null` sem leituras). */
+  /**
+   * Tensão da última leitura com medida, em V. `null` sem leituras ou quando o robô só mandou 0 (sem
+   * medida: chave geral desligada ou leitura impossível para uma LiPo 2S, descartada pelo firmware).
+   */
   tensao: number | null;
+  /** `true` quando há leituras, mas nenhuma com a tensão medida: a tela mostra "—", e não 0 V. */
+  semMedidaBateria: boolean;
   /** Corrente da última leitura, em mA. */
   correnteMa: number;
   /**
@@ -200,12 +205,15 @@ export interface MetricasPainel {
  */
 export function calcularMetricas(leituras: Telemetria[], tempo?: number | null): MetricasPainel {
   const ultima = leituras.at(-1); // a bateria vale também na largada
+  // Tensão 0 é "sem medida": vale a última leitura que trouxe a tensão.
+  const comMedida = [...leituras].reverse().find((l) => l.tensao_bateria > 0);
   const naCorrida = leiturasDaCorrida(leituras); // a velocidade, só depois da largada
   const soma = naCorrida.reduce((total, l) => total + l.velocidade, 0);
   const pico = naCorrida.reduce((maximo, l) => Math.max(maximo, l.velocidade), 0);
   const pelaDistancia = soma > 0 ? null : velocidadePelaDistancia(leituras, tempo);
   return {
-    tensao: ultima ? ultima.tensao_bateria : null,
+    tensao: comMedida ? comMedida.tensao_bateria : null,
+    semMedidaBateria: leituras.length > 0 && !comMedida,
     correnteMa: Math.round((ultima?.corrente_bateria ?? 0) * 1000),
     velocidadeMedia: soma > 0 ? soma / naCorrida.length : pelaDistancia,
     mediaPelaDistancia: pelaDistancia !== null,
