@@ -5,8 +5,8 @@ Esta seção reúne os riscos do projeto: o que pode dar errado, o tamanho do es
 | **Frente** | **Gerente** | **Riscos** | **Maiores notas** |
 |------------|-------------|:----------:|-----------------|
 | [Software](software.md) | Cláudio Henrique | 12 | Parâmetros provisórios (3) e perda de posição por erro acumulado (12): nota 16; firmware falhar no teste completo (10): nota 15 |
-| [Eletrônica](eletronica.md) | Aline de Carvalho Rodrigues | 11 | Conectores dos motores e encoders (3): nota 16; alimentação errada (2): nota 15 |
-| [Energia](energia.md) | Paulo Henrique Melo de Souza | 9 | Corte por subtensão não funcionar (3): nota 12 |
+| [Eletrônica](eletronica.md) | Aline de Carvalho Rodrigues | 12 | Alimentação errada (2) e perda de resposta dos sensores com suspeita de falha na ESP32 (12), ambas com nota 15 |
+| [Energia](energia.md) | Paulo Henrique Melo de Souza | 9 | Curto ou polaridade invertida sem PPTC/P-MOSFET na PCB (1): nota 10 |
 | [Estrutura](estrutura.md) | Ana Carolina Nunes | 8 | Peças que não encaixam nos componentes reais (1): nota 12 |
 
 **Avaliação:** 04/11/2026. A matriz é revisada a cada sprint pelo gerente de cada frente: risco resolvido sai da tabela de riscos e continua em "Evolução por sprint", com o desfecho, e risco novo entra com número novo. Depois de mudar uma nota, rode `python docs/scripts/matriz_riscos.py` para atualizar a coluna Nota e o mapa de calor; a tabela "Evolução por sprint" é preenchida à mão em cada fechamento.
