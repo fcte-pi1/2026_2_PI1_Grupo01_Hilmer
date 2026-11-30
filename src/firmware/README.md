@@ -12,13 +12,15 @@ Regressão dessa versão, em 30/11/2026: 847 testes nativos, os 6 ambientes da p
 
 Para gravar essa versão no robô:
 
+> **Atenção:** nunca ligue o cabo USB com a bateria ligada. A USB e o VIN da DevKit juntos, sem isolamento, podem queimar a ESP32 (risco 2 da matriz de riscos da eletrônica). Para gravar pelo cabo, **desligue a chave geral** antes de conectar o USB. Com a bateria ligada, grave só pelo Wi-Fi.
+
 ```bash
 git fetch --tags
 git checkout apt-v1
 cd src/firmware
-# Pelo cabo USB (largada em qualquer célula, o padrão):
+# Pelo cabo USB, com a chave geral DESLIGADA (largada em qualquer célula, o padrão):
 pio run -e esp32_devkit -t upload
-# Pelo Wi-Fi, com o robô ligado e na mesma rede, largada fixa na célula oficial (a usada nas corridas da ED2):
+# Pelo Wi-Fi, só com a bateria e o robô na mesma rede, largada fixa na célula oficial (a usada nas corridas da ED2):
 pio run -e esp32_devkit_largada_fixa_ota -t upload --upload-port <IP do robô ou micromouse.local>
 ```
 
