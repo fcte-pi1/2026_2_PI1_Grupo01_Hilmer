@@ -43,6 +43,11 @@ class EnvioHttpSupabase : public IEnvioTelemetria {
   ///         foi encerrada (não adianta repetir); outro código ou negativo, tente de novo.
   ResultadoEnvio definirLabirintoCorrida(uint32_t corridaId, const char* labirinto);
 
+  /// `POST /functions/v1/corridas/{id}/mapa`: grava as paredes conhecidas em `mapa_celulas` (o banco
+  /// substitui as células já gravadas). `json` é o `MapaJson` do mapa, com a lista `celulas`.
+  /// @return O código HTTP: `2xx` gravado; `4xx` o banco recusou o mapa (não adianta repetir o mesmo).
+  ResultadoEnvio enviarMapa(uint32_t corridaId, const char* json, size_t tamanho);
+
   /// `POST /functions/v1/robo/comandos/proximo`: busca o próximo comando que o painel mandou ao robô.
   /// @param[out] comando O comando, ou `Nenhum` se não há (só vale com resposta `2xx`).
   /// @return O código HTTP; `2xx` com corpo ilegível volta com `codigoHttp` 0 (sem resposta útil).
