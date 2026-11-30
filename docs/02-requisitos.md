@@ -37,3 +37,44 @@
 | 9 | Inicialização de software | O sistema deve inicializar e estar pronto para iniciar o desafio em até 2 seg | Should Have | Rafael Lima | https://github.com/fcte-pi1/2026\_2\_PI1\_Grupo01\_Hilmer/issues/27 |
 
 &nbsp;
+
+## Verificação dos requisitos
+
+Situação de cada requisito em 30/11/2026, com o teste que o comprova. **Atendido**: comprovado por teste registrado. **Em verificação**: implementado, falta o teste citado. **Em andamento**: falta medir ou implementar.
+
+### Requisitos funcionais
+
+| ID | Requisito | Situação | Evidência | Falta |
+| :---: | :--- | :---: | :--- | :--- |
+| RF01 | Navegação pelo labirinto ([#3](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/3)) | Atendido | Corridas autônomas concluídas no labirinto 4×4, nos dois desenhos: de 21,8 s a 22,9 s e 31,2 s ([teste 5.4](07-testes/integracao.md)) | — |
+| RF02 | Reconhecimento de ambiente ([#5](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/5)) | Atendido | Paredes e aberturas reconhecidas pelos 3 VL53L0X durante a corrida, com o mapa completo até o objetivo ([teste 5.6](07-testes/integracao.md)); calibração dos sensores nos [testes 3.7 e 3.8](07-testes/hardware.md) | — |
+| RF03 | Construção do mapa do labirinto ([#6](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/6)) | Atendido | Mapa montado pelo robô durante a corrida ([teste 5.6](07-testes/integracao.md)) e módulo M3 aprovado ([testes de software](07-testes/software.md)) | Mapa gravado no histórico: PR #574 |
+| RF04 | Armazenamento do mapa labirinto ([#7](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/7)) | Atendido | Módulo M3 (estrutura, JSON e armazenamento do mapa) aprovado ([testes de software](07-testes/software.md)) | — |
+| RF05 | Localização do robô ([#8](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/8)) | Atendido | Posição pelos encoders (73 µm por pulso, 1803 pulsos por 90°) e pela IMU no robô real; corridas concluídas ([testes 5.4 e 5.7](07-testes/integracao.md)) | — |
+| RF06 | Percurso do robô ([#9](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/9)) | Atendido | Trajeto ao vivo e no detalhe da corrida no histórico ([teste 5.5](07-testes/integracao.md)) | — |
+| RF07 | Detecção do objetivo ([#10](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/10)) | Atendido | O robô para na célula do objetivo e a corrida é registrada com "Desafio cumprido: SIM" ([teste 5.4](07-testes/integracao.md)) | — |
+| RF08 | Telemetria em tempo real ([#11](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/11)) | Atendido | Telemetria do robô real no dashboard em tempo real ([teste 5.5](07-testes/integracao.md)) e envio com queda real de Wi-Fi ([teste 5.2](07-testes/integracao.md)) | — |
+| RF09 | Armazenamento em banco de dados ([#12](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/12)) | Atendido | Módulos M10 e M11 (Edge Functions e banco) aprovados ([testes de software](07-testes/software.md)); corridas reais gravadas ([teste 5.5](07-testes/integracao.md)) | — |
+| RF10 | Consulta de todos os labirintos ([#13](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/13)) | Atendido | Histórico com filtro por um labirinto ou por todos, módulo M13 ([testes de software](07-testes/software.md)) | — |
+| RF11 | Sobrepujar condições do solo ([#14](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/14)) | Atendido | Corridas concluídas no piso do labirinto físico em MDF ([teste 5.4](07-testes/integracao.md)) | — |
+| RF12 | Tratamento de colisões ([#15](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/15)) | Em verificação | Detector de colisão e recuo no módulo M6 ([testes de software](07-testes/software.md)) e desvio de quina no robô real ([teste 5.4](07-testes/integracao.md)) | Teste de colisão no labirinto físico ([#525](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/525)) |
+| RF13 | Calibração de Hardware ([#16](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/16)) | Atendido | Calibração do boot no robô real (157 ms no log) e parâmetros do robô medidos e aplicados; corridas concluídas ([teste 5.4](07-testes/integracao.md)) | — |
+| RF14 | Dashboard de Telemetria ([#17](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/17)) | Em verificação | Os 6 dados do tema no dashboard; 5 aprovados com o robô real ([teste 5.5](07-testes/integracao.md)) | Bateria com valor correto: PR #575 e conserto do divisor na PCB |
+| RF15 | Gestão de Corridas ([#18](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/18)) | Atendido | Cada tentativa gravada com identificador único e filtro por 4×4, 8×4 e 12×4, módulos M10 e M13 ([testes de software](07-testes/software.md)) | — |
+| RF16 | Estabilização de telemetria ([#28](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/28)) | Atendido | Buffer e reenvio com queda real de Wi-Fi de 39 s: 239 amostras sem perda e sem duplicata ([teste 5.2](07-testes/integracao.md)) | — |
+| RF17 | Recuperação de Impacto ([#29](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/29)) | Em verificação | Detector de impacto calibrado no robô real (limiar de 2200 mg) e recuperação no módulo M6 | Teste no labirinto físico ([#525](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/525)) |
+
+### Requisitos não funcionais
+
+| ID | Requisito | Situação | Evidência | Falta |
+| :---: | :--- | :---: | :--- | :--- |
+| RNF01 | Dimensão máxima ([#19](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/19)) | Atendido | 120 × 108,7 mm com as rodas, abaixo de 165 mm ([teste de estrutura 1.8](07-testes/estrutura.md)) | — |
+| RNF02 | Modos de locomoção proibidos ([#20](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/20)) | Atendido | Atendido pelo projeto: o robô anda com rodas, movidas por dois motores N20 | — |
+| RNF03 | Tempo limite de execução ([#21](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/21)) | Atendido | Corridas concluídas em até 31,2 s; ao passar de 10:00 a corrida é encerrada como não concluída ([teste 5.4](07-testes/integracao.md)) | — |
+| RNF04 | Autonomia de bateria ([#22](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/22)) | Atendido | 34 min 49 s de autonomia em bancada ([teste de energia 2.4](07-testes/energia.md)) e corridas no 4×4 com a mesma bateria ([#217](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/217)) | — |
+| RNF05 | Latência da telemetria ([#23](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/23)) | Em andamento | Telemetria a 1 Hz chegando ao dashboard em tempo real ([teste 5.5](07-testes/integracao.md)) | Medir a latência ponta a ponta ([#237](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/237)) |
+| RNF06 | Resistência Mecânica ([#24](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/24)) | Em verificação | Estrutura usada nas corridas do labirinto 4×4 ([teste 5.4](07-testes/integracao.md)) | Registrar o teste de resistência na inspeção final, até 01/12 ([teste de estrutura 1.23](07-testes/estrutura.md)) |
+| RNF07 | Autonomia do sistema ([#25](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/25)) | Atendido | Largada pelo dashboard e nenhum toque no robô até o objetivo ([teste 5.4](07-testes/integracao.md)) | — |
+| RNF08 | Inicialização de Hardware ([#26](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/26)) | Em verificação | Calibração do boot em 157 ms no log do robô real (meta: até 1 s) | Registrar a medição ([#526](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/526)) |
+| RNF09 | Inicialização de software ([#27](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/27)) | Em andamento | Boot do firmware testado no módulo M8 | Medir o tempo até o robô ficar pronto para a largada ([#526](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/526)) |
+
