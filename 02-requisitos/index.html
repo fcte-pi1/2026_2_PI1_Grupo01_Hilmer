@@ -764,6 +764,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#verificacao-dos-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificação dos requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verificação dos requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-funcionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos funcionais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-nao-funcionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos não funcionais
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1980,6 +2019,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#verificacao-dos-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verificação dos requisitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verificação dos requisitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-funcionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos funcionais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-nao-funcionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos não funcionais
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2247,6 +2325,218 @@
 </tbody>
 </table>
 <p>&nbsp;</p>
+<h2 id="verificacao-dos-requisitos">Verificação dos requisitos<a class="headerlink" href="#verificacao-dos-requisitos" title="Permanent link">&para;</a></h2>
+<p>Situação de cada requisito em 30/11/2026, com o teste que o comprova. <strong>Atendido</strong>: comprovado por teste registrado. <strong>Em verificação</strong>: implementado, falta o teste citado. <strong>Em andamento</strong>: falta medir ou implementar.</p>
+<h3 id="requisitos-funcionais">Requisitos funcionais<a class="headerlink" href="#requisitos-funcionais" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Requisito</th>
+<th style="text-align: center;">Situação</th>
+<th style="text-align: left;">Evidência</th>
+<th style="text-align: left;">Falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">RF01</td>
+<td style="text-align: left;">Navegação pelo labirinto (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/3">#3</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Corridas autônomas concluídas no labirinto 4×4, nos dois desenhos: de 21,8 s a 22,9 s e 31,2 s (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF02</td>
+<td style="text-align: left;">Reconhecimento de ambiente (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/5">#5</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Paredes e aberturas reconhecidas pelos 3 VL53L0X durante a corrida, com o mapa completo até o objetivo (<a href="../07-testes/integracao/">teste 5.6</a>); calibração dos sensores nos <a href="../07-testes/hardware/">testes 3.7 e 3.8</a></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF03</td>
+<td style="text-align: left;">Construção do mapa do labirinto (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/6">#6</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Mapa montado pelo robô durante a corrida (<a href="../07-testes/integracao/">teste 5.6</a>) e módulo M3 aprovado (<a href="../07-testes/software/">testes de software</a>)</td>
+<td style="text-align: left;">Mapa gravado no histórico: PR #574</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF04</td>
+<td style="text-align: left;">Armazenamento do mapa labirinto (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/7">#7</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Módulo M3 (estrutura, JSON e armazenamento do mapa) aprovado (<a href="../07-testes/software/">testes de software</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF05</td>
+<td style="text-align: left;">Localização do robô (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/8">#8</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Posição pelos encoders (73 µm por pulso, 1803 pulsos por 90°) e pela IMU no robô real; corridas concluídas (<a href="../07-testes/integracao/">testes 5.4 e 5.7</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF06</td>
+<td style="text-align: left;">Percurso do robô (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/9">#9</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Trajeto ao vivo e no detalhe da corrida no histórico (<a href="../07-testes/integracao/">teste 5.5</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF07</td>
+<td style="text-align: left;">Detecção do objetivo (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/10">#10</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">O robô para na célula do objetivo e a corrida é registrada com "Desafio cumprido: SIM" (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF08</td>
+<td style="text-align: left;">Telemetria em tempo real (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/11">#11</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Telemetria do robô real no dashboard em tempo real (<a href="../07-testes/integracao/">teste 5.5</a>) e envio com queda real de Wi-Fi (<a href="../07-testes/integracao/">teste 5.2</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF09</td>
+<td style="text-align: left;">Armazenamento em banco de dados (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/12">#12</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Módulos M10 e M11 (Edge Functions e banco) aprovados (<a href="../07-testes/software/">testes de software</a>); corridas reais gravadas (<a href="../07-testes/integracao/">teste 5.5</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF10</td>
+<td style="text-align: left;">Consulta de todos os labirintos (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/13">#13</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Histórico com filtro por um labirinto ou por todos, módulo M13 (<a href="../07-testes/software/">testes de software</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF11</td>
+<td style="text-align: left;">Sobrepujar condições do solo (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/14">#14</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Corridas concluídas no piso do labirinto físico em MDF (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF12</td>
+<td style="text-align: left;">Tratamento de colisões (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/15">#15</a>)</td>
+<td style="text-align: center;">Em verificação</td>
+<td style="text-align: left;">Detector de colisão e recuo no módulo M6 (<a href="../07-testes/software/">testes de software</a>) e desvio de quina no robô real (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">Teste de colisão no labirinto físico (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/525">#525</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF13</td>
+<td style="text-align: left;">Calibração de Hardware (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/16">#16</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Calibração do boot no robô real (157 ms no log) e parâmetros do robô medidos e aplicados; corridas concluídas (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF14</td>
+<td style="text-align: left;">Dashboard de Telemetria (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/17">#17</a>)</td>
+<td style="text-align: center;">Em verificação</td>
+<td style="text-align: left;">Os 6 dados do tema no dashboard; 5 aprovados com o robô real (<a href="../07-testes/integracao/">teste 5.5</a>)</td>
+<td style="text-align: left;">Bateria com valor correto: PR #575 e conserto do divisor na PCB</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF15</td>
+<td style="text-align: left;">Gestão de Corridas (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/18">#18</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Cada tentativa gravada com identificador único e filtro por 4×4, 8×4 e 12×4, módulos M10 e M13 (<a href="../07-testes/software/">testes de software</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF16</td>
+<td style="text-align: left;">Estabilização de telemetria (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/28">#28</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Buffer e reenvio com queda real de Wi-Fi de 39 s: 239 amostras sem perda e sem duplicata (<a href="../07-testes/integracao/">teste 5.2</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RF17</td>
+<td style="text-align: left;">Recuperação de Impacto (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/29">#29</a>)</td>
+<td style="text-align: center;">Em verificação</td>
+<td style="text-align: left;">Detector de impacto calibrado no robô real (limiar de 2200 mg) e recuperação no módulo M6</td>
+<td style="text-align: left;">Teste no labirinto físico (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/525">#525</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="requisitos-nao-funcionais">Requisitos não funcionais<a class="headerlink" href="#requisitos-nao-funcionais" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">ID</th>
+<th style="text-align: left;">Requisito</th>
+<th style="text-align: center;">Situação</th>
+<th style="text-align: left;">Evidência</th>
+<th style="text-align: left;">Falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">RNF01</td>
+<td style="text-align: left;">Dimensão máxima (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/19">#19</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">120 × 108,7 mm com as rodas, abaixo de 165 mm (<a href="../07-testes/estrutura/">teste de estrutura 1.8</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF02</td>
+<td style="text-align: left;">Modos de locomoção proibidos (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/20">#20</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Atendido pelo projeto: o robô anda com rodas, movidas por dois motores N20</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF03</td>
+<td style="text-align: left;">Tempo limite de execução (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/21">#21</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Corridas concluídas em até 31,2 s; ao passar de 10:00 a corrida é encerrada como não concluída (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF04</td>
+<td style="text-align: left;">Autonomia de bateria (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/22">#22</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">34 min 49 s de autonomia em bancada (<a href="../07-testes/energia/">teste de energia 2.4</a>) e corridas no 4×4 com a mesma bateria (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/217">#217</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF05</td>
+<td style="text-align: left;">Latência da telemetria (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/23">#23</a>)</td>
+<td style="text-align: center;">Em andamento</td>
+<td style="text-align: left;">Telemetria a 1 Hz chegando ao dashboard em tempo real (<a href="../07-testes/integracao/">teste 5.5</a>)</td>
+<td style="text-align: left;">Medir a latência ponta a ponta (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/237">#237</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF06</td>
+<td style="text-align: left;">Resistência Mecânica (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/24">#24</a>)</td>
+<td style="text-align: center;">Em verificação</td>
+<td style="text-align: left;">Estrutura usada nas corridas do labirinto 4×4 (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">Registrar o teste de resistência na inspeção final, até 01/12 (<a href="../07-testes/estrutura/">teste de estrutura 1.23</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF07</td>
+<td style="text-align: left;">Autonomia do sistema (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/25">#25</a>)</td>
+<td style="text-align: center;">Atendido</td>
+<td style="text-align: left;">Largada pelo dashboard e nenhum toque no robô até o objetivo (<a href="../07-testes/integracao/">teste 5.4</a>)</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF08</td>
+<td style="text-align: left;">Inicialização de Hardware (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/26">#26</a>)</td>
+<td style="text-align: center;">Em verificação</td>
+<td style="text-align: left;">Calibração do boot em 157 ms no log do robô real (meta: até 1 s)</td>
+<td style="text-align: left;">Registrar a medição (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/526">#526</a>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">RNF09</td>
+<td style="text-align: left;">Inicialização de software (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/27">#27</a>)</td>
+<td style="text-align: center;">Em andamento</td>
+<td style="text-align: left;">Boot do firmware testado no módulo M8</td>
+<td style="text-align: left;">Medir o tempo até o robô ficar pronto para a largada (<a href="https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/526">#526</a>)</td>
+</tr>
+</tbody>
+</table>
 
 
 
