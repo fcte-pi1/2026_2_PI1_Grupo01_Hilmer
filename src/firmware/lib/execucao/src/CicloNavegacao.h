@@ -16,7 +16,9 @@
 #include "ConfiguracaoLocalizacao.h"
 #include "CorrecaoPelasParedes.h"
 #include "ExecutorMovimentos.h"
+#include "PerfilLateral.h"
 #include "IMotores.h"
+#include "LocalizadorLargada.h"
 #include "Mapa.h"
 #include "Movimento.h"
 #include "Navegacao.h"
@@ -81,6 +83,20 @@ struct EntradaCiclo {
 /// chamar `Odometria::definirDirecao(direcao())` a cada ciclo, antes de atualizar a odometria: além
 /// de fixar a direção, isso zera a diferença entre as rodas, que nos giros pequenos do
 /// realinhamento chegaria a virar a direção estimada.
+///
+/// **Largada em qualquer célula** (`ConfiguracaoExecucao::largadaEmQualquerCelula`): o robô não sabe
+/// em que célula foi colocado nem o tamanho do labirinto, só que está virado para o Norte. O
+/// `reiniciar()` troca o mapa pelo de exploração (7 × 23) e põe o robô no meio dele
+/// (`poseInicialOdometria()`, que quem chama também dá à odometria). A cada percepção, a célula
+/// entra como visitada no `LocalizadorLargada`, que descarta as hipóteses de posição e tamanho que
+/// contradizem o que foi visto, e o Flood Fill vai para o objetivo mais próximo entre os das
+/// hipóteses vivas (menos a célula atual). Quando sobra uma hipótese, ou quando o robô está na célula
+/// que é o objetivo de todas, o ciclo **se localiza**: monta o mapa real com as paredes já vistas,
+/// passa a navegação para ele e, dali em diante, converte a pose da odometria (que continua no
+/// referencial da exploração) para o labirinto (`poseNoLabirinto()`). O resto da corrida é a normal.
+/// Se o mapa da exploração deixar de fazer sentido (nenhuma hipótese sobra, ou nenhum objetivo
+/// possível é alcançável), a exploração **recomeça** da célula atual, com o mapa limpo, até
+/// `relargadasMaximas` vezes: a direção continua valendo, porque vem do giroscópio desde a largada.
 ///
 /// **Colisão (#192).** Se `EntradaCiclo::colisao` chega com o robô em movimento (avançando, girando
 /// ou realinhando), o ciclo cancela o movimento, freia, esquece o passo planejado e vai para
@@ -149,6 +165,18 @@ class CicloNavegacao {
   /// Recuos concluídos desde a largada (colisões de que o robô se recuperou).
   uint32_t recuperacoes() const { return recuperacoes_; }
 
+  /// Depuração: quantas percepções já gravaram o mapa, e o que a última viu e gravou. Mostra, no log, em qual
+  /// célula e direção cada parede foi registrada.
+  uint32_t percepcoes() const { return percepcoes_; }
+  /// Quantas vezes o mapa foi apagado por "sem caminho" (`ConfiguracaoExecucao::reiniciosDoMapaNoSemCaminho`).
+  uint8_t reiniciosDoMapa() const { return reiniciosDoMapa_; }
+  /// Leituras laterais do último avanço concluído e quantos avanços já geraram um perfil (para o log).
+  const PerfilLateral& perfilLateral() const { return perfil_; }
+  uint32_t perfisConcluidos() const { return perfisConcluidos_; }
+  Direcao direcaoDoPerfil() const { return direcaoDoPerfil_; }
+  const ClassificadorParede::ResultadoClassificacao& ultimaClassificacao() const { return ultimaClassificacao_; }
+  const Pose& poseDaUltimaPercepcao() const { return poseDaUltimaPercepcao_; }
+
   /// Paredes gravadas no mapa por colisões repetidas (veja a classe).
   uint32_t paredesPorColisao() const { return paredesPorColisao_; }
 
@@ -173,11 +201,54 @@ class CicloNavegacao {
   /// Giros concluídos desde a largada.
   uint32_t girosFeitos() const { return girosFeitos_; }
 
+  /// Pose que a odometria deve adotar depois do `reiniciar()`: a pose dada nele ou, com a largada em
+  /// qualquer célula, o meio do mapa de exploração, na mesma direção.
+  Pose poseInicialOdometria() const { return poseInicialOdometria_; }
+
+  /// `false` enquanto o robô, largado numa célula desconhecida, ainda não descobriu onde está. Na
+  /// largada fixa, sempre `true`.
+  bool localizado() const { return !explorando_; }
+
+  /// Pose da odometria convertida para o labirinto real (igual, na largada fixa). Antes de o robô se
+  /// localizar, devolve a própria pose da exploração.
+  Pose poseNoLabirinto(const Pose& poseOdometria) const;
+
+  /// `false` se a pose da odometria cai fora do labirinto real depois da conversão.
+  bool poseDentroDoLabirinto(const Pose& poseOdometria) const;
+
+  /// Hipóteses de largada da exploração (veja `LocalizadorLargada`).
+  const LocalizadorLargada& localizador() const { return localizador_; }
+
+  /// Quantas vezes a exploração recomeçou da célula atual (veja a classe).
+  uint8_t relargadas() const { return relargadas_; }
+
+  /// Hipótese adotada ao se localizar (só vale com `localizado()` na largada em qualquer célula).
+  HipoteseLargada hipoteseAdotada() const { return hipotese_; }
+
   const Navegacao& navegacao() const { return navegacao_; }
   const ExecutorMovimentos& executor() const { return executor_; }
 
  private:
   void entrarEmPercepcao();
+  /// Grava no mapa o que as amostras mostram, tratando as laterais como desconhecidas quando os sensores
+  /// laterais estão na diagonal e a frente é parede (`ConfiguracaoExecucao::lateraisEmDiagonal`).
+  void atualizarMapaComAmostras();
+  /// Apaga as paredes gravadas (fica só o perímetro), mantendo a célula e a direção atuais.
+  void apagarMapaMantendoAPose();
+
+  /// Exploração: registra a célula, atualiza as hipóteses e, se der, se localiza; senão, mira o
+  /// objetivo mais próximo entre os das hipóteses vivas.
+  void atualizarExploracao();
+
+  /// Adota a hipótese `h`: mapa real, navegação no labirinto e conversão da odometria.
+  void localizar(const HipoteseLargada& h);
+
+  /// Recomeça a exploração da célula atual, com o mapa limpo e todas as hipóteses, gravando de novo
+  /// as paredes da última percepção. `false` se já usou as `relargadasMaximas`.
+  bool relargar();
+
+  /// Entrada com a pose convertida para o referencial do mapa atual.
+  EntradaCiclo paraOMapa(const EntradaCiclo& entrada) const;
   void decidir(IMotores& motores);
   void iniciarGiro(Movimento giro);
 
@@ -186,6 +257,8 @@ class CicloNavegacao {
 
   /// Realinha se o desvio medido nas amostras passa do limiar e ainda há tentativa; senão, gira.
   void realinharOuGirar(Movimento giro);
+  /// `true` se a célula de destino do avanço fica na borda do mapa: há parede garantida no fim dela.
+  bool destinoTerminaNaBorda() const;
 
   /// Desvio lateral pela mediana das leituras da percepção.
   DesvioLateral desvioDasAmostras() const;
@@ -214,6 +287,13 @@ class CicloNavegacao {
   ResultadoConfirmacao ultimaConfirmacao_ = ResultadoConfirmacao::Confirmada;
   uint32_t celulasAvancadas_ = 0;
   uint32_t girosFeitos_ = 0;
+  LocalizadorLargada localizador_;
+  bool explorando_ = false;           ///< Largada em qualquer célula, ainda sem se localizar.
+  HipoteseLargada hipotese_ = {0, 0, 4};
+  int16_t deslocamentoLinhas_ = 0;    ///< Odometria → mapa atual: linhas a subtrair.
+  int16_t deslocamentoColunas_ = 0;   ///< Odometria → mapa atual: colunas a subtrair.
+  uint8_t relargadas_ = 0;
+  Pose poseInicialOdometria_ = {{0, 0}, Direcao::Norte};
   uint32_t realinhamentos_ = 0;
   uint32_t colisoes_ = 0;
   uint32_t recuperacoes_ = 0;
@@ -226,6 +306,15 @@ class CicloNavegacao {
   TipoColisao ultimaColisao_ = TipoColisao::Nenhuma;
   uint16_t ultimaFrenteMm_ = 0;         ///< Última leitura do ToF frontal, a partir da face do sensor.
   bool temFrente_ = false;
+  uint32_t percepcoes_ = 0;
+  uint8_t reiniciosDoMapa_ = 0;
+  ClassificadorParede::ResultadoClassificacao ultimaClassificacao_;
+  Pose poseDaUltimaPercepcao_ = {{0, 0}, Direcao::Norte};
+  PerfilLateral perfil_;                ///< Leituras laterais do último avanço (aberturas nas paredes).
+  Direcao direcaoDoPerfil_ = Direcao::Norte;
+  bool perfilValido_ = false;           ///< O perfil é do avanço que acabou de chegar nesta célula.
+  uint32_t perfisConcluidos_ = 0;
+  bool recuouParaGirar_ = false;        ///< Já recuou para este giro (evita recuar de novo antes dele).
   Movimento giroPendente_ = Movimento::Girar180;  ///< Giro a fazer depois do realinhamento.
   uint8_t realinhamentosNoPasso_ = 0;             ///< Realinhamentos antes do giro pendente.
   bool conferindoRealinhamento_ = false;          ///< Juntando leituras para medir o desvio de novo.

@@ -197,6 +197,17 @@ describe('TelaAoVivo fora do modo ao vivo (corrida de exemplo)', () => {
     expect(props.aoResetar).toHaveBeenCalledOnce();
   });
 
+  it('bateria sem medida (o robô descartou a leitura impossível) aparece como "—", e não como 0 V', async () => {
+    clienteSimulado.definirTabela<Corrida>('corridas', [corridaSimulada({ id: 52 })]);
+    clienteSimulado.definirTabela<Telemetria>('telemetria', [
+      leituraSimulada(1, { corrida_id: 52, tensao_bateria: 0, corrente_bateria: 0 }),
+    ]);
+    render(<PainelReal />);
+    await waitFor(() => expect(cartao('Consumo de bateria').getByText('Sem medida da tensão')).toBeInTheDocument());
+    expect(cartao('Consumo de bateria').getByText('—')).toBeInTheDocument();
+    expect(cartao('Consumo de bateria').queryByText(/0\.0V/)).not.toBeInTheDocument();
+  });
+
   it('Aguardando Largada: mostra o robô na célula de partida com os cards zerados e sem gráfico', async () => {
     clienteSimulado.definirTabela<Corrida>('corridas', [corridaSimulada({ id: 50, numero_tentativa: 2 })]);
     clienteSimulado.definirTabela<Telemetria>('telemetria', [
@@ -215,8 +226,10 @@ describe('TelaAoVivo fora do modo ao vivo (corrida de exemplo)', () => {
     await waitFor(() => expect(cartao('Consumo de bateria').getByText('8.1V · 120 mA')).toBeInTheDocument());
 
     expect(screen.getByRole('button', { name: 'AGUARDANDO LARGADA DO ROBÔ' })).toBeDisabled();
-    expect(cartao('Velocidade média').getByText('0.00 m/s')).toBeInTheDocument();
-    expect(cartao('Velocidade média').getByText('Pico máx: 0.00 m/s')).toBeInTheDocument();
+    // Sem movimento, nada de "0.00 m/s": aparece o traço (#557).
+    expect(cartao('Velocidade média').getByText('—')).toBeInTheDocument();
+    expect(cartao('Velocidade média').getByText('Pico máx: —')).toBeInTheDocument();
+    expect(cartao('Velocidade média').queryByText(/0\.00 m\/s/)).not.toBeInTheDocument();
     expect(cartao('Tempo de conclusão').getByText('00:00.000')).toBeInTheDocument();
     expect(cartao('Tempo de conclusão').getByText(/Pronto na largada · Tentativa 2 de 3/)).toBeInTheDocument();
     expect(limite()).toHaveAttribute('aria-valuenow', '0');

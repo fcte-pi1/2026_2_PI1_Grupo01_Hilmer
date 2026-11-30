@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { CartaoMetrica } from '../componentes/CartaoMetrica';
 import { GradeLabirinto } from '../componentes/GradeLabirinto';
 import {
@@ -7,12 +7,12 @@ import {
   TENSAO_CHEIA_V,
   formatarMinutos,
   formatarTempo,
-  formatarVelocidade,
+  formatarVelocidadeOuTraco,
   notaDaTentativa,
   percentualBateria,
 } from '../lib/formatacao';
 import { mapaConhecido } from '../lib/labirinto';
-import { calcularMetricas, fracaoDoLimite, leiturasDaCorrida } from '../lib/painelAoVivo';
+import { calcularMetricas, fracaoDoLimite, leiturasDaCorrida, serieDeVelocidade } from '../lib/painelAoVivo';
 import type { EstadoPainel, Labirinto, MapaCelula, Orientacao, Posicao, Telemetria } from '../tipos';
 import './TelaAoVivo.css';
 
@@ -39,6 +39,11 @@ interface TelaAoVivoProps {
    * robô, então os botões de iniciar e resetar dão lugar a avisos.
    */
   aoVivo?: boolean;
+  /**
+   * `false` enquanto o robô ainda não descobriu o tamanho do labirinto (largada em qualquer célula): sem
+   * tamanho, não há grade para desenhar. Padrão `true`, que é o dos dados de exemplo.
+   */
+  labirintoDescoberto?: boolean;
   aoIniciar: () => void;
   aoResetar: () => void;
 }
@@ -55,6 +60,7 @@ export function TelaAoVivo({
   leituras,
   tentativa,
   aoVivo = false,
+  labirintoDescoberto = true,
   aoIniciar,
   aoResetar,
 }: TelaAoVivoProps) {
@@ -67,13 +73,15 @@ export function TelaAoVivo({
     : { linha: 0, coluna: 0, orientacao: 'N' };
 
   // Cards: recalculados a cada leitura nova (sem leituras, valores nominais do Frame 01)
-  const metricas = calcularMetricas(leituras);
+  const metricas = calcularMetricas(leituras, tempo);
   const tensao = metricas.tensao ?? TENSAO_CHEIA_V;
   const usoDoLimite = fracaoDoLimite(tempo);
 
   // Antes da largada o robô já manda leituras (parado na célula de partida), mas o gráfico e os
   // cards de velocidade e tempo só passam a contar depois dela (#242).
   const leiturasNaCorrida = leiturasDaCorrida(leituras);
+  // Com o robô mandando velocidade 0, o gráfico mostra a média acumulada pela distância (#557).
+  const serie = useMemo(() => serieDeVelocidade(leituras), [leituras]);
 
   const detalheTempo =
     estado === 'concluido'
@@ -87,21 +95,29 @@ export function TelaAoVivo({
   return (
     <div className="ao-vivo">
       <section className="ao-vivo__mapa cartao" aria-label="Mapa do labirinto">
-        <GradeLabirinto
-          linhas={labirinto.linhas}
-          colunas={labirinto.colunas}
-          mapa={aoVivo ? mapa : mapaConhecido(mapa, percurso)}
-          percurso={percurso}
-          robo={robo}
-        />
+        {labirintoDescoberto ? (
+          <GradeLabirinto
+            linhas={labirinto.linhas}
+            colunas={labirinto.colunas}
+            mapa={aoVivo ? mapa : mapaConhecido(mapa, percurso)}
+            percurso={percurso}
+            robo={robo}
+          />
+        ) : (
+          <p className="grafico-vazio">
+            O robô está se localizando e descobrindo o tamanho do labirinto. O mapa aparece quando ele souber.
+          </p>
+        )}
 
         <div className="ao-vivo__grafico">
-          <h2 className="ao-vivo__titulo">Velocidade (m/s) × tempo (s)</h2>
+          <h2 className="ao-vivo__titulo">
+            Velocidade (m/s) × tempo (s){serie.estimada ? ' · estimada pela distância' : ''}
+          </h2>
           {leiturasNaCorrida.length === 0 ? (
             <p className="grafico-vazio">O gráfico aparece quando a corrida começar.</p>
           ) : (
             <Suspense fallback={<p className="grafico-vazio">Carregando o gráfico…</p>}>
-              <GraficoVelocidade leituras={leiturasNaCorrida} />
+              <GraficoVelocidade leituras={serie.leituras} />
             </Suspense>
           )}
         </div>
@@ -110,13 +126,21 @@ export function TelaAoVivo({
       <aside className="ao-vivo__lateral" aria-label="Telemetria">
         <CartaoMetrica
           rotulo="Consumo de bateria"
-          valor={`${percentualBateria(tensao)}%`}
-          detalhe={`${tensao.toFixed(1)}V · ${metricas.correnteMa} mA`}
+          valor={metricas.semMedidaBateria ? '—' : `${percentualBateria(tensao)}%`}
+          detalhe={
+            metricas.semMedidaBateria
+              ? 'Sem medida da tensão'
+              : `${tensao.toFixed(1)}V · ${metricas.correnteMa} mA`
+          }
         />
         <CartaoMetrica
           rotulo="Velocidade média"
-          valor={formatarVelocidade(metricas.velocidadeMedia)}
-          detalhe={`Pico máx: ${formatarVelocidade(metricas.velocidadePico)}`}
+          valor={formatarVelocidadeOuTraco(metricas.velocidadeMedia)}
+          detalhe={
+            metricas.mediaPelaDistancia
+              ? 'Pela distância (células × 0,18 m ÷ tempo)'
+              : `Pico máx: ${formatarVelocidadeOuTraco(metricas.velocidadePico)}`
+          }
         />
         <CartaoMetrica rotulo="Tempo de conclusão" valor={formatarTempo(tempo)} detalhe={detalheTempo} />
         <div

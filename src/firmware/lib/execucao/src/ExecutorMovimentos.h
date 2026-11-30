@@ -34,7 +34,9 @@ enum class FalhaExecucao : uint8_t {
   SemLeituraTof,      ///< Sem leitura nova do ToF por `tempoMaximoSemLeituraMs` durante o avanço.
   TempoEsgotado,      ///< O avanço (ou um trecho do realinhamento) passou do tempo máximo.
   GiroTempoEsgotado,  ///< O giro não chegou ao rumo no tempo limite (inclusive sem giroscópio válido).
-  ColisoesSeguidas    ///< O ciclo desistiu: colisões demais seguidas, sem concluir uma célula (#192).
+  ColisoesSeguidas,   ///< O ciclo desistiu: colisões demais seguidas, sem concluir uma célula (#192).
+  PoseForaDaMalha,    ///< Ao fim do avanço, a odometria estava fora da malha de células (pose inválida).
+  CelulaForaDoMapa    ///< Ao fim do avanço, a célula da odometria não existe no mapa da navegação.
 };
 
 /// Plano de um realinhamento: o giro pequeno e o trecho reto que levam o robô ao centro do corredor.
@@ -115,7 +117,9 @@ class ExecutorMovimentos {
   /// `distanciaMm` pela odometria. Termina antes se a parede da frente mostrar que o robô voltou ao
   /// centro da célula: o centro fica a `DISTANCIA_CENTRO_A_PAREDE_MM` dela.
   /// @return `false` se outro movimento está em andamento ou se a distância é zero.
-  bool iniciarRecuo(uint16_t distanciaMm);
+  /// @param ignorarCentroPelaFrente `true` recua a distância inteira, sem parar antes quando o ToF frontal
+  ///        já indica o centro da célula (o atalho vale depois de uma colisão, mas não para dar folga ao giro).
+  bool iniciarRecuo(uint16_t distanciaMm, bool ignorarCentroPelaFrente = false);
 
   /// Começa um realinhamento ao centro do corredor (#188), pelo plano dado.
   /// @return `false` se outro movimento está em andamento ou se o plano não desloca nada.
@@ -131,6 +135,9 @@ class ExecutorMovimentos {
 
   /// Define o rumo alvo absoluto, em mili-graus do giroscópio (por exemplo, na largada). Também é o
   /// rumo nominal, a referência do limite do rumo pelo corredor.
+  /// Informa que a célula de destino do avanço (já iniciado) termina em parede garantida, como a borda do labirinto.
+  void definirParedeGarantidaAdiante(bool garantida) { paredeGarantidaAdiante_ = garantida; }
+
   void definirRumoAlvo(int32_t rumoMiligraus) {
     rumoAlvoMiligraus_ = rumoMiligraus;
     rumoNominalMiligraus_ = rumoMiligraus;
@@ -152,6 +159,8 @@ class ExecutorMovimentos {
   /// Quanto falta até o centro de destino, em mm (negativo se passou). Zero fora do avanço ou antes
   /// do primeiro `atualizar()`. Depois do fim, guarda o valor da parada: é o erro de chegada que
   /// a bancada registra.
+  uint8_t ajustesDeChegada() const { return ajustesDeChegada_; }
+  uint16_t ultimaFrenteMm() const { return ultimaFrenteMm_; }
   int32_t restanteMm() const { return static_cast<int32_t>(restanteUm_ / 1000); }
 
   /// Tempo do movimento atual (ou do último), em ms.
@@ -193,6 +202,8 @@ class ExecutorMovimentos {
   /// Rumo pelo corredor (#188): puxa o rumo alvo para o ângulo atual quando o robô anda paralelo às
   /// duas paredes (veja `AJUSTE_RUMO_PELO_CORREDOR_POR_MIL`).
   void ajustarRumoPeloCorredor(const LeituraGiro& giro);
+  /// Desvio de quina (`ConfiguracaoExecucao::desvioParedePertoMm`): afasta o rumo alvo de uma parede lateral muito perto.
+  void desviarDeParedeProxima(const DistanciasLaterais& leitura);
 
   /// Teto da potência base para a distância que falta até o destino (a rampa de desaceleração).
   int16_t tetoParaRestante(int64_t restanteUm) const;
@@ -224,6 +235,10 @@ class ExecutorMovimentos {
   // Realinhamento: as quatro etapas do plano.
   enum class EtapaRealinhamento : uint8_t { GiroIda, Trecho, GiroVolta, Volta };
   int32_t recuoUm_ = 0;  ///< Distância do recuo (negativa, de ré), em µm.
+  uint16_t ultimaFrenteMm_ = 0xFFFF;  ///< Última leitura frontal do avanço (0xFFFF = nenhuma).
+  bool paredeGarantidaAdiante_ = false;  ///< Há parede no fim da célula de destino (borda do labirinto).
+  uint8_t ajustesDeChegada_ = 0;      ///< Quantos ajustes de chegada pela frente o avanço já fez (no máximo 3).
+  bool recuoIgnoraCentro_ = false;  ///< O recuo vai até o fim, sem o atalho "já está no centro pela frente".
   PlanoRealinhamento plano_;
   EtapaRealinhamento etapa_ = EtapaRealinhamento::GiroIda;
   bool etapaComecou_ = false;
