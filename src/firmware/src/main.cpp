@@ -30,7 +30,9 @@
 #include <Wire.h>
 
 #include "AcompanhadorGiro.h"
+#include "AgendaEnvioMapa.h"
 #include "ArmazenamentoMapa.h"
+#include "MapaJson.h"
 #include "AutotesteBoot.h"
 #include "Bateria.h"
 #include "BateriaAdc.h"
@@ -755,6 +757,32 @@ static void enviarLogsParaOPainel() {
 ///
 /// Prioridade 1, a menor, com pilha maior por causa do TLS. As chamadas HTTPS bloqueiam esta tarefa
 /// por até `TEMPO_LIMITE_REDE_MS`, nunca a navegação: a coleta só deixa a amostra no buffer.
+/// Quando mandar o mapa ao banco: durante a corrida, para o painel desenhar as paredes ao vivo, e uma
+/// última vez no fim, para o histórico. Só a tarefa de rede usa.
+static micromouse::AgendaEnvioMapa agendaEnvioMapa;
+
+/// Corpo do envio do mapa. Maior que a pilha da tarefa de rede, por isso fica fora dela.
+static char jsonMapa[micromouse::TAMANHO_MAX_JSON_MAPA + 1];
+
+/// Manda o mapa se for a hora (ver `AgendaEnvioMapa`). A navegação escreve no mapa enquanto ele é lido
+/// aqui; uma célula lida no meio de uma escrita sai corrigida no envio seguinte, e o banco substitui as
+/// células já gravadas.
+static void enviarMapaSeForAHora(uint32_t agora, bool encerramentoPedido) {
+  if (!agendaEnvioMapa.deveEnviar(agora, labirintoInformado, encerramentoPedido)) return;
+  const size_t tamanho = micromouse::MapaJson::serializar(armazenamentoMapa.mapa(), jsonMapa, sizeof(jsonMapa));
+  const micromouse::ResultadoEnvio r = clienteSupabase.enviarMapa(corridaIdAtual, jsonMapa, tamanho);
+  const bool ok = r.codigoHttp >= 200 && r.codigoHttp < 300;
+  agendaEnvioMapa.registrarEnvio(agora, ok, encerramentoPedido);
+  if (encerramentoPedido && ok) {
+    console.println("{\"status\":\"mapa_enviado\",\"final\":true}");
+  } else if (!ok && (encerramentoPedido || (r.codigoHttp >= 400 && r.codigoHttp < 500))) {
+    // Durante a corrida, uma falha de rede passa em silêncio (o próximo envio corrige); recusa do banco
+    // (4xx) e falha do envio final vão para o log.
+    console.printf("{\"status\":\"falha_enviar_mapa\",\"codigo\":%d,\"final\":%s}\n", r.codigoHttp,
+                   encerramentoPedido ? "true" : "false");
+  }
+}
+
 static void tarefaRede(void*) {
   // Sem as credenciais do Supabase o robô não envia telemetria, mas o Wi-Fi e a gravação pelo Wi-Fi
   // (OTA) continuam valendo. Sem nem rede configurada, não há o que fazer aqui.
@@ -814,6 +842,7 @@ static void tarefaRede(void*) {
           if (r.codigoHttp >= 200 && r.codigoHttp < 300) {
             controladorEnvio.iniciarCorrida(corridaId);
             corridaIdAtual = corridaId;
+            agendaEnvioMapa.iniciarCorrida(agora);
             corridaCriada = true;
             portENTER_CRITICAL(&travaCorrida);
             estadoCorrida.ativa = true;
@@ -846,6 +875,7 @@ static void tarefaRede(void*) {
             console.printf("{\"status\":\"falha_definir_labirinto\",\"labirinto\":\"%s\",\"codigo\":%d}\n", nome, r.codigoHttp);
           }
         }
+        enviarMapaSeForAHora(agora, corrida.encerramentoPedido);
         const micromouse::ResultadoCiclo r = controladorEnvio.ciclo(agora);
         if (r == micromouse::ResultadoCiclo::Pausado && !avisouPausa) {
           avisouPausa = true;  // 401/403: a chave ou o token estão errados; não adianta insistir

@@ -110,6 +110,18 @@ ResultadoEnvio EnvioHttpSupabase::definirLabirintoCorrida(uint32_t corridaId, co
   return resultado;
 }
 
+ResultadoEnvio EnvioHttpSupabase::enviarMapa(uint32_t corridaId, const char* json, size_t tamanho) {
+  ResultadoEnvio resultado;
+  char caminho[48];
+  const int escritos = snprintf(caminho, sizeof(caminho), "corridas/%lu/mapa", static_cast<unsigned long>(corridaId));
+  if (escritos <= 0 || static_cast<size_t>(escritos) >= sizeof(caminho) || json == nullptr || tamanho == 0) {
+    resultado.codigoHttp = SEM_CHAMADA;
+    return resultado;
+  }
+  resultado.codigoHttp = postar(caminho, json, tamanho, nullptr);
+  return resultado;
+}
+
 ResultadoEnvio EnvioHttpSupabase::buscarComando(ComandoRobo& comando) {
   ResultadoEnvio resultado;
   String resposta;
