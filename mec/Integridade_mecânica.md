@@ -12,7 +12,7 @@ Foi realizada uma inspeção dos principais elementos estruturais e de montagem 
 |---|---|---|
 | Parafusos e fixações | Fixações conferidas, sem folgas identificadas durante a inspeção | Conforme |
 | Suportes dos sensores | Sensores firmemente fixados e posicionados | Conforme |
-| Rodas | Rodas bambas niveladas, com posicionamento verificado | Conforme |
+| Esferas Deslizantes | Esferas deslizantes niveladas, com posicionamento verificado | Conforme |
 | Chassi | Estrutura sem trincas ou deformações aparentes durante a inspeção | Conforme |
 | Motores | Motores encaixados e devidamente fixados | Conforme |
 | Placas eletrônicas | Placas devidamente fixadas à estrutura | Conforme |
