@@ -18,6 +18,7 @@
 | 5.8 | [Largada e parada remotas pelo dashboard](#58-largada-e-parada-remotas-pelo-dashboard) | 17/11/2026 | 23/11/2026 | Software e Eletrônica | Cláudio Henrique | O robô não tem botão de largada: o operador dá a largada pelo botão INICIAR do dashboard. O comando chega ao robô, que confirma nos logs e larga; o botão de parar interrompe a corrida | Nas corridas da 5.4, a largada foi dada pelo INICIAR sem tocar no robô. Os logs da corrida 70 mostram a sequência completa: "Comando do painel recebido (comando=iniciar)", "Largada pedida", "Largada liberada: o robô começou" e o início da navegação, no mesmo segundo | S | — | Parada de emergência também pelo console remoto (telnet, comando `X`) e pela chave geral. O parar do painel pode levar até 1,5 s mais a chamada HTTPS |
 | 5.9 | [Consulta das corridas concluídas no dashboard (histórico)](#59-consulta-das-corridas-concluidas-no-dashboard) | 22/11/2026 | 23/11/2026 | Software | Ana Carolina Fialho | Com o robô desligado, escolher um labirinto ou todos e abrir uma corrida concluída: ver mapa, trajeto (com reprodução), gráfico de velocidade × tempo, tempo final, velocidade média e de pico, bateria, desafio cumprido (S/N) e logs do robô daquela corrida | Feito com os dados reais do banco (70 corridas): as corridas 66 (não concluída, 10:00,608) e 70 (concluída, 22,830 s) abriram com trajeto, gráfico, cartões e logs. O teste revelou três falhas: velocidade média mostrada como 0,00 m/s em corrida que andou (corrigida no PR #559), mapa não gravado e bateria com 12,7 V | S | — | Issue `#557`, PR `#559`. 184 testes automatizados do frontend passando, com o Supabase simulado |
 | 5.10 | [Regressão da versão da APT (`apt-v1`)](#510-regressao-da-versao-da-apt-apt-v1) | 30/11/2026 | 30/11/2026 | Software | Ana Carolina Fialho | Toda a suíte de testes passando na mesma versão do firmware, com a Flash abaixo de 85%, e essa versão marcada no Git para a APT | Na `main` (commit `38cd9fb`, com o envio do mapa e a bateria sem medida): 847 testes nativos do firmware, 6 ambientes da placa compilando, 73 testes dos scripts de bancada, 145 do backend e 187 do frontend, todos passando. Robô com 36,1% da RAM e 81,7% da Flash. Tag `apt-v1` criada nesse commit | S | — | Issue `#528`. Os labirintos 8×4 e 12×4 não foram construídos (custo e transporte): o ensaio geral da APT é no 4×4 |
+| 5.11 | [Colisão e recuperação no labirinto físico](#511-colisao-e-recuperacao-no-labirinto-fisico) | 27/11/2026 | 01/12/2026 | Software | Eduardo Viana | No labirinto 4×4 físico: passar pelos corredores sem encostar nas paredes, mesmo começando fora do centro; parar antes de encostar na parede da frente; depois de uma batida, recuar e retomar a exploração com o mapa igual ao de antes; falhas registradas com o log e a causa provável | Sem sessão de teste provocado: logs de 11 corridas reais com colisão. 36 paradas diante da parede, nenhuma encostando (ToF frontal de 33 a 66 mm). 41 colisões (40 com o robô preso e 1 impacto de 2269 mg): em 35 o robô recuou e voltou a perceber; 5 foram a 5ª colisão seguida, que encerra a corrida em falha. As corridas 88 e 102 chegaram ao objetivo depois de bater. Causa principal: robô preso em quina | Parcial | — | Issue `#525`. Faltam as passagens começando fora do centro e as batidas provocadas com o mapa comparado antes e depois. Nas corridas 82 e 91 o mapa foi reiniciado logo depois de uma colisão |
 
 ## Regras do tema e onde são comprovadas
 
@@ -47,6 +48,9 @@ O tema do projeto define o que o teste de integração deve demonstrar: o sistem
 | **Leitura da tensão da bateria** | O dashboard mostra 12,7 V e 100% de bateria, mas a LiPo 2S chega no máximo a 8,4 V | Conferir a conversão do ADC no GPIO34 (divisor de 100 kΩ e 33 kΩ) com um multímetro | Em aberto (ver 5.5) |
 | **Mapa de paredes não gravado no histórico** | As corridas consultadas no histórico não têm registros na tabela `mapa_celulas`; o detalhe mostra só o trajeto | Conferir o envio do mapa pelo firmware ao fim da corrida | Em aberto (ver 5.6 e 5.9) |
 | **Robô preso em quinas e aberturas lidas como parede** | Os sensores laterais ficam na diagonal e batiam na quina vizinha | Desvio de quina, ré curta antes do giro e perfil das leituras laterais (190 mm em 4 amostras) | Resolvido (ver 5.4 e 5.6) |
+| **Robô ainda preso em quinas** | Nas corridas de 27/11 a 01/12, 40 das 41 colisões foram de robô preso (motor com potência e ToF frontal parado), com a frente livre e um lado perto da parede. Em 5 corridas, 5 colisões seguidas encerraram a corrida em falha | Ajustes do giro preso e da patinagem; repetir a 5.11 com a versão corrigida | Em aberto (ver 5.11) |
+| **Posição perdida depois de colisões** | Nas corridas 86 e 97, a odometria na falha marcava 435 e 699 mm a leste com o robô na coluna 0. Na 97, isso encerrou a corrida em "célula fora do mapa" 5 s depois da 2ª colisão | Verificar se as rodas girando com o robô preso contam como deslocamento | Em aberto (ver 5.11) |
+| **Corrida concluída depois de falhar** | A corrida 86 está no banco como concluída, com 269,6 s, mas o log mostra a navegação parada em falha por colisões seguidas 30 s depois da largada, sem movimento até o encerramento | Conferir como a corrida foi encerrada e se um encerramento manual pode marcá-la como concluída | Em aberto (ver 5.11) |
 
 ## Detalhamento dos testes
 
@@ -179,4 +183,58 @@ A cobertura do firmware (mínimo de 80%) e o `deno check` das Edge Functions pas
 **Versão marcada.** A tag `apt-v1` aponta para o commit `38cd9fb`. O README do firmware explica como gravar essa versão no robô (pelo cabo ou pelo Wi-Fi).
 
 **Ensaio geral.** A issue previa 3 corridas seguidas, no 4×4, no 8×4 e no 12×4. Como só o labirinto 4×4 foi construído (os de 8×4 e 12×4 foram descartados por custo e transporte, teste de estrutura 1.22), o ensaio geral da APT é feito no 4×4, com a versão `apt-v1` gravada.
+
+### 5.11 Colisão e recuperação no labirinto físico
+
+**Objetivo.** Verificar no labirinto 4×4 físico o tratamento de colisões (RF12, [#15](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/15)) e a recuperação de impacto (RF17, [#29](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/29)). Até aqui, os dois só tinham sido testados no robô simulado (#191 e #192). Issue [#525](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/525).
+
+**Procedimento.** Não houve sessão de teste com colisões provocadas. Os dados são os logs do robô (tabela `logs_robo`, os mesmos do painel "Controle e logs do robô") das corridas de 27/11 a 01/12/2026 no labirinto 4×4 de testes que tiveram colisão, motor travado ou patinagem: corridas 81 a 110, tentativas 75 a 104, com o firmware da `main` desses dias. A corrida 105 ficou de fora, porque juntou várias tentativas numa só corrida. Os números abaixo foram contados nestes arquivos:
+
+- [`525-colisoes.txt`](integracao/dados/525-colisoes.txt): log das 12 corridas, sem as linhas de I²C, em horário de Brasília.
+- [`525-colisoes.csv`](integracao/dados/525-colisoes.csv): uma linha por colisão, com a última leitura dos ToF antes dela e o que o robô fez depois.
+- [`525-paradas-frontais.csv`](integracao/dados/525-paradas-frontais.csv): uma linha por parada diante de parede logo depois de um avanço.
+
+**O que o firmware faz.** Uma colisão é um impacto acima de 2200 mg no acelerômetro ou um robô preso: motor com potência e ToF frontal parado. Depois dela, o robô recua de 10 a 40 mm e percebe as paredes de novo. Na 5ª colisão seguida sem concluir uma célula, a corrida termina em falha (`colisoes_seguidas`). O sensor frontal fica a 50 mm do centro do robô, e a parede da frente fica a 84 mm do centro da célula. Com o robô centrado, a leitura é de cerca de 34 mm; encostado na parede, perto de 0.
+
+**Resultado por critério da issue.**
+
+| Critério | Resultado | Evidência |
+|---|---|---|
+| 10 passagens por corredor começando fora do centro, sem encostar | Não executado | Não houve passagens com o robô posto fora do centro de propósito |
+| 10 aproximações da parede da frente, parando antes de encostar | Aprovado | 36 paradas diante da parede em 8 corridas, com o ToF frontal de 33 a 66 mm (mediana de 47 mm). Nenhuma abaixo de 30 mm |
+| 5 batidas: o robô recua, retoma a exploração e o mapa continua igual | Parcial | Sem batidas provocadas. Das 41 colisões reais, em 35 o robô recuou e voltou a perceber; 5 foram a 5ª colisão seguida, que encerra a corrida; 1 ficou sem registro (o log da corrida 81 termina nela). O único impacto (corrida 102, 2269 mg) foi recuperado, e a corrida chegou ao objetivo. O mapa não foi comparado antes e depois: nas corridas 82 e 91 ele foi reiniciado poucos segundos depois de uma colisão |
+| Falhas registradas com o log e a causa provável | Aprovado | Tabela de falhas abaixo |
+| Resultado registrado em `integracao.md`, com data, procedimento, valores e fotos ou log | Aprovado | Esta seção e os arquivos de dados acima. Sem fotos ou vídeos |
+
+**Corridas analisadas.**
+
+| Corrida (tentativa) | Data | No banco | Colisões | Recuperadas | Motor travado | Desfecho no log |
+|---|---|---|:-:|:-:|:-:|---|
+| 81 (75ª) | 27/11 | Em andamento | 2 | 1 | 2 | O log termina na 2ª colisão |
+| 82 (76ª) | 27/11 | Em andamento | 7 | 6 | 5 | Três largadas: falha `tempo_esgotado` na 1ª e `colisoes_seguidas` na 2ª. O mapa foi reiniciado 3 vezes |
+| 83 (77ª) | 27/11 | Em andamento | 3 | 3 | 2 | O log termina com o robô explorando |
+| 86 (80ª) | 29/11 | Concluída (269,6 s) | 5 | 4 | 1 | Falha `colisoes_seguidas` 30 s depois da largada, sem movimento até o encerramento |
+| 88 (82ª) | 29/11 | Concluída (41,6 s) | 2 | 2 | 1 | Duas colisões depois de 9 células; o robô seguiu até o objetivo |
+| 89 (83ª) | 29/11 | Em andamento | 5 | 4 | 3 | Falha `colisoes_seguidas` |
+| 91 (85ª) | 29/11 | Não concluída | 2 | 2 | 0 | Mapa reiniciado 2 vezes depois da 1ª colisão; corrida parada pelo painel |
+| 97 (91ª) | 01/12 | Não concluída | 2 | 2 | 2 | Falha `celula_fora_do_mapa` 5 s depois da 2ª colisão |
+| 100 (94ª) | 01/12 | Não concluída | 5 | 4 | 4 | Falha `colisoes_seguidas` |
+| 102 (96ª) | 01/12 | Concluída (16,6 s) | 3 | 3 | 1 | Impacto de 2269 mg depois de 2 células, recuperado; o robô seguiu até o objetivo |
+| 110 (104ª) | 01/12 | Em andamento | 5 | 4 | 0 | Falha `colisoes_seguidas` |
+| **Total** | | | **41** | **35** | **21** | |
+
+**Falhas e causas prováveis.**
+
+| Falha | Corridas | O que o log mostra | Causa provável |
+|---|---|---|---|
+| `colisoes_seguidas` | 82, 86, 89, 100 e 110 | Cinco colisões de robô preso seguidas, sem concluir célula. Nas 41 colisões, a última leitura antes delas mostrava a frente livre (mediana de 131 mm; 28 acima de 100 mm) e um dos lados perto da parede (mediana de 63 mm) | Robô preso em quina: o canto do chassi prende na quina ao girar ou avançar, as rodas patinam e o ToF frontal não muda |
+| `celula_fora_do_mapa` | 97 | Depois de 2 colisões, a odometria marcava 699 mm a leste com o robô na coluna 0 | Posição perdida: as rodas girando com o robô preso provavelmente contaram como deslocamento |
+| `tempo_esgotado` | 82 | Um avanço começou e não terminou em 9 s, depois de uma colisão com patinagem | Robô preso sem que a colisão fosse detectada de novo |
+| Mapa reiniciado sem caminho | 82 e 91 | O aviso `mapa_reiniciado_sem_caminho` veio poucos segundos depois de uma colisão. Na 82, logo depois da 1ª colisão, a posição saltou da linha 1 para a linha 3 | Paredes ou posição registradas erradas durante a recuperação |
+
+**Limitações e pendências.**
+
+- Os critérios das passagens começando fora do centro e das 5 batidas provocadas, com o mapa comparado antes e depois (comando `M` do console), não foram executados. Para fechá-los, basta repetir o teste com o roteiro da issue, com o robô na versão corrigida.
+- A corrida 86 aparece como concluída no banco, mas o log mostra falha (ver "Problemas encontrados na integração").
+- A corrida 107, também do período, ficou de fora: não teve colisão, e o objetivo foi dado como alcançado no fim do corredor de largada.
 
