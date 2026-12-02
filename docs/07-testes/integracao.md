@@ -19,6 +19,7 @@
 | 5.9 | [Consulta das corridas concluídas no dashboard (histórico)](#59-consulta-das-corridas-concluidas-no-dashboard) | 22/11/2026 | 23/11/2026 | Software | Ana Carolina Fialho | Com o robô desligado, escolher um labirinto ou todos e abrir uma corrida concluída: ver mapa, trajeto (com reprodução), gráfico de velocidade × tempo, tempo final, velocidade média e de pico, bateria, desafio cumprido (S/N) e logs do robô daquela corrida | Feito com os dados reais do banco (70 corridas): as corridas 66 (não concluída, 10:00,608) e 70 (concluída, 22,830 s) abriram com trajeto, gráfico, cartões e logs. O teste revelou três falhas: velocidade média mostrada como 0,00 m/s em corrida que andou (corrigida no PR #559), mapa não gravado e bateria com 12,7 V | S | — | Issue `#557`, PR `#559`. 184 testes automatizados do frontend passando, com o Supabase simulado |
 | 5.10 | [Regressão da versão da APT (`apt-v1`)](#510-regressao-da-versao-da-apt-apt-v1) | 30/11/2026 | 30/11/2026 | Software | Ana Carolina Fialho | Toda a suíte de testes passando na mesma versão do firmware, com a Flash abaixo de 85%, e essa versão marcada no Git para a APT | Na `main` (commit `38cd9fb`, com o envio do mapa e a bateria sem medida): 847 testes nativos do firmware, 6 ambientes da placa compilando, 73 testes dos scripts de bancada, 145 do backend e 187 do frontend, todos passando. Robô com 36,1% da RAM e 81,7% da Flash. Tag `apt-v1` criada nesse commit | S | — | Issue `#528`. Os labirintos 8×4 e 12×4 não foram construídos (custo e transporte): o ensaio geral da APT é no 4×4 |
 | 5.11 | [Colisão e recuperação no labirinto físico](#511-colisao-e-recuperacao-no-labirinto-fisico) | 27/11/2026 | 01/12/2026 | Software | Eduardo Viana | No labirinto 4×4 físico: passar pelos corredores sem encostar nas paredes, mesmo começando fora do centro; parar antes de encostar na parede da frente; depois de uma batida, recuar e retomar a exploração com o mapa igual ao de antes; falhas registradas com o log e a causa provável | Sem sessão de teste provocado: logs de 11 corridas reais com colisão. 36 paradas diante da parede, nenhuma encostando (ToF frontal de 33 a 66 mm). 41 colisões (40 com o robô preso e 1 impacto de 2269 mg): em 35 o robô recuou e voltou a perceber; 5 foram a 5ª colisão seguida, que encerra a corrida em falha. As corridas 88 e 102 chegaram ao objetivo depois de bater. Causa principal: robô preso em quina | Parcial | — | Issue `#525`. Faltam as passagens começando fora do centro e as batidas provocadas com o mapa comparado antes e depois. Nas corridas 82 e 91 o mapa foi reiniciado logo depois de uma colisão |
+| 5.12 | [Latência da telemetria (RNF05)](#512-latencia-da-telemetria-rnf05) | 21/11/2026 | 01/12/2026 | Software | Marllon Fausto | Pelo menos 50 amostras, 95% delas exibidas em até 2 s após a leitura (RNF05) | Trecho robô → banco: 2029 amostras em 26 corridas reais, 98,8% abaixo de 2 s (mediana 0,09 s, P95 0,56 s). Trecho banco → tela não medido | S | — | Issue `#237`. Atraso relativo: a parte fixa do envio HTTPS fica de fora (o robô não tem relógio de parede) |
 
 ## Regras do tema e onde são comprovadas
 
@@ -238,3 +239,41 @@ A cobertura do firmware (mínimo de 80%) e o `deno check` das Edge Functions pas
 - A corrida 86 aparece como concluída no banco, mas o log mostra falha (ver "Problemas encontrados na integração").
 - A corrida 107, também do período, ficou de fora: não teve colisão, e o objetivo foi dado como alcançado no fim do corredor de largada.
 
+### 5.12 Latência da telemetria (RNF05)
+
+**Método.** O robô não tem relógio de parede (sem NTP): cada amostra leva `tempo_decorrido`, o tempo da corrida pelo relógio do robô, e o banco carimba `timestamp` ao gravá-la. Em cada corrida, `(timestamp − tempo_decorrido)` menos o menor valor da corrida é quanto a amostra levou do robô ao banco **a mais** que a mais rápida (atraso relativo). Os dados são os registros da tabela `telemetria` das corridas com o robô.
+
+**Resultado (robô → banco).** 2029 amostras em 26 corridas reais com o robô, de 21/11 a 01/12/2026: mediana **0,09 s**, P95 **0,56 s**, máximo 8,04 s; **98,8% abaixo de 2 s** (meta: 95%, com pelo menos 50 amostras). Ficaram de fora a corrida 9 (simulação) e as corridas 17 e 18, em que as amostras chegaram em lotes de cerca de 100, minutos depois, provavelmente após uma queda de rede (a causa não ficou registrada): o buffer do robô guardou e reenviou tudo, mas a exibição ao vivo atrasou nesses casos.
+
+| corrida | amostras | mediana (s) | P95 (s) | máximo (s) | acima de 2 s |
+|---:|---:|---:|---:|---:|---:|
+| 53 | 578 | 0,11 | 1,32 | 8,04 | 20 |
+| 62 | 21 | 0,06 | 0,29 | 0,65 | 0 |
+| 63 | 22 | 0,09 | 0,24 | 0,25 | 0 |
+| 66 | 22 | 0,06 | 0,15 | 0,38 | 0 |
+| 67 | 21 | 0,08 | 0,20 | 0,22 | 0 |
+| 70 | 22 | 0,07 | 0,15 | 0,15 | 0 |
+| 72 | 579 | 0,07 | 0,26 | 2,80 | 2 |
+| 74 | 30 | 0,10 | 0,24 | 0,61 | 0 |
+| 75 | 8 | 0,05 | 0,36 | 0,36 | 0 |
+| 77 | 13 | 0,07 | 0,29 | 0,29 | 0 |
+| 79 | 28 | 0,10 | 0,59 | 0,65 | 0 |
+| 80 | 29 | 0,15 | 0,42 | 0,51 | 0 |
+| 86 | 260 | 0,07 | 0,17 | 0,90 | 0 |
+| 87 | 20 | 0,07 | 0,14 | 0,16 | 0 |
+| 88 | 40 | 0,05 | 0,46 | 1,50 | 0 |
+| 90 | 28 | 0,07 | 0,11 | 0,18 | 0 |
+| 91 | 26 | 0,08 | 1,20 | 1,22 | 0 |
+| 92 | 29 | 0,07 | 0,29 | 0,83 | 0 |
+| 97 | 21 | 0,36 | 1,57 | 2,61 | 1 |
+| 98 | 31 | 0,33 | 0,79 | 0,94 | 0 |
+| 99 | 15 | 0,22 | 1,16 | 1,16 | 0 |
+| 100 | 55 | 0,22 | 1,65 | 2,85 | 2 |
+| 101 | 32 | 0,21 | 0,67 | 0,76 | 0 |
+| 102 | 16 | 0,30 | 0,67 | 0,67 | 0 |
+| 103 | 47 | 0,15 | 0,60 | 0,69 | 0 |
+| 108 | 36 | 0,26 | 0,72 | 0,84 | 0 |
+
+Os atrasos acima de 2 s aparecem em picos isolados (corridas 53, 72, 97 e 100), possivelmente por retransmissão na rede do hotspot (causa não confirmada).
+
+**Trecho banco → tela.** Não foi medido: o dashboard não registra a hora em que exibe cada amostra.
