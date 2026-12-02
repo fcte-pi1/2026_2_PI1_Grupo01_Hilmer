@@ -19,6 +19,7 @@
 | 5.9 | [Consulta das corridas concluídas no dashboard (histórico)](#59-consulta-das-corridas-concluidas-no-dashboard) | 22/11/2026 | 23/11/2026 | Software | Ana Carolina Fialho | Com o robô desligado, escolher um labirinto ou todos e abrir uma corrida concluída: ver mapa, trajeto (com reprodução), gráfico de velocidade × tempo, tempo final, velocidade média e de pico, bateria, desafio cumprido (S/N) e logs do robô daquela corrida | Feito com os dados reais do banco (70 corridas): as corridas 66 (não concluída, 10:00,608) e 70 (concluída, 22,830 s) abriram com trajeto, gráfico, cartões e logs. O teste revelou três falhas: velocidade média mostrada como 0,00 m/s em corrida que andou (corrigida no PR #559), mapa não gravado e bateria com 12,7 V | S | — | Issue `#557`, PR `#559`. 184 testes automatizados do frontend passando, com o Supabase simulado |
 | 5.10 | [Regressão da versão da APT (`apt-v1`)](#510-regressao-da-versao-da-apt-apt-v1) | 30/11/2026 | 30/11/2026 | Software | Ana Carolina Fialho | Toda a suíte de testes passando na mesma versão do firmware, com a Flash abaixo de 85%, e essa versão marcada no Git para a APT | Na `main` (commit `38cd9fb`, com o envio do mapa e a bateria sem medida): 847 testes nativos do firmware, 6 ambientes da placa compilando, 73 testes dos scripts de bancada, 145 do backend e 187 do frontend, todos passando. Robô com 36,1% da RAM e 81,7% da Flash. Tag `apt-v1` criada nesse commit | S | — | Issue `#528`. Os labirintos 8×4 e 12×4 não foram construídos (custo e transporte): o ensaio geral da APT é no 4×4 |
 | 5.11 | [Colisão e recuperação no labirinto físico](#511-colisao-e-recuperacao-no-labirinto-fisico) | 27/11/2026 | 01/12/2026 | Software | Eduardo Viana | No labirinto 4×4 físico: passar pelos corredores sem encostar nas paredes, mesmo começando fora do centro; parar antes de encostar na parede da frente; depois de uma batida, recuar e retomar a exploração com o mapa igual ao de antes; falhas registradas com o log e a causa provável | Sem sessão de teste provocado: logs de 11 corridas reais com colisão. 36 paradas diante da parede, nenhuma encostando (ToF frontal de 33 a 66 mm). 41 colisões (40 com o robô preso e 1 impacto de 2269 mg): em 35 o robô recuou e voltou a perceber; 5 foram a 5ª colisão seguida, que encerra a corrida em falha. As corridas 88 e 102 chegaram ao objetivo depois de bater. Causa principal: robô preso em quina | Parcial | — | Issue `#525`. Faltam as passagens começando fora do centro e as batidas provocadas com o mapa comparado antes e depois. Nas corridas 82 e 91 o mapa foi reiniciado logo depois de uma colisão |
+| 5.13 | [Tempo de inicialização e autocalibração (RNF08 e RNF09)](#513-tempo-de-inicializacao-e-autocalibracao-rnf08-e-rnf09) | 27/11/2026 | 01/12/2026 | Software | Rafael Lima e Ana Carolina Fialho | 10 medições do tempo de autocalibração dos sensores até 1 s (RNF08) e 10 medições do tempo de inicialização até o robô ficar pronto para a largada em até 2 s (RNF09), com média, máximo e causas/propostas caso falhe | Autocalibração (17 boots em `logs_robo`): média 198 ms, mediana 141 ms, mín. 10 ms, máx. 716 ms, 17/17 dentro de 1 s (`no_prazo = true`), mas nenhum boot concluiu a calibração dos ToF como calibrada (9 `desvio_fora_da_faixa`, 6 `recusada_por_movimento`, 2 `falha_sensor`); o robô seguiu só com o giroscópio. Boot até o autoteste I²C (`boot_ms`): 5 arquivos gravados de 321 a 328 ms (mediana 322 ms), mais 4 leituras de 329 a 391 ms, todas abaixo de 2 s. Tempo total até `aguardando_largada` não pôde ser medido pelos logs do painel (chegam em lote com o mesmo horário) | Parcial | — | Issue `#526`. Numeração `5.13` reserva `5.12` para o PR `#585`. Em 7 de 24 boots houve `falha_imu` (4 seguidos pela USB em 01/12, voltando após reinício do I²C). Pendente: concluir calibração dos ToF no boot e medir `pronto_ms` até `aguardando_largada` |
 
 ## Regras do tema e onde são comprovadas
 
@@ -51,6 +52,8 @@ O tema do projeto define o que o teste de integração deve demonstrar: o sistem
 | **Robô ainda preso em quinas** | Nas corridas de 27/11 a 01/12, 40 das 41 colisões foram de robô preso (motor com potência e ToF frontal parado), com a frente livre e um lado perto da parede. Em 5 corridas, 5 colisões seguidas encerraram a corrida em falha | Ajustes do giro preso e da patinagem; repetir a 5.11 com a versão corrigida | Em aberto (ver 5.11) |
 | **Posição perdida depois de colisões** | Nas corridas 86 e 97, a odometria na falha marcava 435 e 699 mm a leste com o robô na coluna 0. Na 97, isso encerrou a corrida em "célula fora do mapa" 5 s depois da 2ª colisão | Verificar se as rodas girando com o robô preso contam como deslocamento | Em aberto (ver 5.11) |
 | **Corrida concluída depois de falhar** | A corrida 86 está no banco como concluída, com 269,6 s, mas o log mostra a navegação parada em falha por colisões seguidas 30 s depois da largada, sem movimento até o encerramento | Conferir como a corrida foi encerrada e se um encerramento manual pode marcá-la como concluída | Em aberto (ver 5.11) |
+| **Autocalibração dos ToF não conclui no boot** | Nos 17 boots com registro de calibração de 27/11 a 01/12, nenhum terminou calibrado: 9 deram `desvio_fora_da_faixa`, 6 `recusada_por_movimento` e 2 `falha_sensor`. O robô seguiu só com a calibração do giroscópio | Revisar `REFERENCIAS_TOF_NA_LARGADA` (54 mm a 90°, desvio máximo de 30 mm) para os ToF laterais na diagonal (105–175 mm) e repetir o ensaio com o robô imóvel | Em aberto (ver 5.13) |
+| **Falha intermitente do MPU6050 no boot (`falha_imu`)** | O MPU6050 falhou no boot em 7 de 24 boots no período (27/11 a 01/12) e nas 4 vezes seguidas em que a placa foi reiniciada pela USB em 01/12, voltando após reinício do I²C | Investigar mau contato no módulo MPU6050 ou nos fios do barramento I²C (hipótese ainda em investigação, não confirmada) | Em aberto (ver 5.13) |
 
 ## Detalhamento dos testes
 
@@ -237,4 +240,83 @@ A cobertura do firmware (mínimo de 80%) e o `deno check` das Edge Functions pas
 - Os critérios das passagens começando fora do centro e das 5 batidas provocadas, com o mapa comparado antes e depois (comando `M` do console), não foram executados. Para fechá-los, basta repetir o teste com o roteiro da issue, com o robô na versão corrigida.
 - A corrida 86 aparece como concluída no banco, mas o log mostra falha (ver "Problemas encontrados na integração").
 - A corrida 107, também do período, ficou de fora: não teve colisão, e o objetivo foi dado como alcançado no fim do corredor de largada.
+
+### 5.13 Tempo de inicialização e autocalibração (RNF08 e RNF09)
+
+**Objetivo.** Medir no robô físico o tempo da rotina de autocalibração dos sensores (RNF08, [#26](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/26), meta de até 1 s; RF13, [#16](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/16)) e o tempo de inicialização até o robô ficar pronto para a largada (RNF09, [#27](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/27), meta de até 2 s). Issue [#526](https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer/issues/526).
+
+**Procedimento.** Os dados vêm de duas fontes, cobrindo o período de 27/11/2026 a 01/12/2026 (horários em BRT, UTC-3):
+
+1. **Logs do painel (`logs_robo` do Supabase):** 24 boots registrados em corridas e testes com o robô, contendo os eventos de inicialização da IMU (`imu_iniciada` ou `falha_imu`), autocalibração (`calibracao` com `duracao_ms`, `no_prazo` e `estado`), calibração posterior do giroscópio (`giroscopio_calibrado`) e liberação para largada (`aguardando_largada`).
+2. **Relatório de boot pela serial e pelo telnet (comando `B`):** 5 capturas gravadas na sessão de 01/12/2026 (`serial_boot.log`, `serial_boot_1.log`, `serial_boot_2.log`, `serial_envio.log` e `serial_boot_3.log`) com `boot_ms` e `ok`, além de 4 leituras adicionais de `boot_ms` observadas na mesma sessão sem arquivo salvo.
+
+Os registros consolidados estão nestes arquivos:
+
+- [`526-boots.txt`](integracao/dados/526-boots.txt): linhas de log dos 24 boots em `logs_robo` e os 5 registros de `boot_ms` gravados na sessão (salvo como `.txt` porque o `.gitignore` ignora `*.log`).
+- [`526-boots.csv`](integracao/dados/526-boots.csv): uma linha por boot registrado em `logs_robo`, com data, hora, corrida, estado da IMU, resultado e duração da calibração, calibração do giroscópio e entrada em `aguardando_largada`.
+
+**O que o firmware mede.** No `setup()`, o firmware inicializa os 3 VL53L0X e o barramento I²C, executa o autoteste dos 4 dispositivos (`0x30`, `0x31`, `0x32` e `0x68`) e registra `boot_ms = millis()` no relatório de boot (`prazo_ms = 2000`; ROM e bootloader rodam antes). Em seguida inicia o MPU6050 e, com o autoteste aprovado e a IMU respondendo, executa a `RotinaCalibracao` (orçamento de 1000 ms, 10 amostras dos ToF e 50 do giroscópio a cada 10 ms), emitindo `calibracao` com `duracao_ms`, `no_prazo` e `estado`. Quando essa rotina não conclui com `sucesso`, a tarefa da IMU calibra apenas o giroscópio e o robô entra em `aguardando_largada` com `calibracao=giroscopio`. O script `src/firmware/scripts/medir_inicializacao.py` (PR #579) já consolida esses logs, mas a linha `aguardando_largada` do firmware atual ainda não envia o campo `pronto_ms`.
+
+**Resultado por critério da issue.**
+
+| Critério | Resultado | Evidência |
+|---|---|---|
+| 10 medições do tempo de autocalibração dos sensores, com média e máximo (meta: até 1 s) | Parcial | 17 boots com registro de `calibracao`: média de **198 ms**, mediana de 141 ms, mínimo de 10 ms e máximo de **716 ms**; `no_prazo = true` em **17 de 17**. **Ressalva:** nenhum boot concluiu a calibração dos ToF como calibrada (9 `desvio_fora_da_faixa`, 6 `recusada_por_movimento`, 2 `falha_sensor`); o robô seguiu só com o giroscópio |
+| 10 medições do tempo até "pronto para largada" (meta: até 2 s) | Parcial | 5 relatórios de boot gravados com `boot_ms` entre **321 e 328 ms** (mediana 322 ms), todos com `no_prazo = true`, mais 4 leituras vistas na sessão (329, 368, 387 e 391 ms). O tempo total até `aguardando_largada` não pôde ser medido pelos logs do painel porque todas as linhas do boot chegam num único lote com o mesmo carimbo de hora |
+| Se passar da meta, causa identificada e ajuste feito no firmware ou proposta registrada | Aprovado (propostas registradas) | Nenhuma medição normal passou da meta (os 2 casos acima de 2 s em 01/12 ocorreram após `falha_imu` com reinício do I²C). Causas das falhas da calibração dos ToF, da `falha_imu` e proposta de medição direta com `pronto_ms` registradas abaixo |
+| Resultado registrado em `docs/07-testes/integracao.md`, com data, procedimento, valores e fotos ou log | Aprovado | Esta seção, [`526-boots.txt`](integracao/dados/526-boots.txt) e [`526-boots.csv`](integracao/dados/526-boots.csv) |
+
+**Autocalibração dos sensores (RNF08 · meta: até 1 s).**
+
+| Medida | Valor | Observação |
+|---|---:|---|
+| Boots registrados no período | 24 | 27/11 a 01/12/2026 (`logs_robo`) |
+| Boots com registro de `calibracao` | 17 | Os outros 7 tiveram `falha_imu` no boot e pularam a rotina |
+| Média (`duracao_ms`) | 198 ms | Valor exato: 197,6 ms |
+| Mediana (`duracao_ms`) | 141 ms | — |
+| Mínimo / Máximo (`duracao_ms`) | 10 ms / 716 ms | 716 ms nos 2 boots com `largada_em_qualquer_celula` (corridas 105 e 107) |
+| Dentro da meta (`no_prazo = true`) | 17 / 17 (100%) | Todos abaixo de 1000 ms |
+
+Distribuição do estado final da calibração nos 17 boots:
+
+| Estado de `calibracao` | Ocorrências | Durações observadas (ms) | Efeito no robô |
+|---|---:|---|---|
+| `desvio_fora_da_faixa` | 9 | 141 a 157 | Descarta correção dos ToF; tarefa da IMU calibra só o giroscópio |
+| `recusada_por_movimento` | 6 | 141 a 149 (4 boots); 716 (2 boots) | Descarta calibração do boot; tarefa da IMU calibra só o giroscópio |
+| `falha_sensor` | 2 | 10 e 56 | Leitura da IMU falhou na rotina; tarefa da IMU calibra só o giroscópio |
+| `sucesso` (calibrado) | **0** | — | **Nenhum boot terminou com os ToF calibrados** |
+
+**Ressalva importante:** o tempo de execução cumpre a meta de 1 s em todos os 17 boots, mas o resultado não pode ser tratado como sucesso pleno do RNF08 nem do RF13 porque em nenhum boot a calibração dos ToF foi aceita. Nos 14 boots do período que chegaram a `aguardando_largada` (12 dos 17 acima e 2 recuperados após `falha_imu`), o robô entrou em espera com `calibracao=giroscopio`.
+
+**Boot até o autoteste (`boot_ms`) e tempo até `aguardando_largada` (RNF09 · meta: até 2 s).**
+
+| Captura (sessão 01/12/2026) | `boot_ms` (ms) | `ok` (autoteste) | `prazo_ms` (ms) | Dentro da meta |
+|---|---:|:---:|---:|:---:|
+| `serial_boot.log` | 321 | `false` | 2000 | sim |
+| `serial_boot_1.log` | 321 | `false` | 2000 | sim |
+| `serial_boot_2.log` | 322 | `false` | 2000 | sim |
+| `serial_envio.log` | 322 | `true` | 2000 | sim |
+| `serial_boot_3.log` | 328 | `false` | 2000 | sim |
+
+Resumo dos 5 arquivos gravados: mínimo **321 ms**, mediana **322 ms**, máximo **328 ms**, todos com `no_prazo = true`. Quatro outras leituras de `boot_ms` vistas na mesma sessão, sem arquivo guardado, deram **329, 368, 387 e 391 ms** — todas abaixo de 2000 ms.
+
+Sobre o tempo total até `aguardando_largada`:
+
+- Nos boots normais, todas as linhas enviadas ao painel (`imu_iniciada`, `calibracao`, `giroscopio_calibrado`, `aguardando_largada` e `wifi_conectado`) chegam em um único lote HTTP e recebem o mesmo carimbo de hora no banco, impedindo medir o intervalo em segundos ou milissegundos pelo `logs_robo`.
+- Diferenças de carimbo de hora só apareceram em dois boots de 01/12/2026 em que o MPU6050 falhou na partida e precisou de reinício do I²C: `16:14:47 → 16:14:53` (≈ 5,8 s, corrida 95) e `16:55:55 → 16:55:57` (≈ 2,3 s, corrida 97), ambos horários em BRT. Por envolverem recuperação de falha I²C, esses dois casos não representam o boot normal.
+
+**Falhas observadas, causas e propostas de ajuste.**
+
+| Achado | Frequência | Causa identificada ou hipótese | Ajuste / proposta registrada |
+|---|---|---|---|
+| `desvio_fora_da_faixa` na autocalibração | 9 de 17 boots | Em `ConfiguracaoCalibracao.h`, `REFERENCIAS_TOF_NA_LARGADA` espera 54 mm nas duas laterais (com `DESVIO_MAXIMO_TOF_MM = 30 mm`), assumindo sensores a 90°; no robô real os ToF laterais ficam na diagonal (~45°) e leem ~105 a 175 mm na parede | Ajustar a referência lateral para a leitura nominal na diagonal na célula oficial de partida (ou restringir a rotina do boot ao giroscópio quando não houver referência física fixa para os ToF) |
+| `recusada_por_movimento` na autocalibração | 6 de 17 boots | Oscilação acima de 8 mm nos ToF (4 boots, 141–149 ms) ou acima de 5 °/s no giroscópio nos 2 boots de `largada_em_qualquer_celula` (716 ms), geralmente ao acionar a chave geral com o robô na mão | Manter o robô imóvel no piso ao ligar ou adicionar uma pequena espera de estabilização antes da coleta |
+| `falha_imu` no boot e `falha_sensor` na calibração | 7 de 24 boots (`falha_imu`), incluindo 4 reinícios seguidos pela USB em 01/12; 2 de 17 (`falha_sensor`) | O MPU6050 não respondeu no boot e voltou depois de um reinício do I²C. Hipótese em investigação (não confirmada): mau contato no módulo ou nos fios | Inspecionar soldas, pinos e cabos do MPU6050 no barramento I²C antes da nova rodada de testes |
+| Tempo até `aguardando_largada` não medido nos logs do painel | Todos os boots normais | As linhas do boot são enviadas juntas em um único lote ao Supabase e o firmware ainda não inclui `pronto_ms` na linha `aguardando_largada` | Emitir `"pronto_ms": millis()` na linha `{"status":"aguardando_largada",...}` (campo já lido por `src/firmware/scripts/medir_inicializacao.py`) ou coletar o carimbo de `millis()` na serial em 10 boots |
+
+**Limitações e pendências.**
+
+- **Autocalibração dos ToF (RNF08 / RF13):** falta corrigir a referência dos ToF na calibração do boot e repetir a série de 10 boots até confirmar `estado=sucesso` dentro de 1 s.
+- **Pronto para a largada (RNF09):** falta medir diretamente o instante de `aguardando_largada` (com `pronto_ms` no log do firmware ou `millis()` na serial) em 10 boots seguidos sem falha de IMU, com o robô alimentado apenas pela bateria.
+- **Confiabilidade da IMU no boot:** a causa das falhas recorrentes do MPU6050 (`falha_imu`, 7/24 boots e 4/4 nos reinícios pela USB em 01/12) segue em investigação.
 
