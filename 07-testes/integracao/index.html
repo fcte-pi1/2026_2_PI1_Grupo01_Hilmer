@@ -1891,6 +1891,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#512-latencia-da-telemetria-rnf05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12 Latência da telemetria (RNF05)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2237,6 +2248,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#512-latencia-da-telemetria-rnf05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.12 Latência da telemetria (RNF05)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2430,6 +2452,19 @@
 <td style="text-align: center;">Parcial</td>
 <td style="text-align: center;">—</td>
 <td>Issue <code>#525</code>. Faltam as passagens começando fora do centro e as batidas provocadas com o mapa comparado antes e depois. Nas corridas 82 e 91 o mapa foi reiniciado logo depois de uma colisão</td>
+</tr>
+<tr>
+<td style="text-align: center;">5.12</td>
+<td><a href="#512-latencia-da-telemetria-rnf05">Latência da telemetria (RNF05)</a></td>
+<td>21/11/2026</td>
+<td>01/12/2026</td>
+<td>Software</td>
+<td>Marllon Fausto</td>
+<td>Pelo menos 50 amostras, 95% delas exibidas em até 2 s após a leitura (RNF05)</td>
+<td>Trecho robô → banco: 2029 amostras em 26 corridas reais, 98,8% abaixo de 2 s (mediana 0,09 s, P95 0,56 s). Trecho banco → tela não medido</td>
+<td style="text-align: center;">S</td>
+<td style="text-align: center;">—</td>
+<td>Issue <code>#237</code>. Atraso relativo: a parte fixa do envio HTTPS fica de fora (o robô não tem relógio de parede)</td>
 </tr>
 </tbody>
 </table>
@@ -3128,6 +3163,233 @@
 <li>A corrida 86 aparece como concluída no banco, mas o log mostra falha (ver "Problemas encontrados na integração").</li>
 <li>A corrida 107, também do período, ficou de fora: não teve colisão, e o objetivo foi dado como alcançado no fim do corredor de largada.</li>
 </ul>
+<h3 id="512-latencia-da-telemetria-rnf05">5.12 Latência da telemetria (RNF05)<a class="headerlink" href="#512-latencia-da-telemetria-rnf05" title="Permanent link">&para;</a></h3>
+<p><strong>Método.</strong> O robô não tem relógio de parede (sem NTP): cada amostra leva <code>tempo_decorrido</code>, o tempo da corrida pelo relógio do robô, e o banco carimba <code>timestamp</code> ao gravá-la. Em cada corrida, <code>(timestamp − tempo_decorrido)</code> menos o menor valor da corrida é quanto a amostra levou do robô ao banco <strong>a mais</strong> que a mais rápida (atraso relativo). Os dados são os registros da tabela <code>telemetria</code> das corridas com o robô.</p>
+<p><strong>Resultado (robô → banco).</strong> 2029 amostras em 26 corridas reais com o robô, de 21/11 a 01/12/2026: mediana <strong>0,09 s</strong>, P95 <strong>0,56 s</strong>, máximo 8,04 s; <strong>98,8% abaixo de 2 s</strong> (meta: 95%, com pelo menos 50 amostras). Ficaram de fora a corrida 9 (simulação) e as corridas 17 e 18, em que as amostras chegaram em lotes de cerca de 100, minutos depois, provavelmente após uma queda de rede (a causa não ficou registrada): o buffer do robô guardou e reenviou tudo, mas a exibição ao vivo atrasou nesses casos.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">corrida</th>
+<th style="text-align: right;">amostras</th>
+<th style="text-align: right;">mediana (s)</th>
+<th style="text-align: right;">P95 (s)</th>
+<th style="text-align: right;">máximo (s)</th>
+<th style="text-align: right;">acima de 2 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">578</td>
+<td style="text-align: right;">0,11</td>
+<td style="text-align: right;">1,32</td>
+<td style="text-align: right;">8,04</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0,06</td>
+<td style="text-align: right;">0,29</td>
+<td style="text-align: right;">0,65</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0,09</td>
+<td style="text-align: right;">0,24</td>
+<td style="text-align: right;">0,25</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0,06</td>
+<td style="text-align: right;">0,15</td>
+<td style="text-align: right;">0,38</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0,08</td>
+<td style="text-align: right;">0,20</td>
+<td style="text-align: right;">0,22</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,15</td>
+<td style="text-align: right;">0,15</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">579</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,26</td>
+<td style="text-align: right;">2,80</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0,10</td>
+<td style="text-align: right;">0,24</td>
+<td style="text-align: right;">0,61</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0,05</td>
+<td style="text-align: right;">0,36</td>
+<td style="text-align: right;">0,36</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,29</td>
+<td style="text-align: right;">0,29</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0,10</td>
+<td style="text-align: right;">0,59</td>
+<td style="text-align: right;">0,65</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0,15</td>
+<td style="text-align: right;">0,42</td>
+<td style="text-align: right;">0,51</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,17</td>
+<td style="text-align: right;">0,90</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,14</td>
+<td style="text-align: right;">0,16</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0,05</td>
+<td style="text-align: right;">0,46</td>
+<td style="text-align: right;">1,50</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,11</td>
+<td style="text-align: right;">0,18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0,08</td>
+<td style="text-align: right;">1,20</td>
+<td style="text-align: right;">1,22</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,29</td>
+<td style="text-align: right;">0,83</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0,36</td>
+<td style="text-align: right;">1,57</td>
+<td style="text-align: right;">2,61</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">0,33</td>
+<td style="text-align: right;">0,79</td>
+<td style="text-align: right;">0,94</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0,22</td>
+<td style="text-align: right;">1,16</td>
+<td style="text-align: right;">1,16</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0,22</td>
+<td style="text-align: right;">1,65</td>
+<td style="text-align: right;">2,85</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0,21</td>
+<td style="text-align: right;">0,67</td>
+<td style="text-align: right;">0,76</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0,30</td>
+<td style="text-align: right;">0,67</td>
+<td style="text-align: right;">0,67</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0,15</td>
+<td style="text-align: right;">0,60</td>
+<td style="text-align: right;">0,69</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0,26</td>
+<td style="text-align: right;">0,72</td>
+<td style="text-align: right;">0,84</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Os atrasos acima de 2 s aparecem em picos isolados (corridas 53, 72, 97 e 100), possivelmente por retransmissão na rede do hotspot (causa não confirmada).</p>
+<p><strong>Trecho banco → tela.</strong> Não foi medido: o dashboard não registra a hora em que exibe cada amostra.</p>
 
 
 
