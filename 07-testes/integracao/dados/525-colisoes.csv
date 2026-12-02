@@ -1,0 +1,42 @@
+corrida,tentativa,situacao_no_banco,data,hora,tipo,desvio_mg,celulas,tof_frente_antes_mm,tof_esquerda_antes_mm,tof_direita_antes_mm,desfecho
+81,75,em_andamento,27/11/2026,17:00:38,frente_parada,10,2,242,185,72,recuou e percebeu de novo
+81,75,em_andamento,27/11/2026,17:00:38,frente_parada,11,2,201,159,76,sem registro depois (log termina)
+82,76,em_andamento,27/11/2026,17:01:58,frente_parada,16,1,241,105,132,recuou e percebeu de novo
+82,76,em_andamento,27/11/2026,17:03:15,frente_parada,46,1,252,102,135,recuou e percebeu de novo
+82,76,em_andamento,27/11/2026,17:03:33,frente_parada,16,5,234,54,186,recuou e percebeu de novo
+82,76,em_andamento,27/11/2026,17:03:36,frente_parada,14,5,131,39,190,recuou e percebeu de novo
+82,76,em_andamento,27/11/2026,17:03:41,frente_parada,12,5,161,53,232,recuou e percebeu de novo
+82,76,em_andamento,27/11/2026,17:03:47,frente_parada,3,5,115,40,129,recuou e percebeu de novo
+82,76,em_andamento,27/11/2026,17:03:47,frente_parada,11,5,105,41,122,5a colisao seguida: corrida encerrada em falha
+83,77,em_andamento,27/11/2026,17:25:16,frente_parada,6,2,81,112,84,recuou e percebeu de novo
+83,77,em_andamento,27/11/2026,17:25:21,frente_parada,10,2,52,79,54,recuou e percebeu de novo
+83,77,em_andamento,27/11/2026,17:25:21,frente_parada,5,2,55,78,52,recuou e percebeu de novo
+86,80,concluida,29/11/2026,22:10:16,frente_parada,9,2,60,94,95,recuou e percebeu de novo
+86,80,concluida,29/11/2026,22:10:22,frente_parada,8,2,120,184,48,recuou e percebeu de novo
+86,80,concluida,29/11/2026,22:10:26,frente_parada,3,2,126,198,54,recuou e percebeu de novo
+86,80,concluida,29/11/2026,22:10:30,frente_parada,16,2,160,194,48,recuou e percebeu de novo
+86,80,concluida,29/11/2026,22:10:34,frente_parada,6,2,145,187,57,5a colisao seguida: corrida encerrada em falha
+88,82,concluida,29/11/2026,22:20:26,frente_parada,9,9,90,285,86,recuou e percebeu de novo
+88,82,concluida,29/11/2026,22:20:28,frente_parada,61,9,85,232,92,recuou e percebeu de novo
+89,83,em_andamento,29/11/2026,22:30:45,frente_parada,12,9,80,102,292,recuou e percebeu de novo
+89,83,em_andamento,29/11/2026,22:30:51,frente_parada,17,9,166,217,261,recuou e percebeu de novo
+89,83,em_andamento,29/11/2026,22:30:53,frente_parada,8,9,201,308,88,recuou e percebeu de novo
+89,83,em_andamento,29/11/2026,22:30:53,frente_parada,11,9,192,286,63,recuou e percebeu de novo
+89,83,em_andamento,29/11/2026,22:30:55,frente_parada,12,9,200,283,61,5a colisao seguida: corrida encerrada em falha
+91,85,nao_concluida,29/11/2026,22:49:40,frente_parada,9,0,51,42,327,recuou e percebeu de novo
+91,85,nao_concluida,29/11/2026,22:50:04,frente_parada,27,8,279,391,1070,recuou e percebeu de novo
+97,91,nao_concluida,01/12/2026,16:56:23,frente_parada,11,4,345,112,107,recuou e percebeu de novo
+97,91,nao_concluida,01/12/2026,16:56:28,frente_parada,7,4,172,228,178,recuou e percebeu de novo
+100,94,nao_concluida,01/12/2026,16:59:21,frente_parada,10,10,82,104,51,recuou e percebeu de novo
+100,94,nao_concluida,01/12/2026,16:59:23,frente_parada,16,10,129,162,54,recuou e percebeu de novo
+100,94,nao_concluida,01/12/2026,16:59:23,frente_parada,16,10,102,153,79,recuou e percebeu de novo
+100,94,nao_concluida,01/12/2026,16:59:28,frente_parada,2,10,142,201,73,recuou e percebeu de novo
+100,94,nao_concluida,01/12/2026,16:59:30,frente_parada,10,10,118,161,60,5a colisao seguida: corrida encerrada em falha
+102,96,concluida,01/12/2026,17:03:11,impacto,2269,2,183,95,123,recuou e percebeu de novo
+102,96,concluida,01/12/2026,17:03:19,frente_parada,8,5,212,185,112,recuou e percebeu de novo
+102,96,concluida,01/12/2026,17:03:22,frente_parada,12,5,227,180,219,recuou e percebeu de novo
+110,104,em_andamento,01/12/2026,20:16:43,frente_parada,18,3,1200,539,1200,recuou e percebeu de novo
+110,104,em_andamento,01/12/2026,20:16:45,frente_parada,2,3,55,55,49,recuou e percebeu de novo
+110,104,em_andamento,01/12/2026,20:16:48,frente_parada,9,3,51,53,45,recuou e percebeu de novo
+110,104,em_andamento,01/12/2026,20:16:50,frente_parada,15,3,59,52,45,recuou e percebeu de novo
+110,104,em_andamento,01/12/2026,20:16:50,frente_parada,12,3,60,53,40,5a colisao seguida: corrida encerrada em falha

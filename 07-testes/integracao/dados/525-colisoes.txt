@@ -1,0 +1,1210 @@
+# Logs do robô nas corridas com colisão, motor travado ou patinagem (sem as linhas de I2C). Horário em BRT (UTC-3).
+
+=== corrida 81 (tentativa 75, em_andamento) ===
+27/11/2026 16:46:01 | corrida 81 | corrida_criada corrida_id=81
+27/11/2026 16:59:35 | corrida 81 | comando_do_painel comando=iniciar
+27/11/2026 16:59:35 | corrida 81 | largada_pedida 
+27/11/2026 16:59:35 | corrida 81 | largada_liberada 
+27/11/2026 16:59:35 | corrida 81 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 16:59:35 | corrida 81 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[469, 129, 145]
+27/11/2026 16:59:35 | corrida 81 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 16:59:35 | corrida 81 | largada 
+27/11/2026 16:59:39 | corrida 81 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 16:59:39 | corrida 81 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[288, 135, 241]
+27/11/2026 16:59:39 | corrida 81 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 16:59:39 | corrida 81 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 16:59:39 | corrida 81 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[185, 175, 45]
+27/11/2026 16:59:39 | corrida 81 | navegacao estado=avancando falha=nenhuma celulas=2
+27/11/2026 17:00:38 | corrida 81 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[242, 185, 72]
+27/11/2026 17:00:38 | corrida 81 | navegacao estado=avancando falha=nenhuma celulas=2
+27/11/2026 17:00:38 | corrida 81 | motor_travado 
+27/11/2026 17:00:38 | corrida 81 | colisao tipo=frente_parada desvio_mg=10 celulas=2
+27/11/2026 17:00:38 | corrida 81 | navegacao estado=recuperando falha=nenhuma celulas=2
+27/11/2026 17:00:38 | corrida 81 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:00:38 | corrida 81 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[201, 159, 76]
+27/11/2026 17:00:38 | corrida 81 | navegacao estado=avancando falha=nenhuma celulas=2
+27/11/2026 17:00:38 | corrida 81 | motor_travado 
+27/11/2026 17:00:38 | corrida 81 | colisao tipo=frente_parada desvio_mg=11 celulas=2
+
+=== corrida 82 (tentativa 76, em_andamento) ===
+27/11/2026 17:01:29 | corrida 82 | imu_iniciada who_am_i=0x68
+27/11/2026 17:01:29 | corrida 82 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+27/11/2026 17:01:29 | corrida 82 | bateria situacao=ok mv=12735
+27/11/2026 17:01:29 | corrida 82 | wifi_redes quantidade=2
+27/11/2026 17:01:29 | corrida 82 | giroscopio_calibrado recusadas=0
+27/11/2026 17:01:29 | corrida 82 | aguardando_largada calibracao=giroscopio
+27/11/2026 17:01:29 | corrida 82 | wifi_conectado rede=reserva rssi=-56 ip=172.20.10.2 telnet=23
+27/11/2026 17:01:29 | corrida 82 | corrida_criada corrida_id=82
+27/11/2026 17:01:52 | corrida 82 | comando_do_painel comando=iniciar
+27/11/2026 17:01:52 | corrida 82 | largada_pedida 
+27/11/2026 17:01:54 | corrida 82 | largada_liberada 
+27/11/2026 17:01:54 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:01:54 | corrida 82 | percepcao linha=0 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[127, 107, 110]
+27/11/2026 17:01:54 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=0
+27/11/2026 17:01:54 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:01:54 | corrida 82 | perfil_lateral direcao=L esq=83 dir=79
+27/11/2026 17:01:54 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:01:54 | corrida 82 | percepcao linha=0 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[53, 84, 76]
+27/11/2026 17:01:54 | corrida 82 | aviso motivo=mapa_reiniciado_sem_caminho vez=1
+27/11/2026 17:01:54 | corrida 82 | percepcao linha=0 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[50, 84, 76]
+27/11/2026 17:01:56 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=0
+27/11/2026 17:01:56 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:01:56 | corrida 82 | largada 
+27/11/2026 17:01:56 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:01:56 | corrida 82 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[241, 105, 132]
+27/11/2026 17:01:56 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:01:58 | corrida 82 | ajuste_chegada n=1 frente_mm=160 restante_mm=106
+27/11/2026 17:01:58 | corrida 82 | ajuste_chegada n=2 frente_mm=143 restante_mm=89
+27/11/2026 17:01:58 | corrida 82 | patinagem acao=recuar_e_tentar_de_novo
+27/11/2026 17:01:58 | corrida 82 | colisao tipo=frente_parada desvio_mg=16 celulas=1
+27/11/2026 17:01:58 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=1
+27/11/2026 17:01:58 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:01:58 | corrida 82 | percepcao linha=1 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[133, 116, 96]
+27/11/2026 17:01:58 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[46, 65, 70]
+27/11/2026 17:02:00 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[79, 107, 100]
+27/11/2026 17:02:00 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | perfil_lateral direcao=L esq=67 dir=83
+27/11/2026 17:02:00 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:02:00 | corrida 82 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[50, 60, 264]
+27/11/2026 17:02:02 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=1
+27/11/2026 17:02:02 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:02:02 | corrida 82 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[75, 94, 255]
+27/11/2026 17:02:02 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=1
+27/11/2026 17:02:02 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:02:02 | corrida 82 | ajuste_chegada n=1 frente_mm=131 restante_mm=78
+27/11/2026 17:02:04 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:02:04 | corrida 82 | percepcao linha=2 coluna=0 direcao=S frente=livre esquerda=livre direita=parede tof=[199, 112, 105]
+27/11/2026 17:02:04 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=2
+27/11/2026 17:02:04 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=2
+27/11/2026 17:02:13 | corrida 82 | navegacao estado=falha falha=tempo_esgotado celulas=2
+27/11/2026 17:02:13 | corrida 82 | odometria_na_falha norte_mm=283 leste_mm=12
+27/11/2026 17:02:25 | corrida 82 | comando_do_painel comando=zerar
+27/11/2026 17:02:25 | corrida 82 | encoders_zerados 
+27/11/2026 17:03:10 | corrida 82 | comando_do_painel comando=iniciar
+27/11/2026 17:03:10 | corrida 82 | largada_pedida 
+27/11/2026 17:03:10 | corrida 82 | largada_liberada 
+27/11/2026 17:03:10 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:03:10 | corrida 82 | percepcao linha=2 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[125, 95, 116]
+27/11/2026 17:03:13 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:03:13 | corrida 82 | largada 
+27/11/2026 17:03:13 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:03:13 | corrida 82 | percepcao linha=2 coluna=1 direcao=L frente=livre esquerda=parede direita=parede tof=[252, 102, 135]
+27/11/2026 17:03:13 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:03:13 | corrida 82 | ajuste_chegada n=1 frente_mm=159 restante_mm=106
+27/11/2026 17:03:13 | corrida 82 | ajuste_chegada n=2 frente_mm=148 restante_mm=95
+27/11/2026 17:03:15 | corrida 82 | patinagem acao=recuar_e_tentar_de_novo
+27/11/2026 17:03:15 | corrida 82 | colisao tipo=frente_parada desvio_mg=46 celulas=1
+27/11/2026 17:03:15 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=1
+27/11/2026 17:03:15 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:03:15 | corrida 82 | percepcao linha=2 coluna=1 direcao=L frente=parede esquerda=? direita=? tof=[131, 115, 101]
+27/11/2026 17:03:15 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:03:15 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:03:15 | corrida 82 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=? direita=? tof=[49, 60, 67]
+27/11/2026 17:03:15 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=1
+27/11/2026 17:03:15 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:03:17 | corrida 82 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=? direita=? tof=[77, 98, 94]
+27/11/2026 17:03:17 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=1
+27/11/2026 17:03:17 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:03:17 | corrida 82 | perfil_lateral direcao=N esq=85,83,78,76,75,72,65,65 dir=105,111,110,110,106,106,102,97
+27/11/2026 17:03:17 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:03:17 | corrida 82 | percepcao linha=2 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[48, 62, 86]
+27/11/2026 17:03:17 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=1
+27/11/2026 17:03:17 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:03:17 | corrida 82 | percepcao linha=2 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[81, 94, 116]
+27/11/2026 17:03:17 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=1
+27/11/2026 17:03:19 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:03:19 | corrida 82 | ajuste_chegada n=1 frente_mm=136 restante_mm=82
+27/11/2026 17:03:19 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:03:19 | corrida 82 | percepcao linha=2 coluna=2 direcao=O frente=livre esquerda=livre direita=parede tof=[199, 97, 116]
+27/11/2026 17:03:19 | corrida 82 | aviso motivo=mapa_reiniciado_sem_caminho vez=2
+27/11/2026 17:03:19 | corrida 82 | percepcao linha=2 coluna=2 direcao=O frente=livre esquerda=livre direita=parede tof=[175, 100, 114]
+27/11/2026 17:03:19 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=2
+27/11/2026 17:03:22 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=2
+27/11/2026 17:03:24 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=3
+27/11/2026 17:03:24 | corrida 82 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=? direita=? tof=[47, 64, 65]
+27/11/2026 17:03:24 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=3
+27/11/2026 17:03:24 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=3
+27/11/2026 17:03:24 | corrida 82 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=? direita=? tof=[83, 101, 102]
+27/11/2026 17:03:24 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=3
+27/11/2026 17:03:24 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=3
+27/11/2026 17:03:27 | corrida 82 | perfil_lateral direcao=N esq=90,84,78,73 dir=86,89,89,81
+27/11/2026 17:03:27 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=3
+27/11/2026 17:03:27 | corrida 82 | percepcao linha=2 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[47, 64, 69]
+27/11/2026 17:03:27 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=3
+27/11/2026 17:03:27 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=3
+27/11/2026 17:03:27 | corrida 82 | percepcao linha=2 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[78, 103, 104]
+27/11/2026 17:03:27 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=3
+27/11/2026 17:03:27 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=3
+27/11/2026 17:03:29 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=4
+27/11/2026 17:03:29 | corrida 82 | percepcao linha=2 coluna=2 direcao=O frente=livre esquerda=livre direita=parede tof=[135, 101, 166]
+27/11/2026 17:03:29 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=4
+27/11/2026 17:03:29 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=5
+27/11/2026 17:03:29 | corrida 82 | percepcao linha=2 coluna=1 direcao=O frente=livre esquerda=parede direita=parede tof=[234, 54, 186]
+27/11/2026 17:03:29 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=5
+27/11/2026 17:03:33 | corrida 82 | motor_travado 
+27/11/2026 17:03:33 | corrida 82 | colisao tipo=frente_parada desvio_mg=16 celulas=5
+27/11/2026 17:03:33 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=5
+27/11/2026 17:03:33 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=5
+27/11/2026 17:03:33 | corrida 82 | percepcao linha=2 coluna=1 direcao=O frente=parede esquerda=? direita=? tof=[131, 39, 190]
+27/11/2026 17:03:33 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=5
+27/11/2026 17:03:36 | corrida 82 | motor_travado 
+27/11/2026 17:03:36 | corrida 82 | colisao tipo=frente_parada desvio_mg=14 celulas=5
+27/11/2026 17:03:36 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=5
+27/11/2026 17:03:36 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=5
+27/11/2026 17:03:36 | corrida 82 | percepcao linha=2 coluna=1 direcao=O frente=livre esquerda=parede direita=livre tof=[161, 53, 232]
+27/11/2026 17:03:36 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=5
+27/11/2026 17:03:41 | corrida 82 | motor_travado 
+27/11/2026 17:03:41 | corrida 82 | colisao tipo=frente_parada desvio_mg=12 celulas=5
+27/11/2026 17:03:41 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=5
+27/11/2026 17:03:41 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=5
+27/11/2026 17:03:41 | corrida 82 | percepcao linha=2 coluna=1 direcao=O frente=parede esquerda=? direita=? tof=[115, 40, 129]
+27/11/2026 17:03:41 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=5
+27/11/2026 17:03:47 | corrida 82 | motor_travado 
+27/11/2026 17:03:47 | corrida 82 | colisao tipo=frente_parada desvio_mg=3 celulas=5
+27/11/2026 17:03:47 | corrida 82 | navegacao estado=recuperando falha=nenhuma celulas=5
+27/11/2026 17:03:47 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=5
+27/11/2026 17:03:47 | corrida 82 | percepcao linha=2 coluna=1 direcao=O frente=parede esquerda=? direita=? tof=[105, 41, 122]
+27/11/2026 17:03:47 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=5
+27/11/2026 17:03:47 | corrida 82 | motor_travado 
+27/11/2026 17:03:47 | corrida 82 | colisao tipo=frente_parada desvio_mg=11 celulas=5
+27/11/2026 17:03:47 | corrida 82 | navegacao estado=falha falha=colisoes_seguidas celulas=5
+27/11/2026 17:03:47 | corrida 82 | odometria_na_falha norte_mm=353 leste_mm=10
+27/11/2026 17:03:55 | corrida 82 | comando_do_painel comando=zerar
+27/11/2026 17:03:55 | corrida 82 | encoders_zerados 
+27/11/2026 17:08:14 | corrida 82 | comando_do_painel comando=iniciar
+27/11/2026 17:08:14 | corrida 82 | largada_pedida 
+27/11/2026 17:08:14 | corrida 82 | largada_liberada 
+27/11/2026 17:08:14 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:08:14 | corrida 82 | percepcao linha=2 coluna=0 direcao=O frente=parede esquerda=? direita=? tof=[137, 99, 116]
+27/11/2026 17:08:14 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=0
+27/11/2026 17:08:16 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:08:16 | corrida 82 | perfil_lateral direcao=N esq=81,81,86,84 dir=80,73,72,69
+27/11/2026 17:08:16 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:08:16 | corrida 82 | percepcao linha=2 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[51, 79, 65]
+27/11/2026 17:08:16 | corrida 82 | aviso motivo=mapa_reiniciado_sem_caminho vez=3
+27/11/2026 17:08:16 | corrida 82 | percepcao linha=2 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[50, 76, 64]
+27/11/2026 17:08:16 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=0
+27/11/2026 17:08:16 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:08:16 | corrida 82 | perfil_lateral direcao=L esq=93,87,84,82,82,83,83,83,82,80 dir=105,99,96,93,87,86,83,79,79,73
+27/11/2026 17:08:16 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:08:30 | corrida 82 | percepcao linha=2 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[47, 70, 66]
+27/11/2026 17:08:30 | corrida 82 | navegacao estado=girando falha=nenhuma celulas=0
+27/11/2026 17:08:30 | corrida 82 | largada 
+27/11/2026 17:08:30 | corrida 82 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:08:30 | corrida 82 | perfil_lateral direcao=S esq=84,79,80,80,82,82,81,77,77,77 dir=96,92,93,91,87,88,83,81,77,77
+27/11/2026 17:08:30 | corrida 82 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:08:30 | corrida 82 | percepcao linha=2 coluna=0 direcao=S frente=parede esquerda=? direita=? tof=[49, 69, 75]
+27/11/2026 17:08:30 | corrida 82 | navegacao estado=sem_caminho falha=nenhuma celulas=0
+27/11/2026 17:08:38 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:02 | corrida 82 | comando_do_painel comando=zerar
+27/11/2026 17:09:02 | corrida 82 | encoders_zerados 
+27/11/2026 17:09:24 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:27 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:39 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:42 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:44 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:44 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:48 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:48 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:52 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:55 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:10:06 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:10:13 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:10:17 | corrida 82 | motores_liberados_i2c 
+
+=== corrida 83 (tentativa 77, em_andamento) ===
+27/11/2026 17:22:58 | corrida 83 | imu_iniciada who_am_i=0x68
+27/11/2026 17:22:58 | corrida 83 | calibracao estado=recusada_por_movimento duracao_ms=141 no_prazo=True
+27/11/2026 17:22:58 | corrida 83 | bateria situacao=fraca mv=1458
+27/11/2026 17:22:58 | corrida 83 | wifi_redes quantidade=2
+27/11/2026 17:22:58 | corrida 83 | giroscopio_calibrado recusadas=0
+27/11/2026 17:22:58 | corrida 83 | aguardando_largada calibracao=giroscopio
+27/11/2026 17:22:58 | corrida 83 | bateria situacao=ok mv=7899
+27/11/2026 17:22:58 | corrida 83 | wifi_conectado rede=reserva rssi=-67 ip=172.20.10.2 telnet=23
+27/11/2026 17:22:58 | corrida 83 | corrida_criada corrida_id=83
+27/11/2026 17:24:06 | corrida 83 | motores_liberados_i2c 
+27/11/2026 17:25:10 | corrida 83 | comando_do_painel comando=iniciar
+27/11/2026 17:25:10 | corrida 83 | largada_pedida 
+27/11/2026 17:25:10 | corrida 83 | largada_liberada 
+27/11/2026 17:25:10 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=0
+27/11/2026 17:25:10 | corrida 83 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[385, 99, 118]
+27/11/2026 17:25:10 | corrida 83 | navegacao estado=avancando falha=nenhuma celulas=0
+27/11/2026 17:25:10 | corrida 83 | largada 
+27/11/2026 17:25:10 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=1
+27/11/2026 17:25:10 | corrida 83 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[226, 128, 108]
+27/11/2026 17:25:10 | corrida 83 | navegacao estado=avancando falha=nenhuma celulas=1
+27/11/2026 17:25:12 | corrida 83 | ajuste_chegada n=1 frente_mm=175 restante_mm=121
+27/11/2026 17:25:14 | corrida 83 | ajuste_chegada n=2 frente_mm=122 restante_mm=69
+27/11/2026 17:25:14 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:25:14 | corrida 83 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[46, 68, 72]
+27/11/2026 17:25:14 | corrida 83 | navegacao estado=recuperando falha=nenhuma celulas=2
+27/11/2026 17:25:14 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:25:14 | corrida 83 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[81, 112, 84]
+27/11/2026 17:25:14 | corrida 83 | navegacao estado=girando falha=nenhuma celulas=2
+27/11/2026 17:25:16 | corrida 83 | motor_travado 
+27/11/2026 17:25:16 | corrida 83 | colisao tipo=frente_parada desvio_mg=6 celulas=2
+27/11/2026 17:25:16 | corrida 83 | navegacao estado=recuperando falha=nenhuma celulas=2
+27/11/2026 17:25:16 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:25:16 | corrida 83 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[52, 79, 54]
+27/11/2026 17:25:16 | corrida 83 | navegacao estado=girando falha=nenhuma celulas=2
+27/11/2026 17:25:21 | corrida 83 | colisao tipo=frente_parada desvio_mg=10 celulas=2
+27/11/2026 17:25:21 | corrida 83 | navegacao estado=recuperando falha=nenhuma celulas=2
+27/11/2026 17:25:21 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:25:21 | corrida 83 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[55, 78, 52]
+27/11/2026 17:25:21 | corrida 83 | navegacao estado=girando falha=nenhuma celulas=2
+27/11/2026 17:25:21 | corrida 83 | motor_travado 
+27/11/2026 17:25:21 | corrida 83 | colisao tipo=frente_parada desvio_mg=5 celulas=2
+27/11/2026 17:25:21 | corrida 83 | navegacao estado=recuperando falha=nenhuma celulas=2
+27/11/2026 17:25:21 | corrida 83 | navegacao estado=percebendo falha=nenhuma celulas=2
+27/11/2026 17:25:21 | corrida 83 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[53, 78, 54]
+
+=== corrida 86 (tentativa 80, concluida) ===
+29/11/2026 22:04:42 | corrida 86 | imu_iniciada who_am_i=0x68
+29/11/2026 22:04:42 | corrida 86 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+29/11/2026 22:04:42 | corrida 86 | bateria situacao=ok mv=12735
+29/11/2026 22:04:42 | corrida 86 | wifi_redes quantidade=2
+29/11/2026 22:04:42 | corrida 86 | giroscopio_calibrado recusadas=0
+29/11/2026 22:04:42 | corrida 86 | aguardando_largada calibracao=giroscopio
+29/11/2026 22:04:42 | corrida 86 | wifi_conectado rede=principal rssi=-68 ip=192.168.100.15 telnet=23
+29/11/2026 22:04:42 | corrida 86 | corrida_criada corrida_id=86
+29/11/2026 22:10:02 | corrida 86 | comando_do_painel comando=iniciar
+29/11/2026 22:10:02 | corrida 86 | largada_pedida 
+29/11/2026 22:10:02 | corrida 86 | largada_liberada 
+29/11/2026 22:10:02 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:10:04 | corrida 86 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[365, 103, 112]
+29/11/2026 22:10:04 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=0
+29/11/2026 22:10:04 | corrida 86 | largada 
+29/11/2026 22:10:04 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=1
+29/11/2026 22:10:04 | corrida 86 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[255, 109, 220]
+29/11/2026 22:10:04 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=1
+29/11/2026 22:10:04 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:04 | corrida 86 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[211, 130, 92]
+29/11/2026 22:10:04 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:05 | corrida 86 | ajuste_chegada n=1 frente_mm=80 restante_mm=26
+29/11/2026 22:10:05 | corrida 86 | motores_travados_i2c 
+29/11/2026 22:10:08 | corrida 86 | navegacao estado=aguardando_largada falha=nenhuma celulas=2
+29/11/2026 22:10:08 | corrida 86 | motores_liberados_i2c 
+29/11/2026 22:10:08 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:08 | corrida 86 | percepcao linha=2 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[42, 52, 46]
+29/11/2026 22:10:08 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:08 | corrida 86 | perfil_lateral direcao=N esq=51 dir=49
+29/11/2026 22:10:10 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:10 | corrida 86 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[42, 50, 52]
+29/11/2026 22:10:10 | corrida 86 | navegacao estado=recuperando falha=nenhuma celulas=2
+29/11/2026 22:10:10 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:10 | corrida 86 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[57, 89, 92]
+29/11/2026 22:10:10 | corrida 86 | navegacao estado=girando falha=nenhuma celulas=2
+29/11/2026 22:10:10 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:10 | corrida 86 | perfil_lateral direcao=L esq=67 dir=76
+29/11/2026 22:10:12 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:12 | corrida 86 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[33, 73, 65]
+29/11/2026 22:10:12 | corrida 86 | aviso motivo=mapa_reiniciado_sem_caminho vez=1
+29/11/2026 22:10:12 | corrida 86 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[32, 74, 67]
+29/11/2026 22:10:12 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:12 | corrida 86 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[60, 94, 95]
+29/11/2026 22:10:12 | corrida 86 | navegacao estado=girando falha=nenhuma celulas=2
+29/11/2026 22:10:14 | corrida 86 | motores_travados_i2c 
+29/11/2026 22:10:14 | corrida 86 | navegacao estado=aguardando_largada falha=nenhuma celulas=2
+29/11/2026 22:10:16 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:16 | corrida 86 | colisao tipo=frente_parada desvio_mg=9 celulas=2
+29/11/2026 22:10:16 | corrida 86 | navegacao estado=recuperando falha=nenhuma celulas=2
+29/11/2026 22:10:16 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:18 | corrida 86 | percepcao linha=3 coluna=0 direcao=S frente=parede esquerda=? direita=? tof=[120, 184, 48]
+29/11/2026 22:10:18 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:22 | corrida 86 | colisao tipo=frente_parada desvio_mg=8 celulas=2
+29/11/2026 22:10:22 | corrida 86 | navegacao estado=recuperando falha=nenhuma celulas=2
+29/11/2026 22:10:22 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:22 | corrida 86 | percepcao linha=3 coluna=0 direcao=S frente=parede esquerda=? direita=? tof=[126, 198, 54]
+29/11/2026 22:10:22 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:26 | corrida 86 | colisao tipo=frente_parada desvio_mg=3 celulas=2
+29/11/2026 22:10:26 | corrida 86 | navegacao estado=recuperando falha=nenhuma celulas=2
+29/11/2026 22:10:26 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:26 | corrida 86 | percepcao linha=3 coluna=0 direcao=S frente=livre esquerda=livre direita=parede tof=[160, 194, 48]
+29/11/2026 22:10:26 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:30 | corrida 86 | colisao tipo=frente_parada desvio_mg=16 celulas=2
+29/11/2026 22:10:30 | corrida 86 | navegacao estado=recuperando falha=nenhuma celulas=2
+29/11/2026 22:10:30 | corrida 86 | motores_travados_i2c 
+29/11/2026 22:10:32 | corrida 86 | navegacao estado=aguardando_largada falha=nenhuma celulas=2
+29/11/2026 22:10:32 | corrida 86 | motores_liberados_i2c 
+29/11/2026 22:10:32 | corrida 86 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:10:32 | corrida 86 | percepcao linha=3 coluna=0 direcao=S frente=livre esquerda=parede direita=parede tof=[145, 187, 57]
+29/11/2026 22:10:32 | corrida 86 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:10:34 | corrida 86 | motor_travado 
+29/11/2026 22:10:34 | corrida 86 | colisao tipo=frente_parada desvio_mg=6 celulas=2
+29/11/2026 22:10:34 | corrida 86 | navegacao estado=falha falha=colisoes_seguidas celulas=2
+29/11/2026 22:10:34 | corrida 86 | odometria_na_falha norte_mm=533 leste_mm=435
+29/11/2026 22:14:32 | corrida 86 | corrida_encerrada 
+
+=== corrida 88 (tentativa 82, concluida) ===
+29/11/2026 22:16:45 | corrida 88 | motores_liberados_i2c 
+29/11/2026 22:16:45 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=6
+29/11/2026 22:16:45 | corrida 88 | percepcao linha=3 coluna=2 direcao=N frente=parede esquerda=livre direita=? tof=[64, 112, 111]
+29/11/2026 22:16:45 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=6
+29/11/2026 22:16:47 | corrida 88 | comando_do_painel comando=parar
+29/11/2026 22:16:47 | corrida 88 | pronto_para_nova_tentativa 
+29/11/2026 22:16:47 | corrida 88 | parada_remota 
+29/11/2026 22:16:47 | corrida 88 | corrida_encerrada 
+29/11/2026 22:16:47 | corrida 88 | corrida_criada corrida_id=88
+29/11/2026 22:19:56 | corrida 88 | comando_do_painel comando=iniciar
+29/11/2026 22:19:56 | corrida 88 | largada_pedida 
+29/11/2026 22:19:56 | corrida 88 | largada_liberada 
+29/11/2026 22:19:56 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:19:56 | corrida 88 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=livre direita=parede tof=[355, 102, 114]
+29/11/2026 22:19:56 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=0
+29/11/2026 22:19:56 | corrida 88 | largada 
+29/11/2026 22:19:58 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=1
+29/11/2026 22:19:58 | corrida 88 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[249, 105, 271]
+29/11/2026 22:19:58 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=1
+29/11/2026 22:19:58 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:19:58 | corrida 88 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[203, 119, 92]
+29/11/2026 22:19:58 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:20:02 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:20:02 | corrida 88 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[47, 82, 83]
+29/11/2026 22:20:02 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=3
+29/11/2026 22:20:02 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:20:02 | corrida 88 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[75, 117, 91]
+29/11/2026 22:20:02 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=3
+29/11/2026 22:20:03 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=3
+29/11/2026 22:20:03 | corrida 88 | perfil_lateral direcao=L esq=80 dir=63
+29/11/2026 22:20:03 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:20:03 | corrida 88 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[35, 77, 61]
+29/11/2026 22:20:03 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=3
+29/11/2026 22:20:05 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:20:05 | corrida 88 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[60, 102, 118]
+29/11/2026 22:20:05 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=3
+29/11/2026 22:20:05 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=3
+29/11/2026 22:20:05 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=4
+29/11/2026 22:20:05 | corrida 88 | percepcao linha=2 coluna=0 direcao=S frente=livre esquerda=livre direita=parede tof=[197, 114, 119]
+29/11/2026 22:20:05 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=4
+29/11/2026 22:20:07 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=4
+29/11/2026 22:20:07 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:20:07 | corrida 88 | percepcao linha=2 coluna=1 direcao=L frente=livre esquerda=livre direita=livre tof=[201, 292, 280]
+29/11/2026 22:20:07 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=5
+29/11/2026 22:20:09 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=6
+29/11/2026 22:20:09 | corrida 88 | percepcao linha=2 coluna=2 direcao=L frente=parede esquerda=livre direita=livre tof=[42, 73, 87]
+29/11/2026 22:20:09 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=6
+29/11/2026 22:20:09 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=6
+29/11/2026 22:20:09 | corrida 88 | percepcao linha=2 coluna=2 direcao=L frente=parede esquerda=livre direita=livre tof=[74, 116, 119]
+29/11/2026 22:20:09 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=6
+29/11/2026 22:20:09 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=6
+29/11/2026 22:20:11 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:20:11 | corrida 88 | percepcao linha=3 coluna=2 direcao=N frente=parede esquerda=livre direita=? tof=[60, 89, 103]
+29/11/2026 22:20:11 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=7
+29/11/2026 22:20:11 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:20:11 | corrida 88 | percepcao linha=3 coluna=2 direcao=N frente=parede esquerda=livre direita=? tof=[84, 126, 130]
+29/11/2026 22:20:11 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=7
+29/11/2026 22:20:14 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=7
+29/11/2026 22:20:14 | corrida 88 | perfil_lateral direcao=L esq=114,122,124,119,118,116,109,96 dir=107,100,95,92,90,90,88,85
+29/11/2026 22:20:14 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:20:14 | corrida 88 | percepcao linha=3 coluna=2 direcao=L frente=parede esquerda=? direita=? tof=[48, 91, 83]
+29/11/2026 22:20:14 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=7
+29/11/2026 22:20:14 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:20:14 | corrida 88 | percepcao linha=3 coluna=2 direcao=L frente=parede esquerda=? direita=? tof=[72, 124, 120]
+29/11/2026 22:20:14 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=7
+29/11/2026 22:20:14 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=7
+29/11/2026 22:20:16 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=8
+29/11/2026 22:20:16 | corrida 88 | percepcao linha=2 coluna=2 direcao=S frente=livre esquerda=parede direita=livre tof=[144, 158, 77]
+29/11/2026 22:20:16 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=8
+29/11/2026 22:20:16 | corrida 88 | ajuste_chegada n=1 frente_mm=190 restante_mm=136
+29/11/2026 22:20:18 | corrida 88 | ajuste_chegada n=2 frente_mm=94 restante_mm=40
+29/11/2026 22:20:18 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:20:18 | corrida 88 | percepcao linha=0 coluna=2 direcao=S frente=parede esquerda=? direita=livre tof=[41, 59, 104]
+29/11/2026 22:20:18 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:20:18 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:20:18 | corrida 88 | percepcao linha=0 coluna=2 direcao=S frente=parede esquerda=? direita=livre tof=[72, 96, 137]
+29/11/2026 22:20:18 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=9
+29/11/2026 22:20:22 | corrida 88 | motores_travados_i2c 
+29/11/2026 22:20:22 | corrida 88 | navegacao estado=aguardando_largada falha=nenhuma celulas=9
+29/11/2026 22:20:24 | corrida 88 | motores_liberados_i2c 
+29/11/2026 22:20:24 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:20:24 | corrida 88 | percepcao linha=0 coluna=2 direcao=S frente=parede esquerda=? direita=livre tof=[90, 285, 86]
+29/11/2026 22:20:24 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=9
+29/11/2026 22:20:26 | corrida 88 | motor_travado 
+29/11/2026 22:20:26 | corrida 88 | colisao tipo=frente_parada desvio_mg=9 celulas=9
+29/11/2026 22:20:26 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:20:26 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:20:26 | corrida 88 | percepcao linha=0 coluna=2 direcao=S frente=parede esquerda=? direita=livre tof=[85, 232, 92]
+29/11/2026 22:20:26 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=9
+29/11/2026 22:20:28 | corrida 88 | colisao tipo=frente_parada desvio_mg=61 celulas=9
+29/11/2026 22:20:28 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:20:30 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:20:30 | corrida 88 | percepcao linha=0 coluna=2 direcao=S frente=parede esquerda=? direita=livre tof=[92, 272, 83]
+29/11/2026 22:20:30 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=9
+29/11/2026 22:20:32 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:20:32 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=10
+29/11/2026 22:20:32 | corrida 88 | percepcao linha=0 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[46, 71, 88]
+29/11/2026 22:20:32 | corrida 88 | navegacao estado=recuperando falha=nenhuma celulas=10
+29/11/2026 22:20:34 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=10
+29/11/2026 22:20:34 | corrida 88 | percepcao linha=0 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[74, 111, 111]
+29/11/2026 22:20:34 | corrida 88 | navegacao estado=girando falha=nenhuma celulas=10
+29/11/2026 22:20:34 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=10
+29/11/2026 22:20:36 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=11
+29/11/2026 22:20:36 | corrida 88 | percepcao linha=1 coluna=3 direcao=N frente=livre esquerda=parede direita=parede tof=[241, 112, 111]
+29/11/2026 22:20:36 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=11
+29/11/2026 22:20:36 | corrida 88 | navegacao estado=percebendo falha=nenhuma celulas=12
+29/11/2026 22:20:36 | corrida 88 | percepcao linha=2 coluna=3 direcao=N frente=livre esquerda=parede direita=parede tof=[214, 127, 93]
+29/11/2026 22:20:36 | corrida 88 | navegacao estado=avancando falha=nenhuma celulas=12
+29/11/2026 22:20:38 | corrida 88 | corrida_encerrada 
+
+=== corrida 89 (tentativa 83, em_andamento) ===
+29/11/2026 22:26:54 | corrida 89 | imu_iniciada who_am_i=0x68
+29/11/2026 22:26:54 | corrida 89 | calibracao estado=desvio_fora_da_faixa duracao_ms=157 no_prazo=True
+29/11/2026 22:26:54 | corrida 89 | bateria situacao=ok mv=12735
+29/11/2026 22:26:54 | corrida 89 | wifi_redes quantidade=2
+29/11/2026 22:26:54 | corrida 89 | giroscopio_calibrado recusadas=0
+29/11/2026 22:26:54 | corrida 89 | aguardando_largada calibracao=giroscopio
+29/11/2026 22:26:54 | corrida 89 | wifi_conectado rede=principal rssi=-50 ip=192.168.100.15 telnet=23
+29/11/2026 22:26:54 | corrida 89 | corrida_criada corrida_id=89
+29/11/2026 22:30:21 | corrida 89 | comando_do_painel comando=iniciar
+29/11/2026 22:30:21 | corrida 89 | largada_pedida 
+29/11/2026 22:30:21 | corrida 89 | largada_liberada 
+29/11/2026 22:30:21 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:30:21 | corrida 89 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[369, 111, 101]
+29/11/2026 22:30:21 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=0
+29/11/2026 22:30:21 | corrida 89 | largada 
+29/11/2026 22:30:24 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=1
+29/11/2026 22:30:24 | corrida 89 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[193, 125, 130]
+29/11/2026 22:30:24 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=1
+29/11/2026 22:30:24 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:30:24 | corrida 89 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[212, 146, 87]
+29/11/2026 22:30:24 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:30:26 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:30:26 | corrida 89 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[46, 75, 79]
+29/11/2026 22:30:26 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=3
+29/11/2026 22:30:26 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:30:26 | corrida 89 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[73, 114, 87]
+29/11/2026 22:30:26 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=3
+29/11/2026 22:30:28 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=3
+29/11/2026 22:30:28 | corrida 89 | perfil_lateral direcao=L esq=70 dir=61
+29/11/2026 22:30:28 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:30:28 | corrida 89 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[38, 73, 59]
+29/11/2026 22:30:28 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=3
+29/11/2026 22:30:28 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:30:28 | corrida 89 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[67, 107, 180]
+29/11/2026 22:30:28 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=3
+29/11/2026 22:30:28 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=3
+29/11/2026 22:30:30 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=4
+29/11/2026 22:30:30 | corrida 89 | percepcao linha=2 coluna=0 direcao=S frente=livre esquerda=livre direita=parede tof=[127, 113, 115]
+29/11/2026 22:30:30 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=4
+29/11/2026 22:30:30 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=4
+29/11/2026 22:30:32 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:30:32 | corrida 89 | percepcao linha=2 coluna=1 direcao=L frente=livre esquerda=livre direita=livre tof=[196, 284, 283]
+29/11/2026 22:30:32 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=5
+29/11/2026 22:30:32 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=6
+29/11/2026 22:30:32 | corrida 89 | percepcao linha=2 coluna=2 direcao=L frente=parede esquerda=livre direita=livre tof=[40, 71, 85]
+29/11/2026 22:30:32 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=6
+29/11/2026 22:30:34 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=6
+29/11/2026 22:30:34 | corrida 89 | percepcao linha=2 coluna=2 direcao=L frente=parede esquerda=livre direita=livre tof=[75, 113, 120]
+29/11/2026 22:30:34 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=6
+29/11/2026 22:30:34 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=6
+29/11/2026 22:30:36 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:30:36 | corrida 89 | percepcao linha=3 coluna=2 direcao=N frente=parede esquerda=livre direita=? tof=[66, 92, 102]
+29/11/2026 22:30:36 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=7
+29/11/2026 22:30:36 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:30:36 | corrida 89 | percepcao linha=3 coluna=2 direcao=N frente=parede esquerda=livre direita=? tof=[88, 135, 117]
+29/11/2026 22:30:36 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=7
+29/11/2026 22:30:36 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=7
+29/11/2026 22:30:36 | corrida 89 | perfil_lateral direcao=L esq=95,103,101,101,93 dir=97,90,87,84,82
+29/11/2026 22:30:36 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:30:36 | corrida 89 | percepcao linha=3 coluna=2 direcao=L frente=parede esquerda=? direita=? tof=[50, 86, 80]
+29/11/2026 22:30:38 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=7
+29/11/2026 22:30:38 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:30:38 | corrida 89 | percepcao linha=3 coluna=2 direcao=L frente=parede esquerda=? direita=? tof=[75, 124, 121]
+29/11/2026 22:30:38 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=7
+29/11/2026 22:30:38 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=7
+29/11/2026 22:30:40 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=8
+29/11/2026 22:30:40 | corrida 89 | percepcao linha=2 coluna=2 direcao=S frente=livre esquerda=parede direita=livre tof=[237, 177, 69]
+29/11/2026 22:30:40 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=8
+29/11/2026 22:30:40 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:40 | corrida 89 | percepcao linha=1 coluna=2 direcao=S frente=livre esquerda=livre direita=livre tof=[187, 270, 70]
+29/11/2026 22:30:40 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=9
+29/11/2026 22:30:42 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:42 | corrida 89 | perfil_lateral direcao=L esq=162,153,153,148,143,141,135,132,122,113,105,99,95,86 dir=328,330,325,324,333,336,336,328,328,313,308,309,310,294
+29/11/2026 22:30:42 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:42 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=parede esquerda=? direita=livre tof=[48, 72, 250]
+29/11/2026 22:30:42 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:30:42 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:42 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=parede esquerda=? direita=livre tof=[80, 102, 292]
+29/11/2026 22:30:42 | corrida 89 | navegacao estado=girando falha=nenhuma celulas=9
+29/11/2026 22:30:45 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:45 | corrida 89 | motor_travado 
+29/11/2026 22:30:45 | corrida 89 | colisao tipo=frente_parada desvio_mg=12 celulas=9
+29/11/2026 22:30:45 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:30:47 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:47 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=livre esquerda=livre direita=livre tof=[189, 294, 261]
+29/11/2026 22:30:47 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:49 | corrida 89 | motores_travados_i2c 
+29/11/2026 22:30:49 | corrida 89 | navegacao estado=aguardando_largada falha=nenhuma celulas=9
+29/11/2026 22:30:49 | corrida 89 | motores_liberados_i2c 
+29/11/2026 22:30:51 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:51 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=livre esquerda=livre direita=livre tof=[166, 217, 261]
+29/11/2026 22:30:51 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:51 | corrida 89 | motor_travado 
+29/11/2026 22:30:51 | corrida 89 | colisao tipo=frente_parada desvio_mg=17 celulas=9
+29/11/2026 22:30:51 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:30:51 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:51 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=livre esquerda=livre direita=parede tof=[201, 308, 88]
+29/11/2026 22:30:51 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:51 | corrida 89 | motor_travado 
+29/11/2026 22:30:53 | corrida 89 | colisao tipo=frente_parada desvio_mg=8 celulas=9
+29/11/2026 22:30:53 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:30:53 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:53 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=livre esquerda=livre direita=parede tof=[192, 286, 63]
+29/11/2026 22:30:53 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:53 | corrida 89 | colisao tipo=frente_parada desvio_mg=11 celulas=9
+29/11/2026 22:30:53 | corrida 89 | navegacao estado=recuperando falha=nenhuma celulas=9
+29/11/2026 22:30:53 | corrida 89 | navegacao estado=percebendo falha=nenhuma celulas=9
+29/11/2026 22:30:53 | corrida 89 | percepcao linha=1 coluna=2 direcao=L frente=livre esquerda=livre direita=parede tof=[200, 283, 61]
+29/11/2026 22:30:53 | corrida 89 | navegacao estado=avancando falha=nenhuma celulas=9
+29/11/2026 22:30:55 | corrida 89 | colisao tipo=frente_parada desvio_mg=12 celulas=9
+29/11/2026 22:30:55 | corrida 89 | navegacao estado=falha falha=colisoes_seguidas celulas=9
+29/11/2026 22:30:55 | corrida 89 | odometria_na_falha norte_mm=125 leste_mm=327
+
+=== corrida 91 (tentativa 85, nao_concluida) ===
+29/11/2026 22:49:25 | corrida 91 | comando_do_painel comando=zerar
+29/11/2026 22:49:25 | corrida 91 | pronto_para_nova_tentativa 
+29/11/2026 22:49:25 | corrida 91 | corrida_criada corrida_id=91
+29/11/2026 22:49:34 | corrida 91 | comando_do_painel comando=iniciar
+29/11/2026 22:49:34 | corrida 91 | largada_pedida 
+29/11/2026 22:49:34 | corrida 91 | largada_liberada 
+29/11/2026 22:49:34 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:49:34 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[51, 84, 75]
+29/11/2026 22:49:34 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=0
+29/11/2026 22:49:36 | corrida 91 | motores_travados_i2c 
+29/11/2026 22:49:36 | corrida 91 | navegacao estado=aguardando_largada falha=nenhuma celulas=0
+29/11/2026 22:49:38 | corrida 91 | motores_liberados_i2c 
+29/11/2026 22:49:38 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:49:38 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[196, 84, 185]
+29/11/2026 22:49:38 | corrida 91 | aviso motivo=mapa_reiniciado_sem_caminho vez=1
+29/11/2026 22:49:38 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[194, 85, 196]
+29/11/2026 22:49:38 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=0
+29/11/2026 22:49:38 | corrida 91 | perfil_lateral direcao=N esq=83,84,80,78,76,67,67,63,56,46,40,44,42,41,43 dir=193,199,197,233,255,392,448,536,532,585,558,524,496,406,388
+29/11/2026 22:49:38 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:49:38 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[51, 42, 327]
+29/11/2026 22:49:38 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=0
+29/11/2026 22:49:40 | corrida 91 | largada 
+29/11/2026 22:49:40 | corrida 91 | colisao tipo=frente_parada desvio_mg=9 celulas=0
+29/11/2026 22:49:40 | corrida 91 | navegacao estado=recuperando falha=nenhuma celulas=0
+29/11/2026 22:49:40 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=0
+29/11/2026 22:49:40 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[135, 57, 168]
+29/11/2026 22:49:40 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=0
+29/11/2026 22:49:42 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=0
+29/11/2026 22:49:42 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=1
+29/11/2026 22:49:42 | corrida 91 | percepcao linha=0 coluna=1 direcao=L frente=livre esquerda=parede direita=parede tof=[186, 124, 100]
+29/11/2026 22:49:42 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=1
+29/11/2026 22:49:42 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=2
+29/11/2026 22:49:42 | corrida 91 | percepcao linha=0 coluna=2 direcao=L frente=livre esquerda=parede direita=livre tof=[171, 124, 258]
+29/11/2026 22:49:44 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=2
+29/11/2026 22:49:44 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:49:44 | corrida 91 | percepcao linha=0 coluna=3 direcao=L frente=parede esquerda=? direita=livre tof=[38, 62, 75]
+29/11/2026 22:49:44 | corrida 91 | navegacao estado=recuperando falha=nenhuma celulas=3
+29/11/2026 22:49:46 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:49:46 | corrida 91 | percepcao linha=0 coluna=3 direcao=L frente=parede esquerda=? direita=livre tof=[77, 106, 124]
+29/11/2026 22:49:46 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=3
+29/11/2026 22:49:46 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=3
+29/11/2026 22:49:46 | corrida 91 | perfil_lateral direcao=N esq=113,115,113,111,108,105,101,99,91,88,82,79 dir=125,126,122,123,118,118,116,112,109,102,99,93
+29/11/2026 22:49:46 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:49:48 | corrida 91 | percepcao linha=0 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[40, 67, 81]
+29/11/2026 22:49:48 | corrida 91 | aviso motivo=mapa_reiniciado_sem_caminho vez=2
+29/11/2026 22:49:48 | corrida 91 | percepcao linha=0 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[41, 65, 80]
+29/11/2026 22:49:48 | corrida 91 | navegacao estado=recuperando falha=nenhuma celulas=3
+29/11/2026 22:49:48 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=3
+29/11/2026 22:49:48 | corrida 91 | percepcao linha=0 coluna=3 direcao=N frente=parede esquerda=? direita=? tof=[73, 97, 119]
+29/11/2026 22:49:48 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=3
+29/11/2026 22:49:48 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=3
+29/11/2026 22:49:50 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=4
+29/11/2026 22:49:50 | corrida 91 | percepcao linha=0 coluna=2 direcao=O frente=livre esquerda=parede direita=parede tof=[287, 121, 97]
+29/11/2026 22:49:50 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=4
+29/11/2026 22:49:50 | corrida 91 | ajuste_chegada n=1 frente_mm=180 restante_mm=125
+29/11/2026 22:49:50 | corrida 91 | ajuste_chegada n=2 frente_mm=123 restante_mm=70
+29/11/2026 22:49:52 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:49:52 | corrida 91 | percepcao linha=0 coluna=0 direcao=O frente=parede esquerda=? direita=? tof=[43, 73, 68]
+29/11/2026 22:49:52 | corrida 91 | navegacao estado=recuperando falha=nenhuma celulas=5
+29/11/2026 22:49:52 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:49:52 | corrida 91 | percepcao linha=0 coluna=0 direcao=O frente=parede esquerda=? direita=? tof=[76, 110, 88]
+29/11/2026 22:49:52 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=5
+29/11/2026 22:49:52 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=5
+29/11/2026 22:49:52 | corrida 91 | perfil_lateral direcao=N esq=64 dir=73
+29/11/2026 22:49:54 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:49:54 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[37, 69, 69]
+29/11/2026 22:49:54 | corrida 91 | navegacao estado=recuperando falha=nenhuma celulas=5
+29/11/2026 22:49:54 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:49:54 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[73, 107, 116]
+29/11/2026 22:49:54 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=5
+29/11/2026 22:49:56 | corrida 91 | motores_travados_i2c 
+29/11/2026 22:49:56 | corrida 91 | navegacao estado=aguardando_largada falha=nenhuma celulas=5
+29/11/2026 22:49:58 | corrida 91 | motores_liberados_i2c 
+29/11/2026 22:49:58 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=5
+29/11/2026 22:49:58 | corrida 91 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=livre direita=parede tof=[166, 217, 70]
+29/11/2026 22:49:58 | corrida 91 | aviso motivo=mapa_reiniciado_sem_caminho vez=3
+29/11/2026 22:49:58 | corrida 91 | ajuste_chegada n=1 frente_mm=134 restante_mm=81
+29/11/2026 22:49:58 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=6
+29/11/2026 22:49:58 | corrida 91 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[257, 452, 1141]
+29/11/2026 22:49:58 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=6
+29/11/2026 22:50:03 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=7
+29/11/2026 22:50:03 | corrida 91 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[282, 403, 1027]
+29/11/2026 22:50:03 | corrida 91 | navegacao estado=avancando falha=nenhuma celulas=7
+29/11/2026 22:50:03 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=8
+29/11/2026 22:50:03 | corrida 91 | percepcao linha=3 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[279, 391, 1070]
+29/11/2026 22:50:03 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=8
+29/11/2026 22:50:04 | corrida 91 | colisao tipo=frente_parada desvio_mg=27 celulas=8
+29/11/2026 22:50:04 | corrida 91 | navegacao estado=recuperando falha=nenhuma celulas=8
+29/11/2026 22:50:04 | corrida 91 | navegacao estado=percebendo falha=nenhuma celulas=8
+29/11/2026 22:50:04 | corrida 91 | percepcao linha=3 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[329, 248, 1157]
+29/11/2026 22:50:04 | corrida 91 | navegacao estado=girando falha=nenhuma celulas=8
+29/11/2026 22:50:04 | corrida 91 | comando_do_painel comando=parar
+29/11/2026 22:50:04 | corrida 91 | pronto_para_nova_tentativa 
+29/11/2026 22:50:04 | corrida 91 | parada_remota 
+
+=== corrida 97 (tentativa 91, nao_concluida) ===
+01/12/2026 16:55:55 | corrida 97 | falha_imu 
+01/12/2026 16:55:55 | corrida 97 | bateria situacao=ok mv=11071
+01/12/2026 16:55:55 | corrida 97 | wifi_redes quantidade=2
+01/12/2026 16:55:55 | corrida 97 | motores_travados_i2c 
+01/12/2026 16:55:55 | corrida 97 | motores_liberados_i2c 
+01/12/2026 16:55:55 | corrida 97 | giroscopio_calibrado recusadas=1
+01/12/2026 16:55:57 | corrida 97 | aguardando_largada calibracao=giroscopio
+01/12/2026 16:55:57 | corrida 97 | wifi_conectado rede=reserva rssi=-55 ip=172.20.10.2 telnet=23
+01/12/2026 16:55:57 | corrida 97 | corrida_criada corrida_id=97
+01/12/2026 16:56:08 | corrida 97 | comando_do_painel comando=iniciar
+01/12/2026 16:56:08 | corrida 97 | largada_pedida 
+01/12/2026 16:56:08 | corrida 97 | largada_liberada 
+01/12/2026 16:56:08 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=0
+01/12/2026 16:56:12 | corrida 97 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[349, 101, 127]
+01/12/2026 16:56:12 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=0
+01/12/2026 16:56:12 | corrida 97 | largada 
+01/12/2026 16:56:12 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=1
+01/12/2026 16:56:12 | corrida 97 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[302, 110, 126]
+01/12/2026 16:56:12 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=1
+01/12/2026 16:56:12 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 16:56:12 | corrida 97 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[174, 132, 92]
+01/12/2026 16:56:12 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=2
+01/12/2026 16:56:14 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 16:56:14 | corrida 97 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[40, 74, 65]
+01/12/2026 16:56:14 | corrida 97 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 16:56:14 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 16:56:14 | corrida 97 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[78, 109, 109]
+01/12/2026 16:56:14 | corrida 97 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 16:56:16 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 16:56:16 | corrida 97 | perfil_lateral direcao=L esq=78 dir=96
+01/12/2026 16:56:16 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 16:56:16 | corrida 97 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[49, 74, 161]
+01/12/2026 16:56:16 | corrida 97 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 16:56:16 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 16:56:16 | corrida 97 | percepcao linha=3 coluna=0 direcao=L frente=parede esquerda=? direita=? tof=[66, 94, 230]
+01/12/2026 16:56:18 | corrida 97 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 16:56:18 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 16:56:18 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 16:56:18 | corrida 97 | motores_travados_i2c 
+01/12/2026 16:56:21 | corrida 97 | navegacao estado=aguardando_largada falha=nenhuma celulas=4
+01/12/2026 16:56:21 | corrida 97 | motores_liberados_i2c 
+01/12/2026 16:56:21 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 16:56:21 | corrida 97 | percepcao linha=2 coluna=0 direcao=S frente=livre esquerda=livre direita=parede tof=[345, 112, 107]
+01/12/2026 16:56:23 | corrida 97 | navegacao estado=girando falha=nenhuma celulas=4
+01/12/2026 16:56:23 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 16:56:23 | corrida 97 | motor_travado 
+01/12/2026 16:56:23 | corrida 97 | colisao tipo=frente_parada desvio_mg=11 celulas=4
+01/12/2026 16:56:23 | corrida 97 | navegacao estado=recuperando falha=nenhuma celulas=4
+01/12/2026 16:56:23 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 16:56:23 | corrida 97 | percepcao linha=2 coluna=0 direcao=L frente=livre esquerda=livre direita=parede tof=[172, 228, 178]
+01/12/2026 16:56:23 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 16:56:26 | corrida 97 | ajuste_chegada n=1 frente_mm=118 restante_mm=64
+01/12/2026 16:56:26 | corrida 97 | ajuste_chegada n=2 frente_mm=118 restante_mm=65
+01/12/2026 16:56:26 | corrida 97 | ajuste_chegada n=3 frente_mm=119 restante_mm=66
+01/12/2026 16:56:28 | corrida 97 | motor_travado 
+01/12/2026 16:56:28 | corrida 97 | colisao tipo=frente_parada desvio_mg=7 celulas=4
+01/12/2026 16:56:28 | corrida 97 | navegacao estado=recuperando falha=nenhuma celulas=4
+01/12/2026 16:56:28 | corrida 97 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 16:56:28 | corrida 97 | percepcao linha=2 coluna=0 direcao=L frente=livre esquerda=livre direita=parede tof=[144, 278, 100]
+01/12/2026 16:56:28 | corrida 97 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 16:56:33 | corrida 97 | ajuste_chegada n=1 frente_mm=164 restante_mm=111
+01/12/2026 16:56:33 | corrida 97 | ajuste_chegada n=2 frente_mm=107 restante_mm=54
+01/12/2026 16:56:33 | corrida 97 | navegacao estado=falha falha=celula_fora_do_mapa celulas=5
+01/12/2026 16:56:33 | corrida 97 | odometria_na_falha norte_mm=357 leste_mm=699
+
+=== corrida 100 (tentativa 94, nao_concluida) ===
+01/12/2026 16:58:42 | corrida 100 | corrida_encerrada 
+01/12/2026 16:58:42 | corrida 100 | corrida_criada corrida_id=100
+01/12/2026 16:58:50 | corrida 100 | comando_do_painel comando=iniciar
+01/12/2026 16:58:50 | corrida 100 | largada_pedida 
+01/12/2026 16:58:50 | corrida 100 | largada_liberada 
+01/12/2026 16:58:50 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=0
+01/12/2026 16:58:50 | corrida 100 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[357, 108, 114]
+01/12/2026 16:58:50 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=0
+01/12/2026 16:58:50 | corrida 100 | largada 
+01/12/2026 16:58:52 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=1
+01/12/2026 16:58:52 | corrida 100 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[255, 103, 112]
+01/12/2026 16:58:52 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=1
+01/12/2026 16:58:52 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 16:58:52 | corrida 100 | motores_travados_i2c 
+01/12/2026 16:58:54 | corrida 100 | navegacao estado=aguardando_largada falha=nenhuma celulas=2
+01/12/2026 16:58:54 | corrida 100 | motores_liberados_i2c 
+01/12/2026 16:58:54 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 16:58:56 | corrida 100 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=livre tof=[218, 108, 327]
+01/12/2026 16:58:56 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=2
+01/12/2026 16:58:56 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 16:58:56 | corrida 100 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[45, 76, 77]
+01/12/2026 16:58:56 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 16:58:56 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 16:58:56 | corrida 100 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=livre tof=[77, 113, 116]
+01/12/2026 16:58:56 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 16:58:56 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 16:58:59 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 16:58:59 | corrida 100 | percepcao linha=3 coluna=1 direcao=L frente=livre esquerda=parede direita=livre tof=[218, 133, 82]
+01/12/2026 16:58:59 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 16:58:59 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 16:58:59 | corrida 100 | percepcao linha=3 coluna=2 direcao=L frente=parede esquerda=? direita=? tof=[42, 73, 81]
+01/12/2026 16:58:59 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=5
+01/12/2026 16:58:59 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 16:59:01 | corrida 100 | percepcao linha=3 coluna=2 direcao=L frente=parede esquerda=? direita=? tof=[75, 117, 96]
+01/12/2026 16:59:01 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=5
+01/12/2026 16:59:01 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=5
+01/12/2026 16:59:01 | corrida 100 | perfil_lateral direcao=S esq=74 dir=64
+01/12/2026 16:59:01 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 16:59:01 | corrida 100 | percepcao linha=3 coluna=2 direcao=S frente=parede esquerda=? direita=? tof=[42, 79, 62]
+01/12/2026 16:59:01 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=5
+01/12/2026 16:59:03 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 16:59:03 | corrida 100 | percepcao linha=3 coluna=2 direcao=S frente=parede esquerda=? direita=? tof=[53, 65, 57]
+01/12/2026 16:59:03 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=5
+01/12/2026 16:59:03 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=5
+01/12/2026 16:59:07 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=6
+01/12/2026 16:59:07 | corrida 100 | percepcao linha=3 coluna=1 direcao=O frente=livre esquerda=livre direita=parede tof=[196, 207, 121]
+01/12/2026 16:59:07 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=6
+01/12/2026 16:59:07 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=6
+01/12/2026 16:59:07 | corrida 100 | ajuste_chegada n=1 frente_mm=168 restante_mm=115
+01/12/2026 16:59:07 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=7
+01/12/2026 16:59:07 | corrida 100 | percepcao linha=1 coluna=1 direcao=S frente=livre esquerda=livre direita=parede tof=[170, 199, 128]
+01/12/2026 16:59:07 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=7
+01/12/2026 16:59:08 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=7
+01/12/2026 16:59:08 | corrida 100 | perfil_lateral direcao=L esq=232,233 dir=249,242
+01/12/2026 16:59:08 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=7
+01/12/2026 16:59:08 | corrida 100 | percepcao linha=1 coluna=1 direcao=L frente=parede esquerda=? direita=? tof=[51, 236, 236]
+01/12/2026 16:59:08 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=7
+01/12/2026 16:59:10 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=7
+01/12/2026 16:59:10 | corrida 100 | percepcao linha=1 coluna=1 direcao=L frente=parede esquerda=? direita=? tof=[60, 223, 267]
+01/12/2026 16:59:10 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=7
+01/12/2026 16:59:12 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=7
+01/12/2026 16:59:12 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=8
+01/12/2026 16:59:12 | corrida 100 | percepcao linha=2 coluna=1 direcao=N frente=livre esquerda=livre direita=livre tof=[205, 324, 283]
+01/12/2026 16:59:12 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=8
+01/12/2026 16:59:15 | corrida 100 | motores_travados_i2c 
+01/12/2026 16:59:15 | corrida 100 | navegacao estado=aguardando_largada falha=nenhuma celulas=8
+01/12/2026 16:59:15 | corrida 100 | motores_liberados_i2c 
+01/12/2026 16:59:15 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=8
+01/12/2026 16:59:16 | corrida 100 | percepcao linha=2 coluna=1 direcao=N frente=livre esquerda=livre direita=livre tof=[143, 234, 412]
+01/12/2026 16:59:16 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=8
+01/12/2026 16:59:16 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=8
+01/12/2026 16:59:16 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=9
+01/12/2026 16:59:16 | corrida 100 | percepcao linha=2 coluna=2 direcao=L frente=livre esquerda=livre direita=parede tof=[233, 286, 75]
+01/12/2026 16:59:16 | corrida 100 | navegacao estado=avancando falha=nenhuma celulas=9
+01/12/2026 16:59:16 | corrida 100 | ajuste_chegada n=1 frente_mm=82 restante_mm=29
+01/12/2026 16:59:16 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 16:59:16 | corrida 100 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[53, 79, 57]
+01/12/2026 16:59:19 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=10
+01/12/2026 16:59:19 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 16:59:19 | corrida 100 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[82, 104, 51]
+01/12/2026 16:59:19 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=10
+01/12/2026 16:59:21 | corrida 100 | motor_travado 
+01/12/2026 16:59:21 | corrida 100 | colisao tipo=frente_parada desvio_mg=10 celulas=10
+01/12/2026 16:59:21 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=10
+01/12/2026 16:59:21 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 16:59:21 | corrida 100 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[129, 162, 54]
+01/12/2026 16:59:21 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=10
+01/12/2026 16:59:23 | corrida 100 | motor_travado 
+01/12/2026 16:59:23 | corrida 100 | colisao tipo=frente_parada desvio_mg=16 celulas=10
+01/12/2026 16:59:23 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=10
+01/12/2026 16:59:23 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 16:59:23 | corrida 100 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[102, 153, 79]
+01/12/2026 16:59:23 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=10
+01/12/2026 16:59:23 | corrida 100 | motor_travado 
+01/12/2026 16:59:23 | corrida 100 | colisao tipo=frente_parada desvio_mg=16 celulas=10
+01/12/2026 16:59:23 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=10
+01/12/2026 16:59:25 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 16:59:25 | corrida 100 | percepcao linha=2 coluna=3 direcao=L frente=livre esquerda=livre direita=parede tof=[142, 201, 73]
+01/12/2026 16:59:25 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=10
+01/12/2026 16:59:28 | corrida 100 | colisao tipo=frente_parada desvio_mg=2 celulas=10
+01/12/2026 16:59:28 | corrida 100 | navegacao estado=recuperando falha=nenhuma celulas=10
+01/12/2026 16:59:28 | corrida 100 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 16:59:28 | corrida 100 | percepcao linha=2 coluna=3 direcao=L frente=parede esquerda=livre direita=? tof=[118, 161, 60]
+01/12/2026 16:59:28 | corrida 100 | navegacao estado=girando falha=nenhuma celulas=10
+01/12/2026 16:59:30 | corrida 100 | motor_travado 
+01/12/2026 16:59:30 | corrida 100 | colisao tipo=frente_parada desvio_mg=10 celulas=10
+01/12/2026 16:59:30 | corrida 100 | navegacao estado=falha falha=colisoes_seguidas celulas=10
+01/12/2026 16:59:30 | corrida 100 | odometria_na_falha norte_mm=363 leste_mm=503
+
+=== corrida 102 (tentativa 96, concluida) ===
+01/12/2026 17:02:58 | corrida 102 | comando_do_painel comando=zerar
+01/12/2026 17:02:58 | corrida 102 | pronto_para_nova_tentativa 
+01/12/2026 17:02:58 | corrida 102 | corrida_criada corrida_id=102
+01/12/2026 17:03:06 | corrida 102 | comando_do_painel comando=iniciar
+01/12/2026 17:03:06 | corrida 102 | largada_pedida 
+01/12/2026 17:03:06 | corrida 102 | largada_liberada 
+01/12/2026 17:03:06 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=0
+01/12/2026 17:03:06 | corrida 102 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[369, 123, 108]
+01/12/2026 17:03:06 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=0
+01/12/2026 17:03:09 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=1
+01/12/2026 17:03:09 | corrida 102 | largada 
+01/12/2026 17:03:09 | corrida 102 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=livre direita=parede tof=[226, 90, 137]
+01/12/2026 17:03:09 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=1
+01/12/2026 17:03:11 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 17:03:11 | corrida 102 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[183, 95, 123]
+01/12/2026 17:03:11 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=2
+01/12/2026 17:03:11 | corrida 102 | colisao tipo=impacto desvio_mg=2269 celulas=2
+01/12/2026 17:03:11 | corrida 102 | navegacao estado=recuperando falha=nenhuma celulas=2
+01/12/2026 17:03:11 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 17:03:13 | corrida 102 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=parede direita=parede tof=[215, 91, 127]
+01/12/2026 17:03:13 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=2
+01/12/2026 17:03:13 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:03:13 | corrida 102 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[45, 80, 72]
+01/12/2026 17:03:13 | corrida 102 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 17:03:13 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:03:13 | corrida 102 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[77, 91, 112]
+01/12/2026 17:03:13 | corrida 102 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 17:03:15 | corrida 102 | motores_travados_i2c 
+01/12/2026 17:03:15 | corrida 102 | navegacao estado=aguardando_largada falha=nenhuma celulas=3
+01/12/2026 17:03:17 | corrida 102 | motores_liberados_i2c 
+01/12/2026 17:03:17 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:03:17 | corrida 102 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=? direita=? tof=[113, 64, 551]
+01/12/2026 17:03:17 | corrida 102 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 17:03:17 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 17:03:17 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 17:03:17 | corrida 102 | percepcao linha=3 coluna=1 direcao=L frente=livre esquerda=parede direita=parede tof=[328, 135, 90]
+01/12/2026 17:03:17 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 17:03:19 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 17:03:19 | corrida 102 | percepcao linha=3 coluna=2 direcao=L frente=livre esquerda=parede direita=livre tof=[212, 185, 112]
+01/12/2026 17:03:19 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=5
+01/12/2026 17:03:19 | corrida 102 | motor_travado 
+01/12/2026 17:03:19 | corrida 102 | colisao tipo=frente_parada desvio_mg=8 celulas=5
+01/12/2026 17:03:19 | corrida 102 | navegacao estado=recuperando falha=nenhuma celulas=5
+01/12/2026 17:03:22 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 17:03:22 | corrida 102 | percepcao linha=3 coluna=2 direcao=L frente=livre esquerda=parede direita=livre tof=[227, 180, 219]
+01/12/2026 17:03:22 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=5
+01/12/2026 17:03:22 | corrida 102 | colisao tipo=frente_parada desvio_mg=12 celulas=5
+01/12/2026 17:03:22 | corrida 102 | navegacao estado=recuperando falha=nenhuma celulas=5
+01/12/2026 17:03:22 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 17:03:22 | corrida 102 | percepcao linha=3 coluna=2 direcao=L frente=livre esquerda=parede direita=parede tof=[229, 171, 164]
+01/12/2026 17:03:22 | corrida 102 | navegacao estado=avancando falha=nenhuma celulas=5
+01/12/2026 17:03:24 | corrida 102 | navegacao estado=percebendo falha=nenhuma celulas=6
+01/12/2026 17:03:26 | corrida 102 | corrida_encerrada 
+
+=== corrida 105 (tentativa 99, nao_concluida) ===
+01/12/2026 17:14:09 | corrida 105 | largada_em_qualquer_celula 
+01/12/2026 17:14:09 | corrida 105 | imu_iniciada who_am_i=0x68
+01/12/2026 17:14:09 | corrida 105 | calibracao estado=recusada_por_movimento duracao_ms=716 no_prazo=True
+01/12/2026 17:14:09 | corrida 105 | bateria situacao=ok mv=11095
+01/12/2026 17:14:09 | corrida 105 | wifi_redes quantidade=2
+01/12/2026 17:14:09 | corrida 105 | giroscopio_calibrado recusadas=0
+01/12/2026 17:14:09 | corrida 105 | aguardando_largada calibracao=giroscopio
+01/12/2026 17:14:09 | corrida 105 | wifi_conectado rede=reserva rssi=-72 ip=172.20.10.2 telnet=23
+01/12/2026 17:14:09 | corrida 105 | corrida_criada corrida_id=105
+01/12/2026 17:16:44 | corrida 105 | comando_do_painel comando=zerar
+01/12/2026 17:16:44 | corrida 105 | pronto_para_nova_tentativa 
+01/12/2026 17:16:50 | corrida 105 | comando_do_painel comando=iniciar
+01/12/2026 17:16:50 | corrida 105 | largada_pedida 
+01/12/2026 17:16:50 | corrida 105 | largada_liberada 
+01/12/2026 17:16:50 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=0
+01/12/2026 17:16:50 | corrida 105 | percepcao linha=3 coluna=11 direcao=N frente=parede esquerda=? direita=? tof=[57, 91, 91]
+01/12/2026 17:16:50 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=0
+01/12/2026 17:16:50 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=0
+01/12/2026 17:16:50 | corrida 105 | perfil_lateral direcao=L esq=91,88,83 dir=97,104,100
+01/12/2026 17:16:50 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=0
+01/12/2026 17:16:50 | corrida 105 | percepcao linha=3 coluna=11 direcao=L frente=parede esquerda=? direita=? tof=[51, 78, 90]
+01/12/2026 17:16:52 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=0
+01/12/2026 17:16:52 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=0
+01/12/2026 17:16:52 | corrida 105 | largada 
+01/12/2026 17:16:54 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=1
+01/12/2026 17:16:54 | corrida 105 | percepcao linha=2 coluna=11 direcao=S frente=livre esquerda=livre direita=parede tof=[172, 88, 136]
+01/12/2026 17:16:54 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=1
+01/12/2026 17:16:54 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=1
+01/12/2026 17:16:56 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 17:16:56 | corrida 105 | percepcao linha=2 coluna=12 direcao=L frente=livre esquerda=livre direita=livre tof=[228, 95, 384]
+01/12/2026 17:16:56 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=2
+01/12/2026 17:16:56 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:16:56 | corrida 105 | percepcao linha=2 coluna=13 direcao=L frente=parede esquerda=? direita=livre tof=[42, 69, 79]
+01/12/2026 17:16:56 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 17:16:56 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:16:58 | corrida 105 | percepcao linha=2 coluna=13 direcao=L frente=parede esquerda=? direita=livre tof=[76, 108, 125]
+01/12/2026 17:16:58 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 17:16:58 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 17:16:58 | corrida 105 | perfil_lateral direcao=N esq=221,283,277,263 dir=87,86,84,81
+01/12/2026 17:16:58 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:16:58 | corrida 105 | percepcao linha=2 coluna=13 direcao=N frente=parede esquerda=livre direita=? tof=[51, 185, 71]
+01/12/2026 17:16:58 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 17:16:58 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:16:58 | corrida 105 | percepcao linha=2 coluna=13 direcao=N frente=parede esquerda=livre direita=? tof=[78, 286, 105]
+01/12/2026 17:16:58 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 17:17:01 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 17:17:01 | corrida 105 | motor_travado 
+01/12/2026 17:17:01 | corrida 105 | colisao tipo=frente_parada desvio_mg=7 celulas=3
+01/12/2026 17:17:01 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 17:17:03 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 17:17:03 | corrida 105 | percepcao linha=2 coluna=13 direcao=O frente=livre esquerda=parede direita=livre tof=[319, 70, 247]
+01/12/2026 17:17:03 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=3
+01/12/2026 17:17:03 | corrida 105 | perfil_lateral direcao=O esq=67,67,64,63,66,66,71,74,76,77,76,85,87,91 dir=262,262,257,251,239,245,237,235,233,229,216,220,213,209
+01/12/2026 17:17:03 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 17:17:03 | corrida 105 | percepcao linha=2 coluna=12 direcao=O frente=livre esquerda=parede direita=livre tof=[186, 104, 196]
+01/12/2026 17:17:03 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=4
+01/12/2026 17:17:03 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 17:17:05 | corrida 105 | motor_travado 
+01/12/2026 17:17:05 | corrida 105 | colisao tipo=frente_parada desvio_mg=9 celulas=4
+01/12/2026 17:17:05 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=4
+01/12/2026 17:17:05 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=4
+01/12/2026 17:17:05 | corrida 105 | percepcao linha=2 coluna=12 direcao=N frente=livre esquerda=parede direita=parede tof=[226, 176, 86]
+01/12/2026 17:17:05 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=4
+01/12/2026 17:17:07 | corrida 105 | ajuste_chegada n=1 frente_mm=140 restante_mm=86
+01/12/2026 17:17:07 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 17:17:07 | corrida 105 | percepcao linha=3 coluna=12 direcao=N frente=parede esquerda=? direita=livre tof=[43, 66, 80]
+01/12/2026 17:17:07 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=5
+01/12/2026 17:17:07 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=5
+01/12/2026 17:17:07 | corrida 105 | percepcao linha=3 coluna=12 direcao=N frente=parede esquerda=? direita=livre tof=[71, 136, 94]
+01/12/2026 17:17:07 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=5
+01/12/2026 17:17:09 | corrida 105 | bateria situacao=fraca mv=6480
+01/12/2026 17:17:09 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=5
+01/12/2026 17:17:09 | corrida 105 | ajuste_chegada n=1 frente_mm=181 restante_mm=127
+01/12/2026 17:17:11 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=6
+01/12/2026 17:17:11 | corrida 105 | bateria situacao=ok mv=7593
+01/12/2026 17:17:11 | corrida 105 | percepcao linha=3 coluna=14 direcao=L frente=parede esquerda=? direita=? tof=[52, 86, 80]
+01/12/2026 17:17:11 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=6
+01/12/2026 17:17:11 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=6
+01/12/2026 17:17:11 | corrida 105 | percepcao linha=3 coluna=14 direcao=L frente=parede esquerda=? direita=? tof=[79, 111, 117]
+01/12/2026 17:17:11 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=6
+01/12/2026 17:17:11 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=6
+01/12/2026 17:17:14 | corrida 105 | perfil_lateral direcao=N esq=103,97,97,94,87,84,82 dir=101,107,103,101,98,92,89
+01/12/2026 17:17:14 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=6
+01/12/2026 17:17:14 | corrida 105 | percepcao linha=3 coluna=14 direcao=N frente=parede esquerda=? direita=? tof=[47, 77, 82]
+01/12/2026 17:17:14 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=6
+01/12/2026 17:17:14 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=6
+01/12/2026 17:17:14 | corrida 105 | percepcao linha=3 coluna=14 direcao=N frente=parede esquerda=? direita=? tof=[79, 121, 117]
+01/12/2026 17:17:14 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=6
+01/12/2026 17:17:14 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=6
+01/12/2026 17:17:15 | corrida 105 | ajuste_chegada n=1 frente_mm=181 restante_mm=128
+01/12/2026 17:17:17 | corrida 105 | ajuste_chegada n=2 frente_mm=182 restante_mm=129
+01/12/2026 17:17:20 | corrida 105 | ajuste_chegada n=3 frente_mm=181 restante_mm=128
+01/12/2026 17:17:21 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=7
+01/12/2026 17:17:21 | corrida 105 | percepcao linha=3 coluna=11 direcao=O frente=livre esquerda=parede direita=livre tof=[183, 39, 213]
+01/12/2026 17:17:21 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=7
+01/12/2026 17:17:26 | corrida 105 | ajuste_chegada n=1 frente_mm=182 restante_mm=129
+01/12/2026 17:17:28 | corrida 105 | ajuste_chegada n=2 frente_mm=183 restante_mm=130
+01/12/2026 17:17:30 | corrida 105 | colisao tipo=frente_parada desvio_mg=3 celulas=7
+01/12/2026 17:17:30 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=7
+01/12/2026 17:17:32 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=7
+01/12/2026 17:17:32 | corrida 105 | percepcao linha=3 coluna=11 direcao=O frente=livre esquerda=parede direita=parede tof=[258, 78, 163]
+01/12/2026 17:17:32 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=7
+01/12/2026 17:17:32 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=8
+01/12/2026 17:17:32 | corrida 105 | percepcao linha=3 coluna=8 direcao=O frente=livre esquerda=livre direita=parede tof=[201, 369, 129]
+01/12/2026 17:17:32 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=8
+01/12/2026 17:17:34 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=8
+01/12/2026 17:17:36 | corrida 105 | ajuste_chegada n=1 frente_mm=92 restante_mm=39
+01/12/2026 17:17:36 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=9
+01/12/2026 17:17:36 | corrida 105 | percepcao linha=3 coluna=9 direcao=L frente=parede esquerda=? direita=livre tof=[46, 83, 71]
+01/12/2026 17:17:36 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=9
+01/12/2026 17:17:36 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=9
+01/12/2026 17:17:36 | corrida 105 | percepcao linha=3 coluna=9 direcao=L frente=parede esquerda=? direita=livre tof=[77, 102, 110]
+01/12/2026 17:17:36 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=9
+01/12/2026 17:17:38 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=9
+01/12/2026 17:17:38 | corrida 105 | perfil_lateral direcao=N esq=108,122,121,116,106,100 dir=83,80,78,78,72,62
+01/12/2026 17:17:38 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=9
+01/12/2026 17:17:38 | corrida 105 | percepcao linha=3 coluna=9 direcao=N frente=parede esquerda=? direita=? tof=[45, 91, 54]
+01/12/2026 17:17:38 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=9
+01/12/2026 17:17:38 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=9
+01/12/2026 17:17:38 | corrida 105 | percepcao linha=3 coluna=9 direcao=N frente=parede esquerda=? direita=? tof=[72, 129, 95]
+01/12/2026 17:17:38 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=9
+01/12/2026 17:17:40 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=9
+01/12/2026 17:17:40 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=10
+01/12/2026 17:17:40 | corrida 105 | percepcao linha=2 coluna=9 direcao=S frente=livre esquerda=parede direita=parede tof=[287, 94, 129]
+01/12/2026 17:17:40 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=10
+01/12/2026 17:17:42 | corrida 105 | ajuste_chegada n=1 frente_mm=187 restante_mm=134
+01/12/2026 17:17:44 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=11
+01/12/2026 17:17:44 | corrida 105 | percepcao linha=0 coluna=9 direcao=S frente=parede esquerda=? direita=? tof=[46, 81, 78]
+01/12/2026 17:17:44 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=11
+01/12/2026 17:17:44 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=11
+01/12/2026 17:17:44 | corrida 105 | percepcao linha=0 coluna=9 direcao=S frente=parede esquerda=? direita=? tof=[79, 82, 112]
+01/12/2026 17:17:44 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=11
+01/12/2026 17:17:44 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=11
+01/12/2026 17:17:44 | corrida 105 | perfil_lateral direcao=L esq=92 dir=69
+01/12/2026 17:17:44 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=11
+01/12/2026 17:17:44 | corrida 105 | percepcao linha=0 coluna=9 direcao=L frente=parede esquerda=? direita=? tof=[48, 82, 78]
+01/12/2026 17:17:46 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=11
+01/12/2026 17:17:46 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=11
+01/12/2026 17:17:46 | corrida 105 | percepcao linha=0 coluna=9 direcao=L frente=parede esquerda=? direita=? tof=[42, 74, 57]
+01/12/2026 17:17:46 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=11
+01/12/2026 17:17:48 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=11
+01/12/2026 17:17:48 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=12
+01/12/2026 17:17:48 | corrida 105 | percepcao linha=1 coluna=9 direcao=N frente=livre esquerda=parede direita=parede tof=[178, 93, 137]
+01/12/2026 17:17:48 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=12
+01/12/2026 17:17:48 | corrida 105 | ajuste_chegada n=1 frente_mm=169 restante_mm=116
+01/12/2026 17:17:51 | corrida 105 | ajuste_chegada n=2 frente_mm=169 restante_mm=114
+01/12/2026 17:17:51 | corrida 105 | patinagem acao=recuar_e_tentar_de_novo
+01/12/2026 17:17:51 | corrida 105 | colisao tipo=frente_parada desvio_mg=188 celulas=12
+01/12/2026 17:17:51 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=12
+01/12/2026 17:17:51 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=12
+01/12/2026 17:17:51 | corrida 105 | percepcao linha=1 coluna=9 direcao=N frente=livre esquerda=livre direita=parede tof=[173, 292, 184]
+01/12/2026 17:17:51 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=12
+01/12/2026 17:17:53 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=12
+01/12/2026 17:17:53 | corrida 105 | percepcao linha=3 coluna=9 direcao=N frente=parede esquerda=livre direita=? tof=[47, 91, 54]
+01/12/2026 17:17:53 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=12
+01/12/2026 17:17:53 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=12
+01/12/2026 17:17:53 | corrida 105 | percepcao linha=3 coluna=9 direcao=N frente=parede esquerda=livre direita=? tof=[76, 128, 97]
+01/12/2026 17:17:53 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=12
+01/12/2026 17:17:53 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=12
+01/12/2026 17:17:55 | corrida 105 | ajuste_chegada n=1 frente_mm=189 restante_mm=134
+01/12/2026 17:17:55 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=13
+01/12/2026 17:17:55 | corrida 105 | percepcao linha=3 coluna=11 direcao=O frente=parede esquerda=? direita=livre tof=[47, 341, 59]
+01/12/2026 17:17:55 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=13
+01/12/2026 17:17:57 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=13
+01/12/2026 17:17:57 | corrida 105 | percepcao linha=3 coluna=11 direcao=O frente=parede esquerda=? direita=livre tof=[77, 250, 89]
+01/12/2026 17:17:57 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=13
+01/12/2026 17:17:57 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=13
+01/12/2026 17:17:57 | corrida 105 | perfil_lateral direcao=N esq=87,86,85,84,80,77,77,74,70,69,64,63 dir=93,92,90,88,84,85,76,72,65,55,47,52
+01/12/2026 17:17:57 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=13
+01/12/2026 17:17:57 | corrida 105 | percepcao linha=4 coluna=11 direcao=N frente=parede esquerda=? direita=? tof=[44, 62, 61]
+01/12/2026 17:17:57 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=13
+01/12/2026 17:17:59 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=13
+01/12/2026 17:17:59 | corrida 105 | percepcao linha=4 coluna=11 direcao=N frente=parede esquerda=? direita=? tof=[72, 76, 73]
+01/12/2026 17:17:59 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=13
+01/12/2026 17:17:59 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=13
+01/12/2026 17:17:59 | corrida 105 | perfil_lateral direcao=L esq=84,83,87,84,81,83,82,81,84,83,84,84,85,85,83,85 dir=144,155,150,151,151,148,143,144,137,134,134,131,132,134,132,132
+01/12/2026 17:17:59 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=14
+01/12/2026 17:18:02 | corrida 105 | percepcao linha=3 coluna=12 direcao=L frente=livre esquerda=parede direita=parede tof=[210, 84, 132]
+01/12/2026 17:18:02 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=14
+01/12/2026 17:18:02 | corrida 105 | ajuste_chegada n=1 frente_mm=132 restante_mm=79
+01/12/2026 17:18:02 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=15
+01/12/2026 17:18:02 | corrida 105 | percepcao linha=3 coluna=13 direcao=L frente=parede esquerda=? direita=livre tof=[47, 76, 81]
+01/12/2026 17:18:02 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=15
+01/12/2026 17:18:02 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=15
+01/12/2026 17:18:03 | corrida 105 | percepcao linha=3 coluna=13 direcao=L frente=parede esquerda=? direita=livre tof=[78, 71, 114]
+01/12/2026 17:18:03 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=15
+01/12/2026 17:18:03 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=15
+01/12/2026 17:18:03 | corrida 105 | perfil_lateral direcao=N esq=70 dir=61
+01/12/2026 17:18:03 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=15
+01/12/2026 17:18:03 | corrida 105 | percepcao linha=3 coluna=13 direcao=N frente=parede esquerda=? direita=? tof=[40, 67, 62]
+01/12/2026 17:18:03 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=15
+01/12/2026 17:18:03 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=15
+01/12/2026 17:18:03 | corrida 105 | percepcao linha=3 coluna=13 direcao=N frente=parede esquerda=? direita=? tof=[73, 122, 98]
+01/12/2026 17:18:03 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=15
+01/12/2026 17:18:05 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=15
+01/12/2026 17:18:07 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=16
+01/12/2026 17:18:07 | corrida 105 | percepcao linha=2 coluna=13 direcao=S frente=livre esquerda=parede direita=parede tof=[221, 81, 147]
+01/12/2026 17:18:07 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=16
+01/12/2026 17:18:07 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=17
+01/12/2026 17:18:07 | corrida 105 | percepcao linha=3 coluna=11 direcao=S frente=livre esquerda=parede direita=parede tof=[182, 63, 162]
+01/12/2026 17:18:07 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=17
+01/12/2026 17:18:10 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=17
+01/12/2026 17:18:11 | corrida 105 | ajuste_chegada n=1 frente_mm=183 restante_mm=130
+01/12/2026 17:18:11 | corrida 105 | ajuste_chegada n=2 frente_mm=164 restante_mm=109
+01/12/2026 17:18:13 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=18
+01/12/2026 17:18:13 | corrida 105 | percepcao linha=5 coluna=11 direcao=N frente=parede esquerda=? direita=? tof=[67, 226, 60]
+01/12/2026 17:18:13 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=18
+01/12/2026 17:18:13 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=18
+01/12/2026 17:18:13 | corrida 105 | percepcao linha=5 coluna=11 direcao=N frente=parede esquerda=? direita=? tof=[92, 249, 90]
+01/12/2026 17:18:13 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=18
+01/12/2026 17:18:18 | corrida 105 | colisao tipo=frente_parada desvio_mg=9 celulas=18
+01/12/2026 17:18:18 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=18
+01/12/2026 17:18:18 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=18
+01/12/2026 17:18:18 | corrida 105 | percepcao linha=5 coluna=11 direcao=N frente=parede esquerda=? direita=? tof=[67, 128, 78]
+01/12/2026 17:18:18 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=18
+01/12/2026 17:18:20 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=18
+01/12/2026 17:18:20 | corrida 105 | perfil_lateral direcao=L esq=78,80,78,76,78,75,78,81,80,83,83,86,86,86,84 dir=143,141,136,129,132,131,130,126,122,117,110,103,98,88,79
+01/12/2026 17:18:20 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=18
+01/12/2026 17:18:20 | corrida 105 | percepcao linha=5 coluna=12 direcao=L frente=parede esquerda=? direita=? tof=[44, 81, 66]
+01/12/2026 17:18:20 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=18
+01/12/2026 17:18:20 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=18
+01/12/2026 17:18:20 | corrida 105 | percepcao linha=5 coluna=12 direcao=L frente=parede esquerda=? direita=? tof=[78, 81, 99]
+01/12/2026 17:18:20 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=18
+01/12/2026 17:18:22 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=18
+01/12/2026 17:18:22 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=19
+01/12/2026 17:18:24 | corrida 105 | percepcao linha=4 coluna=11 direcao=S frente=livre esquerda=parede direita=parede tof=[251, 83, 143]
+01/12/2026 17:18:24 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=19
+01/12/2026 17:18:24 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=20
+01/12/2026 17:18:24 | corrida 105 | percepcao linha=3 coluna=11 direcao=S frente=livre esquerda=parede direita=parede tof=[184, 64, 162]
+01/12/2026 17:18:24 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=20
+01/12/2026 17:18:26 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=20
+01/12/2026 17:18:26 | corrida 105 | percepcao linha=2 coluna=11 direcao=S frente=parede esquerda=? direita=? tof=[48, 51, 74]
+01/12/2026 17:18:26 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=20
+01/12/2026 17:18:26 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=20
+01/12/2026 17:18:26 | corrida 105 | percepcao linha=2 coluna=11 direcao=S frente=parede esquerda=? direita=? tof=[75, 53, 109]
+01/12/2026 17:18:26 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=20
+01/12/2026 17:18:28 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=20
+01/12/2026 17:18:28 | corrida 105 | perfil_lateral direcao=L esq=85 dir=52
+01/12/2026 17:18:28 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=20
+01/12/2026 17:18:28 | corrida 105 | percepcao linha=2 coluna=11 direcao=L frente=parede esquerda=? direita=? tof=[44, 99, 54]
+01/12/2026 17:18:28 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=20
+01/12/2026 17:18:28 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=20
+01/12/2026 17:18:28 | corrida 105 | percepcao linha=2 coluna=11 direcao=L frente=parede esquerda=? direita=? tof=[73, 143, 84]
+01/12/2026 17:18:28 | corrida 105 | navegacao estado=girando falha=nenhuma celulas=20
+01/12/2026 17:18:30 | corrida 105 | navegacao estado=avancando falha=nenhuma celulas=20
+01/12/2026 17:18:30 | corrida 105 | perfil_lateral direcao=O esq=101 dir=61
+01/12/2026 17:18:30 | corrida 105 | navegacao estado=percebendo falha=nenhuma celulas=20
+01/12/2026 17:18:30 | corrida 105 | percepcao linha=3 coluna=11 direcao=O frente=parede esquerda=? direita=? tof=[50, 99, 62]
+01/12/2026 17:18:30 | corrida 105 | navegacao estado=recuperando falha=nenhuma celulas=20
+01/12/2026 17:18:32 | corrida 105 | motores_travados_i2c 
+01/12/2026 17:18:32 | corrida 105 | navegacao estado=aguardando_largada falha=nenhuma celulas=20
+
+=== corrida 110 (tentativa 104, em_andamento) ===
+01/12/2026 20:13:12 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:18 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:20 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:26 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:32 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:34 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:37 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:39 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:41 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:43 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:45 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:47 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:51 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:53 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:14:05 | corrida 110 | bateria situacao=fraca mv=1156
+01/12/2026 20:14:22 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:14:24 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:14:28 | corrida 110 | comando_do_painel comando=zerar
+01/12/2026 20:14:28 | corrida 110 | pronto_para_nova_tentativa 
+01/12/2026 20:15:56 | corrida 110 | bateria situacao=sem_medida mv=906
+01/12/2026 20:16:37 | corrida 110 | comando_do_painel comando=iniciar
+01/12/2026 20:16:37 | corrida 110 | largada_pedida 
+01/12/2026 20:16:37 | corrida 110 | largada_liberada 
+01/12/2026 20:16:37 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=0
+01/12/2026 20:16:37 | corrida 110 | percepcao linha=0 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[1200, 553, 1200]
+01/12/2026 20:16:37 | corrida 110 | navegacao estado=avancando falha=nenhuma celulas=0
+01/12/2026 20:16:37 | corrida 110 | largada 
+01/12/2026 20:16:39 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=1
+01/12/2026 20:16:39 | corrida 110 | percepcao linha=1 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[1200, 552, 1200]
+01/12/2026 20:16:39 | corrida 110 | navegacao estado=avancando falha=nenhuma celulas=1
+01/12/2026 20:16:39 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=2
+01/12/2026 20:16:39 | corrida 110 | percepcao linha=2 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[1200, 559, 1200]
+01/12/2026 20:16:39 | corrida 110 | navegacao estado=avancando falha=nenhuma celulas=2
+01/12/2026 20:16:41 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 20:16:41 | corrida 110 | percepcao linha=3 coluna=0 direcao=N frente=livre esquerda=livre direita=livre tof=[1200, 539, 1200]
+01/12/2026 20:16:41 | corrida 110 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 20:16:43 | corrida 110 | colisao tipo=frente_parada desvio_mg=18 celulas=3
+01/12/2026 20:16:43 | corrida 110 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 20:16:43 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 20:16:43 | corrida 110 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=livre direita=livre tof=[56, 55, 50]
+01/12/2026 20:16:43 | corrida 110 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 20:16:43 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 20:16:43 | corrida 110 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=livre direita=livre tof=[55, 55, 49]
+01/12/2026 20:16:43 | corrida 110 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 20:16:45 | corrida 110 | colisao tipo=frente_parada desvio_mg=2 celulas=3
+01/12/2026 20:16:45 | corrida 110 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 20:16:45 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 20:16:45 | corrida 110 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=livre direita=livre tof=[51, 53, 45]
+01/12/2026 20:16:45 | corrida 110 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 20:16:48 | corrida 110 | colisao tipo=frente_parada desvio_mg=9 celulas=3
+01/12/2026 20:16:48 | corrida 110 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 20:16:48 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 20:16:48 | corrida 110 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=livre direita=livre tof=[59, 52, 45]
+01/12/2026 20:16:48 | corrida 110 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 20:16:50 | corrida 110 | colisao tipo=frente_parada desvio_mg=15 celulas=3
+01/12/2026 20:16:50 | corrida 110 | navegacao estado=recuperando falha=nenhuma celulas=3
+01/12/2026 20:16:50 | corrida 110 | navegacao estado=percebendo falha=nenhuma celulas=3
+01/12/2026 20:16:50 | corrida 110 | percepcao linha=3 coluna=0 direcao=N frente=parede esquerda=livre direita=livre tof=[60, 53, 40]
+01/12/2026 20:16:50 | corrida 110 | navegacao estado=girando falha=nenhuma celulas=3
+01/12/2026 20:16:50 | corrida 110 | colisao tipo=frente_parada desvio_mg=12 celulas=3
+01/12/2026 20:16:50 | corrida 110 | navegacao estado=falha falha=colisoes_seguidas celulas=3
+01/12/2026 20:16:50 | corrida 110 | odometria_na_falha norte_mm=500 leste_mm=6
