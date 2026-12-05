@@ -3,11 +3,69 @@
 \chapter{Organização do repositório}
 \label{ap:repositorio}
 
-% Escreva aqui.
+{\sloppy O repositório do projeto (\url{https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer}) reúne todos os artefatos. A branch \texttt{main} guarda o código e os arquivos de CAD; a branch \texttt{documentacao} guarda a documentação, publicada automaticamente no GitHub Pages; o cronograma fica no GitHub Projects.\par}
+
+\begin{table}[H]
+\centering
+\caption{Pastas e artefatos do repositório.}
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}l X}
+\toprule
+\textrm{\textbf{Pasta}} & \textbf{Conteúdo} \\
+\midrule
+docs/ & TAP, requisitos, EAP, projeto conceitual, cronograma, orçamento, testes, matrizes de risco e status das equipes \\
+mec/ & Modelo final da estrutura (STEP e STL), desenhos técnicos MM-01 a MM-07, relatórios do protótipo, do material, do labirinto e da montagem \\
+hw/ & Esquemático elétrico, pinagem e diagramas de \textit{hardware} \\
+src/firmware/ & \textit{Firmware} do robô (C++, PlatformIO), testes e programas de bancada; versão final marcada como \texttt{apt-v1} \\
+src/backend/ & Migrações SQL, políticas de segurança e funções do Supabase, com testes \\
+src/frontend/ & \textit{Dashboard} web (React, Vite e TypeScript), com testes \\
+.github/workflows/ & Integração contínua do \textit{firmware}, do \textit{backend} e do \textit{frontend} e publicação da documentação \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \chapter{Matriz de riscos geral}
 \label{ap:riscos}
 
-% Escreva aqui.
+Cada risco recebeu notas de 1 a 5 para probabilidade e impacto; a nota do risco é o produto das duas. Além desta matriz geral, cada frente manteve a sua, revista a cada \textit{sprint}.
+
+{\small
+\begin{longtable}{c p{5.6cm} p{3cm} p{5cm}}
+\caption{Riscos gerais do projeto e desfecho.}\\
+\toprule
+\textbf{Nº} & \textbf{Risco} & \textbf{Frentes} & \textbf{Desfecho} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Nº} & \textbf{Risco} & \textbf{Frentes} & \textbf{Desfecho} \\
+\midrule\endhead
+1 & Robô montado no chassi fica pronto tarde & Todas & Montado em novembro; testes em pista a partir de 21/11 \\
+2 & Troca para a ESP32 DevKit gera retrabalho & Eletrônica, estrutura, \textit{software} & Ocorreu; esquemático, suportes e leitura da bateria refeitos \\
+3 & Robô não completa o labirinto dentro das regras & Todas & Não ocorreu: corridas de 21,8 a 31,2 s \\
+4 & Falha de energia no dia da apresentação & Energia, eletrônica, \textit{software} & Não ocorreu \\
+5 & Saída de integrantes ou conhecimento concentrado & Todas & Mitigado com tarefas em dupla \\
+6 & GitHub Projects e documentação desatualizados & Todas & Ocorreu em parte; corrigido antes das entregas \\
+7 & Telemetria falha na demonstração & \textit{Software}, energia & Mitigado com \textit{buffer} e rede reserva \\
+8 & Componente queima sem peça de reposição & Eletrônica, energia & Ocorreu: pino da ESP32 queimado e placa trocada \\
+\bottomrule
+\end{longtable}
+}
+
+\chapter{Evidência da integração contínua}
+\label{ap:ci}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/print-firmware.png}
+\caption{Execução dos testes e da cobertura do \textit{firmware} (registro de novembro de 2026, com 797 testes; a versão final tem 847).}
+\end{figure}
+
+\chapter{Bancada de ensaio da bateria}
+\label{ap:bateria}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.45\textwidth]{figuras/bateria-bancada.jpeg}
+\caption{Bancada instrumental de ensaio e inspeção das baterias.}
+\end{figure}
 
 \end{apendicesenv}
