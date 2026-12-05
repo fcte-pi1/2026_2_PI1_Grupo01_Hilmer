@@ -1,79 +1,392 @@
 \chapter{Projeto Conceitual do Produto}
 \label{cap:conceitual}
 
-% Escreva aqui.
-
 \section{Características gerais}
 
-% Escreva aqui.
+O produto é formado por três partes que trabalham juntas: o robô \textit{micromouse}, o sistema de telemetria (\textit{backend} e \textit{dashboard} web) e o labirinto de testes. O robô explora o labirinto, monta o mapa das paredes, chega à célula objetivo e envia por Wi-Fi a sua posição, orientação, velocidade, bateria e eventos. O \textit{backend} grava esses dados, e o \textit{dashboard} os mostra ao vivo e no histórico. A Figura~\ref{fig:eap} mostra a Estrutura Analítica do Projeto (EAP) com as entregas de cada frente.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/eap-grupo01-hilmer.png}
+\caption{Estrutura Analítica do Projeto (EAP).}
+\label{fig:eap}
+\end{figure}
+
+O projeto conceitual, entregue em setembro de 2026, previa um sensor LiDAR 360° (ST-L50B2) no topo do robô, uma placa ESP32-C3 e bateria Li-ion. Ao longo do semestre o LiDAR foi abandonado, por causa da massa, da complexidade de integração e da altura que ele dava ao robô, e na revisão 2.0 do \textit{hardware} (21/10/2026) foi substituído por três sensores VL53L0X e uma IMU MPU-6050. Em 10/11/2026 a placa passou a ser a ESP32 DevKit V1. Essas mudanças alteraram toda a eletrônica, a energia e a estrutura, e o projeto descrito a seguir é o do produto final. A Tabela~\ref{tab:mudancas} resume as principais diferenças.
+
+{\small
+\begin{longtable}{p{3.2cm} p{5.6cm} p{5.6cm}}
+\caption{Principais mudanças entre o projeto conceitual e o produto final.}\label{tab:mudancas}\\
+\toprule
+\textbf{Item} & \textbf{Projeto conceitual} & \textbf{Produto final} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Item} & \textbf{Projeto conceitual} & \textbf{Produto final} \\
+\midrule\endhead
+Sensores de distância & LiDAR 360° ST-L50B2 por UART, numa torre no topo & 3 VL53L0X por I²C (frontal e diagonais) \\
+Orientação & Só \textit{encoders} & \textit{Encoders} e IMU MPU-6050 \\
+Microcontrolador & ESP32-C3 & ESP32 DevKit V1 \\
+Motores & Motor DC com redução, 6 V & N20 6 V, 300 rpm, com \textit{encoder} magnético \\
+Bateria & Li-ion 2S (18650), com BMS & LiPo 2S \\
+Reguladores & LM2596 e \textit{buck} de 5 V e 3,3 V & 3 MP1584EN (3,3 V, 5 V e 6 V) \\
+Estrutura & Duas placas com colunas de 25 mm e LiDAR no topo & Base e 2º andar com espaçadores de 55 mm, PCB por cima \\
+Eixo das rodas & Na borda reta da base & No centro do robô \\
+Apoio & 1 esfera & 2 esferas embutidas na base \\
+\bottomrule
+\end{longtable}
+}
 
 \section{Estrutura}
 \label{sec:estrutura}
 
-% Escreva aqui.
-
 \subsection{Concepção e evolução}
 
-% Escreva aqui.
+A estrutura foi modelada em CAD e passou por cinco versões: o projeto conceitual (Figura~\ref{fig:conceitual}), uma carcaça de base e tampa, o protótipo v1 impresso, a versão v4 e a versão final. O protótipo v1, testado em 05/11/2026 com os componentes reais, mostrou falhas no encaixe dos VL53L0X, no alojamento dos motores e na fixação da PCB. Na validação do CAD de 09/11/2026, a posição original das rodas fazia o robô bater na parede ao girar 61°. A versão final corrigiu esses pontos.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.6\textwidth]{figuras/micromouse.jpg}
+\caption{Projeto conceitual da estrutura, com o LiDAR no topo.}
+\label{fig:conceitual}
+\end{figure}
+
+O protótipo v1 foi avaliado montando os componentes reais no chassi impresso e comparando com o modelo CAD. As três falhas encontradas e as correções feitas estão na Tabela~\ref{tab:prototipo}.
+
+{\small
+\begin{longtable}{p{2.5cm} >{\centering\arraybackslash}p{2.2cm} p{4.2cm} p{4.4cm}}
+\caption{Falhas do protótipo v1 (05/11/2026) e correções na versão final.}\label{tab:prototipo}\\
+\toprule
+\textbf{Falha} & \textbf{Criticidade} & \textbf{Problema observado} & \textbf{Correção na versão final} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Falha} & \textbf{Criticidade} & \textbf{Problema observado} & \textbf{Correção na versão final} \\
+\midrule\endhead
+Encaixe dos VL53L0X & Alta & Folgas incorretas e restrições geométricas; sensores desalinhados e sujeitos a vibração & Suportes revistos para encaixe firme e alinhado com as paredes; conferidos no robô montado \\
+Alojamento dos motores & Alta & Compartimento menor que os motores, a caixa de redução e os cabos; risco de desalinhar as rodas & Suportes refeitos com as medidas do robô montado, eixo a 12 mm da face de baixo da base e passagem para os fios dos \textit{encoders} \\
+Dimensões da PCB & Média & A eletrônica mudou o tamanho e o \textit{layout} da placa, bloqueando o CAD & PCB real de 100 × 100 mm, presa sem furos por suportes e presilhas \\
+\bottomrule
+\end{longtable}
+}
+
+Além das falhas do protótipo, os testes em CAD e no robô montado levaram a outras decisões de projeto, resumidas na Tabela~\ref{tab:decisoes}.
+
+{\small
+\begin{longtable}{p{4.6cm} p{4.6cm} p{4.6cm}}
+\caption{Problemas encontrados e decisões de projeto da estrutura.}\label{tab:decisoes}\\
+\toprule
+\textbf{Problema} & \textbf{Decisão} & \textbf{Resultado} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Problema} & \textbf{Decisão} & \textbf{Resultado} \\
+\midrule\endhead
+O robô batia na parede ao girar 61° (validação do CAD em 09/11) & Levar o eixo das rodas para o centro do robô (x = 60 mm) & Raio de giro de 72 mm, com 12 mm de folga na célula \\
+Bateria sem espaço na base, junto de motores e sensores & Bateria presa sob o 2º andar, com espaçadores de 35 mm (v4) e depois de 55 mm & Base livre para a mecânica; bateria no centro do robô \\
+Garras de encaixe da PCB frágeis, que quebravam & Suportes de 10 × 10 mm parafusados e presilhas rígidas, sem peça que flexione & PCB firme, sem folga nem quebra \\
+Esfera de apoio de 3/8" (9,53 mm), acima do limite de 9 mm, levantava as rodas & Alojamento do suporte da esfera rebaixado para dentro da base & Rodas e esferas tocam o chão juntas \\
+Rodas girando em falso & Esfera dianteira fixada com silicone & Mais carga nas rodas motrizes e tração adequada \\
+\bottomrule
+\end{longtable}
+}
 
 \subsection{Escolha do material}
 
-% Escreva aqui.
+O material do chassi foi escolhido por uma matriz de decisão ponderada entre quatro candidatos para impressão 3D: PLA, PETG, PLA com fibra de carbono (PLA-CF) e nylon com fibra de carbono (PA-CF). Os critérios e os pesos foram definidos pela equipe: peso da peça (25\%), rigidez (15\%), resistência a impacto e temperatura (25\%), custo (10\%), facilidade de fabricação (15\%) e disponibilidade (10\%). Resistência a impacto recebeu o mesmo peso que a massa, porque o chassi de um \textit{micromouse} sofre batidas contra as paredes e quedas durante a depuração. O resultado está na Tabela~\ref{tab:material}.
+
+\begin{table}[H]
+\centering
+\caption{Matriz de decisão do material do chassi (notas de 1 a 5).}
+\label{tab:material}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Material} & \textbf{Peso} & \textbf{Rigidez} & \textbf{Impacto/temp.} & \textbf{Custo} & \textbf{Fabric.} & \textbf{Disponib.} & \textbf{Nota} \\
+ & (25\%) & (15\%) & (25\%) & (10\%) & (15\%) & (10\%) & \\
+\midrule
+\textbf{PETG} & 3 & 2 & 4 & 5 & 4 & 5 & \textbf{3,65} \\
+PLA & 3 & 4 & 2 & 5 & 5 & 5 & 3,60 \\
+PA-CF & 4 & 5 & 4 & 2 & 2 & 3 & 3,55 \\
+PLA-CF & 3 & 5 & 2 & 3 & 4 & 4 & 3,30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O PETG teve a maior nota por combinar boa tenacidade, temperatura de serviço de cerca de 75 a 80 °C e fabricação simples, sem bico endurecido nem câmara fechada. A diferença para o PLA é pequena e depende dos pesos: com mais peso para a rigidez, o PLA passaria à frente. Como o PETG é menos rígido (módulo de cerca de 2 GPa, contra 3 GPa do PLA), o estudo recomenda compensar com nervuras, paredes mais grossas e mais preenchimento nas regiões de fixação de motores e rodas.
 
 \subsection{Estrutura final}
 
-% Escreva aqui.
+O robô final tem dois andares com a mesma pegada de 120 × 100 mm, frente arredondada, ligados por quatro espaçadores de 55 mm (Figuras~\ref{fig:explodida} e~\ref{fig:montada}). A base leva as rodas, os motores, os três VL53L0X, as duas esferas de apoio e a chave geral. O 2º andar leva a bateria LiPo 2S presa por baixo, com duas abraçadeiras, e a PCB de 100 × 100 mm por cima, apoiada em quatro suportes de 10 × 10 mm parafusados (M3) e travada por quatro presilhas rígidas (M2), sem furar a placa. Todas as peças foram impressas em PETG, escolhido por matriz de decisão entre PLA, PETG e fibra.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{figuras/fig3_estrutura_explodida.png}
+\caption{Vista explodida da estrutura final, com os componentes.}
+\label{fig:explodida}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{figuras/fig4_estrutura_montada.png}
+\caption{Estrutura final montada.}
+\label{fig:montada}
+\end{figure}
+
+O eixo das rodas fica no centro do robô (x = 60 mm), a 12 mm da face de baixo da base, como no robô montado. Com o eixo no centro, o robô gira sobre si mesmo com raio de varredura de 72 mm até a altura das paredes, contra os 84 mm disponíveis na célula. As duas esferas de apoio, à frente e atrás das rodas, ficam embutidas na base: a esfera usada tem 3/8" (9,53 mm), acima do limite de 9 mm, e a diferença foi compensada subindo o alojamento do suporte para dentro da base, sem arruelas. A Figura~\ref{fig:alteracoes} resume as alterações da versão final e a Tabela~\ref{tab:dimensoes} traz as dimensões principais.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/visual_alteracoes.png}
+\caption{Alterações da versão final da estrutura.}
+\label{fig:alteracoes}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Dimensões e massa da estrutura final.}
+\label{tab:dimensoes}
+\begin{tabular}{lr}
+\toprule
+\textbf{Grandeza} & \textbf{Valor} \\
+\midrule
+Comprimento × largura da base & 120 × 100 mm \\
+Largura com as rodas & 108,7 mm \\
+Altura total (chão ao topo das presilhas) & 81,2 mm \\
+Bitola (centro a centro das rodas) & 100 mm \\
+Diâmetro das rodas & 34 mm \\
+Raio de giro até a altura das paredes & 72,0 mm \\
+Volume das peças impressas & 112,7 cm³ \\
+Massa máxima das peças (PETG maciço) & 143,1 g \\
+Centro de massa da estrutura (x; y; z) & (57,0; 50,0; 33,3) mm \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Peças, fixação e montagem}
 
-% Escreva aqui.
+A estrutura tem cinco tipos de peça impressa (Tabela~\ref{tab:pecas}). As peças compradas são parafusos M3 × 8 (8), M3 × 10 (8) e M2 × 8 (4) e duas abraçadeiras de nylon para a bateria.
+
+\begin{table}[H]
+\centering
+\caption{Peças impressas da estrutura final, em PETG.}
+\label{tab:pecas}
+\small
+\begin{tabularx}{\textwidth}{l c l c X}
+\toprule
+\textbf{Peça} & \textbf{Qtd.} & \textbf{Dimensões (mm)} & \textbf{Volume} & \textbf{Função e fixação} \\
+\midrule
+Base & 1 & 120 × 100 × 21,2 & 53,2 cm³ & Chapa de 5 mm com suportes dos motores e dos VL53L0X e alojamentos das esferas \\
+2º andar & 1 & 120 × 100 × 5 & 50,8 cm³ & Leva a bateria por baixo e a PCB por cima; rasgos para fios e abraçadeiras \\
+Espaçador & 4 & Ø6 × 55 & 1,28 cm³ & Liga a base ao 2º andar; M3 × 8 na base e M3 × 10 no 2º andar \\
+Suporte da PCB & 4 & 10 × 10 × 9,4 & 0,8 cm³ & Apoia a PCB num degrau; M3 × 10 por baixo do 2º andar \\
+Presilha da PCB & 4 & 7 × 7 × 1,6 & 0,07 cm³ & Trava a PCB por cima; M2 × 8 no suporte \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A montagem segue a ordem estrutura, bateria, PCB e sensores:
+\begin{enumerate}
+\item Fixar os motores, as rodas e os VL53L0X na base.
+\item Parafusar as esferas de apoio na base (M3 × 8), antes do 2º andar, porque a bateria fica por cima delas.
+\item Parafusar os quatro espaçadores na base.
+\item Prender a bateria sob o 2º andar com as abraçadeiras.
+\item Parafusar os suportes da PCB no 2º andar e o 2º andar nos espaçadores.
+\item Apoiar a PCB nos suportes, travá-la com as presilhas e passar os fios da base pelos rasgos do 2º andar.
+\end{enumerate}
 
 \subsection{Desenhos técnicos}
 
-% Escreva aqui.
+Os desenhos técnicos da versão final foram feitos em folhas A4 com projeção no primeiro diedro, cotas e vistas em corte (Tabela~\ref{tab:desenhos}). A Figura~\ref{fig:mm01} mostra a folha de montagem geral.
+
+\begin{table}[H]
+\centering
+\caption{Folhas de desenho técnico da estrutura final.}
+\label{tab:desenhos}
+\small
+\begin{tabular}{ll}
+\toprule
+\textbf{Folha} & \textbf{Conteúdo} \\
+\midrule
+MM-01 & Montagem geral e lista de peças \\
+MM-02 & 2º andar \\
+MM-03, 03A, 03B e 03C & Base: vistas, cortes, suportes dos sensores e suporte do motor \\
+MM-04 & Espaçador de 55 mm \\
+MM-05 e MM-06 & Suportes e presilhas traseiros e dianteiros da PCB \\
+MM-07 & Esferas de apoio \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/MM-01_montagem_geral.png}
+\caption{Folha MM-01: montagem geral da estrutura.}
+\label{fig:mm01}
+\end{figure}
 
 \subsection{Dimensionamento da tração}
 
-% Escreva aqui.
+O torque necessário em cada roda foi calculado para um robô de 200 g, roda de 17 mm de raio, aderência $\mu = 0{,}6$ e fração do peso sobre as rodas $f = 0{,}7$. A força resistente soma o rolamento das rodas e o atrito do apoio:
+\begin{equation}
+F_{res} = m\,g\,\big(C_{rr}\,f + \mu_{apoio}\,(1-f)\big), \qquad \tau_{roda} = \frac{m\,a + F_{res}}{2}\,r .
+\end{equation}
+A força máxima de tração antes de as rodas derraparem é $F_{max} = \mu\,f\,m\,g = 0{,}824$ N, ou 0,412 N por roda. Foram comparados dois tipos de apoio: deslizante (\textit{skid}, $\mu_s = 0{,}30$) e esfera ($\mu_e = 0{,}05$). A Tabela~\ref{tab:torque} traz o torque por roda para três acelerações.
+
+\begin{table}[H]
+\centering
+\caption{Torque por roda e uso da aderência em translação.}
+\label{tab:torque}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Apoio} & \textbf{$a$ (m/s²)} & \textbf{$F_{total}$ (N)} & \textbf{$\tau_{roda}$ (mN·m)} & \textbf{Uso da aderência} \\
+\midrule
+Deslizante & 1 & 0,418 & 3,55 & 51\% \\
+Deslizante & 2 & 0,618 & 5,25 & 75\% \\
+Deslizante & 3 & 0,818 & 6,95 & 99\% \\
+Esfera & 1 & 0,271 & 2,30 & 33\% \\
+Esfera & 2 & 0,471 & 4,00 & 57\% \\
+Esfera & 3 & 0,671 & 5,70 & 81\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No giro no lugar, o momento de inércia do robô, aproximado por um retângulo, é $I = m\,(C^2 + L^2)/12 = 4{,}07 \times 10^{-4}$ kg·m². Acelerando e freando num giro de 90° em um tempo $t$, a força em cada roda é:
+\begin{equation}
+\alpha = \frac{4\,(\pi/2)}{t^2}, \qquad F_{roda} = \frac{I\,\alpha}{b} .
+\end{equation}
+Com a bitola real de 100 mm (o projeto inicial supunha 60 mm), um giro de 90° em 0,35 s exige 0,21 N por roda (51\% do limite) e, em 0,25 s, 0,41 N, praticamente no limite. O menor tempo de giro sem derrapar é, portanto, de cerca de 0,25 s, e o caso crítico de torque passa a ser a aceleração em linha reta.
+
+O motor N20 de 6 V e 300 rpm dá à roda de 34 mm uma velocidade em vazio de 0,53 m/s e de cerca de 0,43 m/s sob carga. O torque de parada, estimado em 0,83 kgf·cm (81,7 mN·m) a partir de motores N20 semelhantes, é 3,9 vezes o torque de projeto de 21 mN·m (quatro vezes os 5,25 mN·m), e a corrente de parada, de 0,2 a 0,55 A, fica bem abaixo do limite de 1,5 A por ponte do DRV8833. O conjunto atende a velocidades de até cerca de 0,43 m/s; para 1 m/s seria preciso o N20 de 1000 rpm. Na prática, a tração foi confirmada no robô montado, depois que a esfera dianteira foi fixada com silicone para evitar giros em falso.
 
 \subsection{Labirinto de testes}
 
-% Escreva aqui.
+O labirinto de testes foi projetado em dois modelos de fixação das paredes, por rasgos na base (Modelo 1) ou por cavilhas (Modelo 2), mostrados na Figura~\ref{fig:labirinto}. A equipe adotou o Modelo 1, que dispensa cavilhas e furação. Por custo e transporte, foi construído apenas o labirinto de 72 × 72 cm (4 × 4 células), em MDF, com paredes removíveis de 5 cm de altura exposta, pintadas de branco com topo vermelho, e piso preto com verniz. Os labirintos de 8 × 4 e 12 × 4 não foram construídos.
+
+A base de 72 × 72 × 0,6 cm recebe 16 placas de 16,5 × 16,5 × 0,6 cm coladas, e os vãos de 12 mm entre elas formam os rasgos onde as paredes encaixam. As paredes têm 5,6 cm de altura, das quais 0,6 cm entram no rasgo, e foram cortadas de uma chapa de MDF de 275 × 185 × 0,6 cm: 24 paredes internas de 16,8 cm e 8 peças de parede externa. A planta de corte previa paredes de 0,6 cm, enquanto o projeto em CAD usava 1,2 cm; a espessura real das paredes prontas não foi registrada.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.85\textwidth]{figuras/fig6_modelos_labirinto.png}
+\caption{Modelos de fixação das paredes do labirinto de testes: rasgos (esquerda) e cavilhas (direita).}
+\label{fig:labirinto}
+\end{figure}
 
 \section{Descrição de \textit{hardware}}
 \label{sec:hardware}
 
-% Escreva aqui.
+O \textit{hardware} integra alimentação, processamento, sensoriamento e acionamento (Figura~\ref{fig:blocos}). A ESP32 DevKit V1 lê os três VL53L0X e a MPU-6050 pelo mesmo barramento I²C, decodifica os \textit{encoders} dos motores e comanda o DRV8833 por PWM. Os VL53L0X iniciam todos no mesmo endereço (0x29); o \textit{firmware} os mantém em \textit{reset} pelos pinos XSHUT e libera um de cada vez, atribuindo os endereços 0x30, 0x31 e 0x32. A Tabela~\ref{tab:pinagem} traz a pinagem da revisão 2.1 e a Figura~\ref{fig:esquematico}, o esquemático elétrico.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/hardware-diagrama-blocos.jpg}
+\caption{Diagrama de blocos do \textit{hardware}.}
+\label{fig:blocos}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Pinagem da ESP32 DevKit V1 (revisão 2.1).}
+\label{tab:pinagem}
+\small
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+\textbf{Sinal} & \textbf{GPIO} & \textbf{Ligação} \\
+\midrule
+I2C\_SDA / I2C\_SCL & 21 / 22 & Barramento I²C dos 3 VL53L0X e da MPU-6050 \\
+XSHUT esquerdo, frontal e direito & 16, 17 e 4 & Habilitação individual dos VL53L0X \\
+Motor esquerdo IN1 / IN2 & 25 / 26 & DRV8833, ponte A \\
+Motor direito IN3 / IN4 & 27 / 13 & DRV8833, ponte B (IN4 movido do GPIO14 para o 13) \\
+\textit{Encoder} esquerdo A / B & 32 / 33 & Quadratura do motor esquerdo \\
+\textit{Encoder} direito A / B & 18 / 19 & Quadratura do motor direito \\
+BATERIA\_ADC & 34 & Divisor 100 k\ensuremath{\Omega} / 33 k\ensuremath{\Omega} da tensão da bateria \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/hardware-esquematico.png}
+\caption{Esquemático elétrico da revisão 2.1.}
+\label{fig:esquematico}
+\end{figure}
+
+O robô não tem botão de largada: a chave geral liga a energia, o robô faz o autoteste do barramento I²C e espera o comando do painel. Durante a integração, um pino da ESP32 queimou com o robô montado e a placa foi trocada; a causa segue como hipótese (suspeita do INA226, que ficou desconectado na versão final). Desde então, a regra de operação é nunca ligar o cabo USB com a bateria ligada.
 
 \section{Análise de consumo energético}
 
-% Escreva aqui.
-
 \subsection{Identificação dos subsistemas elétricos}
 
-% Escreva aqui.
+Os consumidores são a placa de controle, os dois motores com o driver, os três VL53L0X e a IMU, alimentados por três conversores MP1584EN: U2 (5 V, placa), U4 (6 V, motores) e U5 (3,3 V, sensores, IMU e \textit{encoders}).
 
 \subsection{Cálculo da energia consumida por componente}
 
-% Escreva aqui.
+A energia de cada subsistema foi calculada por $E = V\,I\,t$ para uma corrida de 10 minutos (Tabela~\ref{tab:energia}).
+
+\begin{table}[H]
+\centering
+\caption{Energia consumida em uma corrida de 10 minutos.}
+\label{tab:energia}
+\begin{tabular}{lcccr}
+\toprule
+\textbf{Subsistema} & \textbf{V} & \textbf{I média} & \textbf{t} & \textbf{E} \\
+\midrule
+Placa de controle & 5,0 V & 0,130 A & 600 s & 390,00 J \\
+Motores N20 (par) & 6,0 V & 0,300 A & 600 s & 1080,00 J \\
+Driver DRV8833 (lógica) & 3,3 V & 0,003 A & 600 s & 5,94 J \\
+VL53L0X (3×) & 3,3 V & 0,060 A & 600 s & 118,80 J \\
+MPU-6050 & 3,3 V & 0,005 A & 600 s & 9,90 J \\
+\midrule
+\textbf{Total} & & & & \textbf{1604,64 J (0,446 Wh)} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Estimativa do consumo total de energia}
 
-% Escreva aqui.
+Com 85\% de rendimento dos conversores e 40\% de margem, a energia necessária na bateria é de 0,874 Wh por corrida, o que corresponde a 118 mAh em 7,4 V. Para os três labirintos seguidos (RNF04), totalizando 30 minutos, a corrente média é de 426 mA e a capacidade mínima, considerando 80\% de profundidade de descarga, é de 266 mAh.
 
 \subsection{Escolha da fonte de alimentação}
 
-% Escreva aqui.
+Foi escolhida uma bateria LiPo 2S de 650 mAh (7,4 V nominal, 8,4 V em carga plena), que oferece 520 mAh úteis e autonomia calculada de cerca de 73 minutos, com taxa de descarga folgada para os picos dos motores. A recarga segue um procedimento operacional próprio, com carregador balanceador iMAX B6 V3.
 
 \subsection{Planejamento do circuito de alimentação}
 
-% Escreva aqui.
+A linha positiva da bateria passa pelo conector XT60 e pela chave geral antes de formar o barramento VBAT, que alimenta os três reguladores. O projeto previa um fusível rearmável MF-R185 e o monitor de corrente INA226; na PCB final, o fusível não foi montado e o INA226 ficou desconectado. A leitura da tensão da bateria é feita pelo divisor resistivo no GPIO34. A separação das tensões isola as comutações dos motores dos sensores e do microcontrolador.
 
 \section{Referências dos \textit{datasheets}}
 
-% Escreva aqui.
+Os principais componentes foram especificados a partir das folhas de dados dos fabricantes: VL53L0X \cite{st_vl53l0x}, ESP32 \cite{espressif_esp32}, DRV8833 \cite{ti_drv8833} e MPU-6050 \cite{invensense_mpu6050}. As fichas e o esquemático estão na pasta \texttt{hw/} do repositório.
 
 \section{Descrição de \textit{software}}
 \label{sec:software}
 
-% Escreva aqui.
+O \textit{software} tem dois subsistemas. O \textit{firmware} do robô, em C++17 sobre o Arduino Core da ESP32 e PlatformIO, é organizado em camadas segundo o ciclo \textit{sense-think-act} (percepção, decisão e atuação), com uma biblioteca por camada e duas tarefas FreeRTOS concorrentes, uma de navegação e outra de telemetria. O sistema web usa a arquitetura \textit{Backend as a Service} sobre o Supabase \cite{supabase_docs}: um PostgreSQL com políticas de segurança por linha (RLS), atualização em tempo real e três funções no servidor (\texttt{corridas}, \texttt{telemetria} e \texttt{robo}), que recebem os dados do robô e os comandos do painel. O \textit{dashboard} é feito em React, Vite e TypeScript. A Figura~\ref{fig:atividades} mostra o fluxo de atividades e a Figura~\ref{fig:der}, o modelo de dados.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=.62\textheight]{figuras/diagrama-atividades-software.png}
+\caption{Diagrama de atividades do \textit{software}.}
+\label{fig:atividades}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.6\textwidth]{figuras/der-software.png}
+\caption{Modelo de dados do \textit{backend}.}
+\label{fig:der}
+\end{figure}
+
+Os requisitos funcionais foram detalhados em 17 histórias de usuário (HU-01 a HU-17), agrupadas em quatro épicos: percepção e mapeamento; navegação e controle autônomo; telemetria e \textit{dashboard}; e inicialização. O \textit{dashboard} tem duas telas: a corrida ao vivo, com o mapa descoberto pelo robô, o trajeto, a velocidade, a bateria, os logs e os botões de largada e parada (Figura~\ref{fig:aovivo}); e o histórico, com o filtro por labirinto e a reprodução de cada corrida (Figura~\ref{fig:historico}). Como o labirinto é montado na hora, o robô descobre o tamanho explorando e o informa ao banco.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\textwidth]{figuras/frontend-02-em-execucao.png}
+\caption{Tela de corrida ao vivo do \textit{dashboard}.}
+\label{fig:aovivo}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.9\textwidth]{figuras/frontend-04-historico.png}
+\caption{Tela de histórico de corridas do \textit{dashboard}.}
+\label{fig:historico}
+\end{figure}
