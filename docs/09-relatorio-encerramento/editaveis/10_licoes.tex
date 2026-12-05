@@ -1,64 +1,106 @@
 \chapter{Lições Aprendidas}
 \label{cap:licoes}
 
-% Escreva aqui.
+Este capítulo registra o que funcionou, o que não funcionou e o que a equipe faria diferente, para orientar projetos futuros.
 
 \section{Análise SWOT}
 
-% Escreva aqui.
+\begin{table}[H]
+\centering
+\caption{Análise SWOT do projeto.}
+\label{tab:swot}
+\small
+\begin{tabularx}{\textwidth}{|X|X|}
+\hline
+\textbf{Forças (\textit{Strengths})} & \textbf{Fraquezas (\textit{Weaknesses})} \\ \hline
+\begin{itemize}
+\item Robô completo e funcionando, com corridas de 21,8 a 31,2 s.
+\item Telemetria ao vivo e histórico, com 98,8\% das amostras em menos de 2 s.
+\item Mais de 1.200 testes automatizados e integração contínua com cobertura mínima.
+\item Estrutura resistente, sem trincas nem folgas após as corridas.
+\item Documentação e rastreabilidade entre requisitos, \textit{issues} e testes.
+\end{itemize}
+&
+\begin{itemize}
+\item Mudança tardia de sensores e de placa, que exigiu refazer eletrônica e estrutura.
+\item Só o labirinto 4 × 4 foi construído e testado.
+\item Consumo de bateria não medido no robô (INA226 desconectado).
+\item Robô ainda prende em quinas em algumas corridas.
+\item Cronograma atualizado com atraso em parte das \textit{issues}.
+\end{itemize}
+\\ \hline
+\textbf{Oportunidades (\textit{Opportunities})} & \textbf{Ameaças (\textit{Threats})} \\ \hline
+\begin{itemize}
+\item Usar o robô e o \textit{dashboard} como plataforma de ensino em outras turmas.
+\item Participar de competições de \textit{micromouse}.
+\item Acrescentar algoritmos de caminho mínimo e uma segunda corrida rápida.
+\end{itemize}
+&
+\begin{itemize}
+\item Wi-Fi instável no local da demonstração.
+\item Queima de componentes sem peça de reposição.
+\item Conhecimento concentrado em poucas pessoas por frente.
+\end{itemize}
+\\ \hline
+\end{tabularx}
+\end{table}
 
 \section{Planejado x realizado}
 
-% Escreva aqui.
-
 \subsection{Objetivos}
 
-% Escreva aqui.
+Parcialmente. O robô resolve de forma autônoma o labirinto 4 × 4, detecta o objetivo, mapeia as paredes e envia a telemetria ao \textit{dashboard}, que guarda o histórico. Os labirintos de 8 × 4 e 12 × 4 não foram construídos, por custo e transporte; o \textit{firmware} e o \textit{dashboard} suportam esses tamanhos, mas não foram testados fisicamente. O consumo de bateria não é exibido, porque o monitor de corrente ficou desconectado.
 
 \subsection{Prazos}
 
-% Escreva aqui.
+Sim, nos marcos. ED1, ED2 e a apresentação final foram cumpridas nas datas da disciplina, e o teste de integração geral foi feito em 24/11. Dentro das frentes houve atrasos: a troca do LiDAR e da placa empurrou a estrutura, a energia e o esquemático, e muitas \textit{issues} foram fechadas semanas depois da data planejada, em parte por atraso de registro.
 
 \subsection{Orçamento}
 
-% Escreva aqui.
+O previsto foi de R\$ 780,00 no TAP e R\$ 1.220,51 no plano detalhado de materiais. As compras divididas pela equipe no Splitwise somaram R\$ 1.082,62, cerca de R\$ 60 por integrante, abaixo do previsto no plano detalhado. A composição do gasto, porém, foi diferente do plano: o labirinto de testes (R\$ 327,21) e a soldagem (R\$ 250,00) não estavam previstos e somaram mais da metade do valor, enquanto itens previstos, como o LiDAR (R\$ 64,59, comprado e não usado), a bateria e a impressão 3D, não passaram pela divisão da equipe.
 
 \subsection{Escopo}
 
-% Escreva aqui.
+Quase todo o escopo do TAP foi entregue: estrutura, locomoção, sensores, eletrônica, alimentação, \textit{software} embarcado, navegação, controle, telemetria, interface web, banco de dados, pista de testes, integração, testes e documentação. Ficaram fora a pista nos tamanhos 8 × 4 e 12 × 4 e a medição do consumo de bateria no robô; os requisitos RNF08 e RNF09 ficaram com a medição em andamento.
 
 \section{Projeto}
 
-% Escreva aqui.
-
 \subsection{Pontos fortes}
 
-% Escreva aqui.
+\begin{enumerate}
+\item Integração contínua com testes desde a ED1 permitiu desenvolver o \textit{firmware} antes do robô físico.
+\item O robô simulado com labirinto de referência encontrou erros de navegação sem gastar bateria nem peças.
+\item A telemetria com \textit{buffer} e rede reserva não perdeu dados nas quedas de Wi-Fi.
+\item Matrizes de risco por frente, revistas a cada \textit{sprint}, anteciparam problemas.
+\item A estrutura de dois andares deu espaço para a bateria e os fios e se mostrou resistente.
+\end{enumerate}
 
 \subsection{Pontos fracos}
 
-% Escreva aqui.
+\begin{enumerate}
+\item A escolha do LiDAR não foi testada a tempo; a troca de sensores refez boa parte do trabalho.
+\item O protótipo físico só ficou pronto em novembro, deixando pouco tempo para ajustes em pista.
+\item O cronograma e algumas páginas de status não foram atualizados no ritmo do trabalho.
+\item Não havia peças reserva quando a ESP32 queimou.
+\item O labirinto de testes foi construído só no tamanho 4 × 4.
+\end{enumerate}
 
 \section{Recomendações para projetos futuros}
 
-% Escreva aqui.
+\begin{enumerate}
+\item Testar os sensores principais em bancada na primeira quinzena, antes de fechar a estrutura.
+\item Imprimir um protótipo simples cedo e testar o giro na célula com os componentes reais.
+\item Comprar peças reserva dos itens frágeis (placa, driver, reguladores e sensores).
+\item Manter o GitHub Projects atualizado a cada tarefa, e não em lote na véspera das entregas.
+\item Definir desde o início como medir os requisitos de tempo, como a latência e a inicialização.
+\end{enumerate}
 
 \section{Questões em aberto}
 
-% Escreva aqui.
-
-\section{Desempenho dos fornecedores}
-
-% Escreva aqui.
-
-\subsection{Fornecedores com desempenho acima do esperado}
-
-% Escreva aqui.
-
-\subsection{Fornecedores com desempenho conforme esperado}
-
-% Escreva aqui.
-
-\subsection{Fornecedores com desempenho abaixo do esperado}
-
-% Escreva aqui.
+\begin{enumerate}
+\item Testar os labirintos 8 × 4 e 12 × 4 em pista física.
+\item Reconectar o INA226 e exibir o consumo de bateria no \textit{dashboard}.
+\item Medir no robô os tempos de inicialização (RNF08 e RNF09) e a latência banco--tela.
+\item Reduzir os casos de robô preso em quina, chanfrando os cantos da base ou ajustando o controle.
+\item Refazer o encaixe da chave geral, que quebrou.
+\end{enumerate}
