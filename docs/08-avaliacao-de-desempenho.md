@@ -10,24 +10,24 @@
 
 | **Nome** | **Avaliação Geral** | **Motivação** | **Comprometimento** | **Conhecimento Técnico** | **Cumpriu Prazos** | **Comunicação** | **Gestão de Conflitos** |
 |-----------|:-------------------:|:-------------:|:-------------------:|:------------------------:|:------------------:|:---------------:|:-----------------------:|
-| Ágata Dias Vieira | | | | | | | |
-| Aline de Carvalho Rodrigues | | | | | | | |
-| Ana Carolina Fialho | | | | | | | |
-| Ana Carolina Nunes | | | | | | | |
-| Bruno Bernardes Duarte | | | | | | | |
-| Cláudio Henrique | | | | | | | |
-| Daniel Rodrigues Nascimento | | | | | | | |
-| Eduardo Gaspar | | | | | | | |
-| Eduardo Viana Ribeiro da Silva | | | | | | | |
-| Eliabe Alves | | | | | | | |
-| Elias Faria de Oliveira | | | | | | | |
-| Giovanna da Costa | | | | | | | |
-| João Artur de Andrades | | | | | | | |
-| José Felipe Duarte Guedes de Oliveira | | | | | | | |
-| Letícia Lima dos Santos | | | | | | | |
-| Marllon Fausto Cardoso | | | | | | | |
-| Paulo Henrique Melo de Souza | | | | | | | |
-| Rafael Lima Sant Ana | | | | | | | |
+| Ágata Dias Vieira | +++ | +++ | +++ | +++ | +++ | +++ | +++ |
+| Aline de Carvalho Rodrigues | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Ana Carolina Fialho | +++++ | +++++ | +++++ | +++ | +++++ | +++++ | +++++ |
+| Ana Carolina Nunes | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Bruno Bernardes Duarte | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Cláudio Henrique | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Daniel Rodrigues Nascimento | +++++ | +++ | +++ | +++ | +++ | +++ | +++ |
+| Eduardo Gaspar | +++ | +++ | +++ | +++ | +++ | +++ | +++ |
+| Eduardo Viana Ribeiro da Silva | +++ | +++ | +++ | +++ | +++ | +++ | +++ |
+| Eliabe Alves | + | + | + | +++ | +++ | + | +++ |
+| Elias Faria de Oliveira | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Giovanna da Costa | +++ | +++ | + | +++ | +++ | + | + |
+| João Artur de Andrades | +++ | + | +++ | +++ | +++ | + | +++ |
+| José Felipe Duarte Guedes de Oliveira | +++++ | +++ | +++++ | +++++ | +++ | +++++ | +++ |
+| Letícia Lima dos Santos | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Marllon Fausto Cardoso | +++++ | +++++ | +++++ | +++ | +++++ | +++++ | +++ |
+| Paulo Henrique Melo de Souza | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
+| Rafael Lima Sant Ana | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ | +++++ |
 
 **Legenda**
 
@@ -45,3 +45,4 @@
 |:----------:|:--------:|---------------|---------------|-----------------|
 | 0.1 | 02/09/2026 | Criação do documento a partir do template da disciplina | Cláudio Henrique | — |
 | 0.2 | 03/12/2026 | Preenchimento do cabeçalho formal e listagem dos 18 integrantes na tabela para preenchimento das avaliações | Elias Faria de Oliveira | — |
+| 0.3 | 04/12/2026 | Preenchimento da tabela com a média das respostas do formulário anônimo de avaliação de desempenho | Ana Carolina Fialho | — |
