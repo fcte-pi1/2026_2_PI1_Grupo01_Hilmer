@@ -1,0 +1,316 @@
+# Logs do robô (tabela logs_robo do Supabase) ligados ao boot e à calibração. Horário em BRT (UTC-3).
+
+--- novo boot ---
+27/11/2026 16:45:58 | corrida - | imu_iniciada who_am_i=0x68
+27/11/2026 16:45:58 | corrida - | calibracao estado=desvio_fora_da_faixa duracao_ms=143 no_prazo=True
+27/11/2026 16:45:58 | corrida - | giroscopio_calibrado recusadas=0
+27/11/2026 16:45:58 | corrida - | aguardando_largada calibracao=giroscopio
+27/11/2026 16:45:58 | corrida - | wifi_conectado rede=reserva rssi=-39 ip=172.20.10.2 telnet=23
+27/11/2026 16:46:01 | corrida 81 | corrida_criada corrida_id=81
+
+--- novo boot ---
+27/11/2026 17:01:29 | corrida 82 | imu_iniciada who_am_i=0x68
+27/11/2026 17:01:29 | corrida 82 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+27/11/2026 17:01:29 | corrida 82 | giroscopio_calibrado recusadas=0
+27/11/2026 17:01:29 | corrida 82 | aguardando_largada calibracao=giroscopio
+27/11/2026 17:01:29 | corrida 82 | wifi_conectado rede=reserva rssi=-56 ip=172.20.10.2 telnet=23
+27/11/2026 17:01:29 | corrida 82 | corrida_criada corrida_id=82
+27/11/2026 17:08:38 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:24 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:27 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:39 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:42 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:44 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:44 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:48 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:09:48 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:52 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:09:55 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:10:06 | corrida 82 | motores_travados_i2c 
+27/11/2026 17:10:13 | corrida 82 | motores_liberados_i2c 
+27/11/2026 17:10:17 | corrida 82 | motores_liberados_i2c 
+
+--- novo boot ---
+27/11/2026 17:11:45 | corrida - | imu_iniciada who_am_i=0x68
+27/11/2026 17:11:45 | corrida - | calibracao estado=recusada_por_movimento duracao_ms=149 no_prazo=True
+27/11/2026 17:11:45 | corrida - | wifi_conectado rede=reserva rssi=-58 ip=172.20.10.2 telnet=23
+27/11/2026 17:12:25 | corrida - | motores_travados_i2c 
+27/11/2026 17:12:25 | corrida - | motores_liberados_i2c 
+27/11/2026 17:12:52 | corrida - | motores_travados_i2c 
+27/11/2026 17:12:54 | corrida - | motores_liberados_i2c 
+27/11/2026 17:12:54 | corrida - | motores_travados_i2c 
+
+--- novo boot ---
+27/11/2026 17:22:58 | corrida 83 | imu_iniciada who_am_i=0x68
+27/11/2026 17:22:58 | corrida 83 | calibracao estado=recusada_por_movimento duracao_ms=141 no_prazo=True
+27/11/2026 17:22:58 | corrida 83 | giroscopio_calibrado recusadas=0
+27/11/2026 17:22:58 | corrida 83 | aguardando_largada calibracao=giroscopio
+27/11/2026 17:22:58 | corrida 83 | wifi_conectado rede=reserva rssi=-67 ip=172.20.10.2 telnet=23
+27/11/2026 17:22:58 | corrida 83 | corrida_criada corrida_id=83
+27/11/2026 17:24:06 | corrida 83 | motores_liberados_i2c 
+
+--- novo boot ---
+27/11/2026 18:03:56 | corrida - | falha_imu 
+
+--- novo boot ---
+27/11/2026 18:08:10 | corrida 84 | imu_iniciada who_am_i=0x68
+27/11/2026 18:08:10 | corrida 84 | calibracao estado=falha_sensor duracao_ms=10 no_prazo=True
+27/11/2026 18:08:10 | corrida 84 | giroscopio_calibrado recusadas=1
+27/11/2026 18:08:10 | corrida 84 | aguardando_largada calibracao=giroscopio
+27/11/2026 18:08:10 | corrida 84 | wifi_conectado rede=reserva rssi=-54 ip=172.20.10.2 telnet=23
+27/11/2026 18:08:10 | corrida 84 | corrida_criada corrida_id=84
+27/11/2026 18:08:40 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:08:41 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:08:48 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:08:48 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:08:50 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:08:54 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:08:54 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:08:56 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:08:58 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:09:01 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:09:12 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:09:13 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:09:15 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:09:17 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:09:27 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:09:29 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:10:01 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:10:03 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:10:05 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:10:13 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:10:15 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:10:29 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:10:31 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:10:58 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:00 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:03 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:04 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:14 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:16 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:20 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:22 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:24 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:26 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:30 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:32 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:34 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:36 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:43 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:45 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:49 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:51 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:11:53 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:11:53 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:08 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:10 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:25 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:27 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:29 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:31 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:37 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:40 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:42 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:44 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:46 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:48 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:50 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:12:52 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:12:58 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:13:00 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:13:06 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:13:09 | corrida 84 | motores_liberados_i2c 
+27/11/2026 18:13:18 | corrida 84 | motores_travados_i2c 
+27/11/2026 18:13:19 | corrida 84 | motores_liberados_i2c 
+
+--- novo boot ---
+29/11/2026 21:36:57 | corrida 85 | imu_iniciada who_am_i=0x68
+29/11/2026 21:36:57 | corrida 85 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+
+--- novo boot ---
+29/11/2026 21:39:10 | corrida - | falha_imu 
+29/11/2026 21:39:17 | corrida - | giroscopio_calibrado recusadas=3
+
+--- novo boot ---
+29/11/2026 21:47:45 | corrida - | falha_imu 
+29/11/2026 21:47:45 | corrida - | wifi_conectado rede=principal rssi=-55 ip=192.168.100.15 telnet=23
+29/11/2026 21:47:52 | corrida - | giroscopio_calibrado recusadas=4
+
+--- novo boot ---
+29/11/2026 22:04:42 | corrida 86 | imu_iniciada who_am_i=0x68
+29/11/2026 22:04:42 | corrida 86 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+29/11/2026 22:04:42 | corrida 86 | giroscopio_calibrado recusadas=0
+29/11/2026 22:04:42 | corrida 86 | aguardando_largada calibracao=giroscopio
+29/11/2026 22:04:42 | corrida 86 | wifi_conectado rede=principal rssi=-68 ip=192.168.100.15 telnet=23
+29/11/2026 22:04:42 | corrida 86 | corrida_criada corrida_id=86
+29/11/2026 22:10:05 | corrida 86 | motores_travados_i2c 
+29/11/2026 22:10:08 | corrida 86 | motores_liberados_i2c 
+29/11/2026 22:10:14 | corrida 86 | motores_travados_i2c 
+29/11/2026 22:10:30 | corrida 86 | motores_travados_i2c 
+29/11/2026 22:10:32 | corrida 86 | motores_liberados_i2c 
+29/11/2026 22:16:06 | corrida 87 | corrida_criada corrida_id=87
+29/11/2026 22:16:29 | corrida 87 | motores_travados_i2c 
+29/11/2026 22:16:29 | corrida 87 | motores_liberados_i2c 
+29/11/2026 22:16:43 | corrida 87 | motores_travados_i2c 
+29/11/2026 22:16:45 | corrida 88 | motores_liberados_i2c 
+29/11/2026 22:16:47 | corrida 88 | corrida_criada corrida_id=88
+29/11/2026 22:20:22 | corrida 88 | motores_travados_i2c 
+29/11/2026 22:20:24 | corrida 88 | motores_liberados_i2c 
+
+--- novo boot ---
+29/11/2026 22:26:54 | corrida 89 | imu_iniciada who_am_i=0x68
+29/11/2026 22:26:54 | corrida 89 | calibracao estado=desvio_fora_da_faixa duracao_ms=157 no_prazo=True
+29/11/2026 22:26:54 | corrida 89 | giroscopio_calibrado recusadas=0
+29/11/2026 22:26:54 | corrida 89 | aguardando_largada calibracao=giroscopio
+29/11/2026 22:26:54 | corrida 89 | wifi_conectado rede=principal rssi=-50 ip=192.168.100.15 telnet=23
+29/11/2026 22:26:54 | corrida 89 | corrida_criada corrida_id=89
+29/11/2026 22:30:49 | corrida 89 | motores_travados_i2c 
+29/11/2026 22:30:49 | corrida 89 | motores_liberados_i2c 
+
+--- novo boot ---
+29/11/2026 22:37:10 | corrida 90 | imu_iniciada who_am_i=0x68
+29/11/2026 22:37:10 | corrida 90 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+29/11/2026 22:37:10 | corrida 90 | giroscopio_calibrado recusadas=0
+29/11/2026 22:37:10 | corrida 90 | aguardando_largada calibracao=giroscopio
+29/11/2026 22:37:10 | corrida 90 | wifi_conectado rede=principal rssi=-60 ip=192.168.100.15 telnet=23
+29/11/2026 22:37:10 | corrida 90 | corrida_criada corrida_id=90
+29/11/2026 22:43:13 | corrida 90 | motores_travados_i2c 
+29/11/2026 22:43:13 | corrida 90 | motores_liberados_i2c 
+29/11/2026 22:49:25 | corrida 91 | corrida_criada corrida_id=91
+29/11/2026 22:49:36 | corrida 91 | motores_travados_i2c 
+29/11/2026 22:49:38 | corrida 91 | motores_liberados_i2c 
+29/11/2026 22:49:56 | corrida 91 | motores_travados_i2c 
+29/11/2026 22:49:58 | corrida 91 | motores_liberados_i2c 
+29/11/2026 22:50:06 | corrida 92 | corrida_criada corrida_id=92
+29/11/2026 22:58:01 | corrida 93 | corrida_criada corrida_id=93
+
+--- novo boot ---
+29/11/2026 23:07:22 | corrida 94 | imu_iniciada who_am_i=0x68
+29/11/2026 23:07:22 | corrida 94 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+29/11/2026 23:07:22 | corrida 94 | giroscopio_calibrado recusadas=0
+29/11/2026 23:07:22 | corrida 94 | aguardando_largada calibracao=giroscopio
+29/11/2026 23:07:22 | corrida 94 | wifi_conectado rede=principal rssi=-70 ip=192.168.100.15 telnet=23
+29/11/2026 23:07:22 | corrida 94 | corrida_criada corrida_id=94
+
+--- novo boot ---
+30/11/2026 00:34:05 | corrida - | falha_imu 
+
+--- novo boot ---
+30/11/2026 00:39:32 | corrida - | falha_imu 
+30/11/2026 00:39:32 | corrida - | wifi_conectado rede=principal rssi=-61 ip=192.168.100.15 telnet=23
+30/11/2026 00:39:38 | corrida - | giroscopio_calibrado recusadas=4
+
+--- novo boot ---
+01/12/2026 16:14:47 | corrida 95 | falha_imu 
+01/12/2026 16:14:47 | corrida 95 | motores_travados_i2c 
+01/12/2026 16:14:47 | corrida 95 | motores_liberados_i2c 
+01/12/2026 16:14:53 | corrida 95 | giroscopio_calibrado recusadas=1
+01/12/2026 16:14:53 | corrida 95 | aguardando_largada calibracao=giroscopio
+01/12/2026 16:14:55 | corrida 95 | wifi_conectado rede=reserva rssi=-54 ip=172.20.10.2 telnet=23
+01/12/2026 16:25:41 | corrida 95 | motores_travados_i2c 
+01/12/2026 16:25:44 | corrida 95 | motores_liberados_i2c 
+
+--- novo boot ---
+01/12/2026 16:38:29 | corrida 96 | imu_iniciada who_am_i=0x68
+01/12/2026 16:38:29 | corrida 96 | calibracao estado=falha_sensor duracao_ms=56 no_prazo=True
+01/12/2026 16:38:29 | corrida 96 | giroscopio_calibrado recusadas=1
+01/12/2026 16:38:29 | corrida 96 | aguardando_largada calibracao=giroscopio
+01/12/2026 16:38:29 | corrida 96 | wifi_conectado rede=reserva rssi=-47 ip=172.20.10.2 telnet=23
+01/12/2026 16:38:29 | corrida 96 | corrida_criada corrida_id=96
+
+--- novo boot ---
+01/12/2026 16:53:18 | corrida - | imu_iniciada who_am_i=0x68
+01/12/2026 16:53:18 | corrida - | calibracao estado=recusada_por_movimento duracao_ms=141 no_prazo=True
+01/12/2026 16:53:19 | corrida - | motores_travados_i2c 
+
+--- novo boot ---
+01/12/2026 16:55:55 | corrida 97 | falha_imu 
+01/12/2026 16:55:55 | corrida 97 | motores_travados_i2c 
+01/12/2026 16:55:55 | corrida 97 | motores_liberados_i2c 
+01/12/2026 16:55:55 | corrida 97 | giroscopio_calibrado recusadas=1
+01/12/2026 16:55:57 | corrida 97 | aguardando_largada calibracao=giroscopio
+01/12/2026 16:55:57 | corrida 97 | wifi_conectado rede=reserva rssi=-55 ip=172.20.10.2 telnet=23
+01/12/2026 16:55:57 | corrida 97 | corrida_criada corrida_id=97
+01/12/2026 16:56:18 | corrida 97 | motores_travados_i2c 
+01/12/2026 16:56:21 | corrida 97 | motores_liberados_i2c 
+01/12/2026 16:56:47 | corrida 98 | corrida_criada corrida_id=98
+01/12/2026 16:57:08 | corrida 98 | motores_travados_i2c 
+01/12/2026 16:57:11 | corrida 98 | motores_liberados_i2c 
+01/12/2026 16:58:18 | corrida 99 | corrida_criada corrida_id=99
+01/12/2026 16:58:42 | corrida 100 | corrida_criada corrida_id=100
+01/12/2026 16:58:52 | corrida 100 | motores_travados_i2c 
+01/12/2026 16:58:54 | corrida 100 | motores_liberados_i2c 
+01/12/2026 16:59:15 | corrida 100 | motores_travados_i2c 
+01/12/2026 16:59:15 | corrida 100 | motores_liberados_i2c 
+01/12/2026 16:59:48 | corrida 101 | corrida_criada corrida_id=101
+01/12/2026 17:02:58 | corrida 102 | corrida_criada corrida_id=102
+01/12/2026 17:03:15 | corrida 102 | motores_travados_i2c 
+01/12/2026 17:03:17 | corrida 102 | motores_liberados_i2c 
+01/12/2026 17:04:09 | corrida 103 | corrida_criada corrida_id=103
+01/12/2026 17:05:04 | corrida 104 | corrida_criada corrida_id=104
+
+--- novo boot ---
+01/12/2026 17:14:09 | corrida 105 | largada_em_qualquer_celula 
+01/12/2026 17:14:09 | corrida 105 | imu_iniciada who_am_i=0x68
+01/12/2026 17:14:09 | corrida 105 | calibracao estado=recusada_por_movimento duracao_ms=716 no_prazo=True
+01/12/2026 17:14:09 | corrida 105 | giroscopio_calibrado recusadas=0
+01/12/2026 17:14:09 | corrida 105 | aguardando_largada calibracao=giroscopio
+01/12/2026 17:14:09 | corrida 105 | wifi_conectado rede=reserva rssi=-72 ip=172.20.10.2 telnet=23
+01/12/2026 17:14:09 | corrida 105 | corrida_criada corrida_id=105
+01/12/2026 17:18:32 | corrida 105 | motores_travados_i2c 
+01/12/2026 17:18:35 | corrida 106 | motores_liberados_i2c 
+01/12/2026 17:18:36 | corrida 106 | corrida_criada corrida_id=106
+01/12/2026 17:28:36 | corrida 106 | wifi_conectado rede=reserva rssi=-66 ip=172.20.10.2 telnet=23
+
+--- novo boot ---
+01/12/2026 17:30:50 | corrida 107 | largada_em_qualquer_celula 
+01/12/2026 17:30:50 | corrida 107 | imu_iniciada who_am_i=0x68
+01/12/2026 17:30:50 | corrida 107 | calibracao estado=recusada_por_movimento duracao_ms=716 no_prazo=True
+01/12/2026 17:30:50 | corrida 107 | giroscopio_calibrado recusadas=0
+01/12/2026 17:30:50 | corrida 107 | aguardando_largada calibracao=giroscopio
+01/12/2026 17:30:50 | corrida 107 | wifi_conectado rede=reserva rssi=-67 ip=172.20.10.2 telnet=23
+01/12/2026 17:30:50 | corrida 107 | corrida_criada corrida_id=107
+
+--- novo boot ---
+01/12/2026 17:43:24 | corrida 108 | imu_iniciada who_am_i=0x68
+01/12/2026 17:43:24 | corrida 108 | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+01/12/2026 17:43:24 | corrida 108 | giroscopio_calibrado recusadas=0
+01/12/2026 17:43:24 | corrida 108 | aguardando_largada calibracao=giroscopio
+01/12/2026 17:43:24 | corrida 108 | wifi_conectado rede=reserva rssi=-62 ip=172.20.10.2 telnet=23
+01/12/2026 17:43:24 | corrida 108 | corrida_criada corrida_id=108
+01/12/2026 17:49:38 | corrida 109 | corrida_criada corrida_id=109
+
+--- novo boot ---
+01/12/2026 20:09:27 | corrida - | imu_iniciada who_am_i=0x68
+01/12/2026 20:09:27 | corrida - | calibracao estado=desvio_fora_da_faixa duracao_ms=141 no_prazo=True
+01/12/2026 20:09:28 | corrida - | motores_travados_i2c 
+
+--- novo boot ---
+01/12/2026 20:13:03 | corrida - | imu_iniciada who_am_i=0x68
+01/12/2026 20:13:03 | corrida - | calibracao estado=recusada_por_movimento duracao_ms=143 no_prazo=True
+01/12/2026 20:13:03 | corrida - | motores_travados_i2c 
+01/12/2026 20:13:05 | corrida - | wifi_conectado rede=principal rssi=-60 ip=192.168.100.15 telnet=23
+01/12/2026 20:13:08 | corrida - | motores_liberados_i2c 
+01/12/2026 20:13:12 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:18 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:20 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:26 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:32 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:34 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:37 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:39 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:41 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:43 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:45 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:47 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:13:51 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:13:53 | corrida 110 | motores_liberados_i2c 
+01/12/2026 20:14:22 | corrida 110 | motores_travados_i2c 
+01/12/2026 20:14:24 | corrida 110 | motores_liberados_i2c 
+
+# boot_ms lidos do relatório de boot (comando B / serial), um por boot gravado nesta sessão:
+boot_ms=321 ok=false (arquivo serial_boot.log)
+boot_ms=321 ok=false (arquivo serial_boot_1.log)
+boot_ms=322 ok=false (arquivo serial_boot_2.log)
+boot_ms=322 ok=true (arquivo serial_envio.log)
+boot_ms=328 ok=false (arquivo serial_boot_3.log)
