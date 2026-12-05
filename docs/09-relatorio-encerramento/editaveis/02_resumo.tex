@@ -1,7 +1,7 @@
 \begin{resumo}
-% Escreva aqui o resumo do relatório.
+Este relatório apresenta o desenvolvimento de um \textit{micromouse} autônomo com sistema de telemetria, realizado pelo Grupo 01 da disciplina Projeto Integrador de Engenharia 1 (PI1) da FCTE/UnB no segundo semestre de 2026. O robô, de 120 × 100 mm em planta, explora um labirinto desconhecido de células de 180 mm e chega sozinho à célula objetivo, no canto oposto à largada, sem intervenção humana. A estrutura foi impressa em PETG, em dois andares ligados por espaçadores de 55 mm. O sensoriamento usa três sensores de distância VL53L0X e uma IMU MPU-6050, no lugar do LiDAR previsto no projeto conceitual. O controle fica numa ESP32 DevKit V1, com motores N20 acionados por um DRV8833 e alimentação por bateria LiPo 2S com três reguladores MP1584EN. O \textit{firmware}, em C++ com PlatformIO, segue o ciclo \textit{sense-think-act}, e a telemetria é enviada por Wi-Fi a um \textit{backend} Supabase e exibida num \textit{dashboard} web em React. No labirinto físico de 72 × 72 cm, o robô concluiu corridas em 21,8 a 31,2 s, muito abaixo do limite de 10 minutos. A telemetria teve 98,8\% das amostras entregues em menos de 2 s, e a versão final do \textit{software} passou em mais de 1.200 testes automatizados. Os labirintos de 8 × 4 e 12 × 4 células não foram construídos fisicamente, por custo e transporte.
 
 \vspace{\onelineskip}
 \noindent
-\textbf{Palavras-chaves}: % palavra um. palavra dois. palavra três.
+\textbf{Palavras-chaves}: micromouse. robótica autônoma. telemetria. ESP32. projeto integrador.
 \end{resumo}
