@@ -3,6 +3,67 @@
 \chapter{Cronograma}
 \label{cap:cronograma}
 
-% Escreva aqui.
+O cronograma foi planejado no GitHub Projects, com épicos, atividades e tarefas ligadas às entregas da disciplina: ED1 (26/10/2026, testes isolados), ED2 (23/11/2026, testes de integração) e APT (02/12/2026, apresentação do produto). O \textit{software} trabalhou em \textit{sprints} semanais, de 24/09 a 02/12/2026. As datas realizadas abaixo são as de fechamento das \textit{issues} no GitHub.
+
+\begin{table}[H]
+\centering
+\caption{Cronograma geral.}
+\label{tab:crono-geral}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Geral} & \textbf{Previsto} & \textbf{Realizado} \\ \hline
+Início do projeto & 07/09/2026 & 07/09/2026 \\ \hline
+ED1 -- testes isolados & 26/10/2026 & 26/10/2026 \\ \hline
+ED2 -- testes de integração & 23/11/2026 & 23/11/2026 \\ \hline
+Teste de integração geral do robô & --- & 24/11/2026 \\ \hline
+APT -- apresentação do produto & 02/12/2026 & 02/12/2026 \\ \hline
+Fim do projeto & 04/12/2026 & 04/12/2026 \\ \hline
+\end{tabular}
+\end{table}
+
+{\small
+\begin{longtable}{|p{6.1cm}|c|c|c|c|p{2.9cm}|p{4.3cm}|}
+\caption{Cronograma por atividade.}\label{tab:crono-ativ}\\ \hline
+ & \textbf{Início} & \textbf{Início} & \textbf{Fim} & \textbf{Fim} & \textbf{Atividades} & \\
+\textbf{Atividade (\textit{issue})} & \textbf{previsto} & \textbf{realizado} & \textbf{previsto} & \textbf{realizado} & \textbf{predecessoras} & \textbf{Responsáveis} \\ \hline\endfirsthead
+\hline \textbf{Atividade (\textit{issue})} & \textbf{Início prev.} & \textbf{Início real.} & \textbf{Fim prev.} & \textbf{Fim real.} & \textbf{Predec.} & \textbf{Responsáveis} \\ \hline\endhead
+1 -- Estrutura: modelagem CAD (\#55) & 24/09 & 24/09 & 28/09 & 06/11 & --- & Ana Nunes e Ágata \\ \hline
+2 -- Estrutura: desenho técnico (\#57) & 29/09 & 29/09 & 02/10 & 11/11 & 1 & Ágata e Letícia \\ \hline
+3 -- Estrutura: análise e refinamento (\#56) & 03/10 & 04/10 & 06/10 & 11/11 & 2 & Ana Nunes e Letícia \\ \hline
+4 -- Estrutura: seleção de materiais (\#58) & 07/10 & 08/10 & 09/10 & 06/11 & 3 & Ágata e João Artur \\ \hline
+5 -- Estrutura: prototipagem (\#59) & 10/10 & 13/10 & 13/10 & 06/11 & 4 & Ana Nunes e Letícia \\ \hline
+6 -- Estrutura: fabricação (\#60) & 14/10 & 15/10 & 20/10 & 16/11 & 5 & Ana Nunes e João Artur \\ \hline
+7 -- Sistema de tração (\#61) & 25/09 & 25/09 & 23/10 & 25/11 & 1 & Frente de estrutura \\ \hline
+8 -- Labirinto de testes (\#155) & 10/10 & 08/10 & 23/10 & 06/11 & --- & Ana Nunes, Ágata e Letícia \\ \hline
+9 -- Integração estrutural: suportes, montagem e testes (\#68) & 10/09 & 10/09 & 21/11 & 25/11 & 6 & Frente de estrutura \\ \hline
+10 -- Energia: carregamento e proteção (\#120) & 13/09 & 13/09 & 26/10 & 29/11 & --- & Frente de energia \\ \hline
+11 -- Energia: bateria (\#119) & 05/10 & 05/10 & 26/10 & 29/11 & 10 & Frente de energia \\ \hline
+12 -- Energia: distribuição e regulação (\#118) & 07/10 & 07/10 & 22/10 & 29/11 & 10 & Frente de energia \\ \hline
+13 -- Eletrônica: seleção de componentes (\#80) & 21/09 & 21/09 & 29/09 & 03/10 & --- & Frente de eletrônica \\ \hline
+14 -- Eletrônica: esquemático elétrico (\#87) & 21/09 & 21/09 & 28/09 & 28/10 & 13 & Frente de eletrônica \\ \hline
+15 -- Eletrônica: testes de \textit{hardware} (\#104) & 12/10 & 12/10 & 26/10 & 28/10 & 14 & Frente de eletrônica \\ \hline
+16 -- Eletrônica: integração dos componentes (\#98) & 28/10 & 28/10 & 23/11 & 23/11 & 15 & Frente de eletrônica \\ \hline
+17 -- Eletrônica: projeto e montagem do circuito (\#93) & 05/11 & 05/11 & 23/11 & 23/11 & 14 & Frente de eletrônica \\ \hline
+18 -- \textit{Software}: percepção e mapeamento (\#33) & 01/10 & 01/10 & 14/10 & 09/11 & --- & Frente de \textit{software} \\ \hline
+19 -- \textit{Software}: navegação e controle (\#39) & 15/10 & 15/10 & 26/10 & em aberto & 18 & Frente de \textit{software} \\ \hline
+20 -- \textit{Software}: telemetria e \textit{dashboard} (\#40) & 08/10 & 08/10 & 11/11 & em aberto & 18 & Frente de \textit{software} \\ \hline
+21 -- \textit{Software}: inicialização (\#49) & 12/11 & 12/11 & 18/11 & 26/10 & 18 & Frente de \textit{software} \\ \hline
+22 -- Integração geral e corridas no labirinto & 19/11 & 21/11 & 23/11 & 24/11 & 9, 16, 19, 20 & Todas as frentes \\ \hline
+\end{longtable}
+}
+
+\begin{table}[H]
+\centering
+\caption{Justificativas para atrasos ou não conclusão de atividades.}
+\label{tab:crono-just}
+\begin{tabular}{|p{6cm}|p{14cm}|} \hline
+\textbf{Atividade} & \textbf{Justificativa} \\ \hline
+1 a 9 -- Estrutura & A troca do LiDAR pelos VL53L0X e da ESP32-C3 pela DevKit V1 obrigou a refazer a estrutura depois do protótipo v1 (05/11) e da colisão no giro (09/11). Parte do atraso é de registro: várias \textit{issues} foram fechadas em lote, depois da data em que o trabalho terminou. \\ \hline
+10 a 12 -- Energia & A troca de componentes mudou a arquitetura de alimentação, e a integração na PCB física só foi feita em 19/11. \\ \hline
+14 -- Esquemático & Revisões 2.0 (21/10) e 2.1 (10/11) para acompanhar a troca de sensores e de placa. \\ \hline
+19 e 20 -- Navegação e telemetria & Os épicos seguiram abertos para os ajustes feitos nas corridas reais (aberturas laterais, quinas, latência) até a APT. \\ \hline
+21 -- Inicialização & Implementada antes do previsto, junto com a calibração; a medição do tempo de inicialização no robô ficou em andamento. \\ \hline
+\end{tabular}
+\end{table}
 
 \end{landscape}
