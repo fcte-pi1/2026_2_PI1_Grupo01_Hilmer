@@ -1,29 +1,238 @@
 \chapter{Testes de Verificação e Validação}
 \label{cap:testes}
 
-% Escreva aqui.
-
 \section{Características gerais}
 
-% Escreva aqui.
+Os testes foram planejados por frente e registrados na documentação do repositório (seção 7, ``Testes''), cada um com data, responsável, resultado esperado, resultado obtido e aprovação. A ED1 (26/10/2026) avaliou os subsistemas isolados: estrutura em CAD, energia em bancada, \textit{hardware} em protoboard e \textit{software} com simuladores. A ED2 (23/11/2026) avaliou a integração, com o robô completo no labirinto físico. Os procedimentos completos, os dados brutos e as evidências (fotos, vídeos e logs) estão no repositório; este capítulo resume os resultados.
 
 \section{Testes da estrutura}
 
-% Escreva aqui.
+A estrutura foi verificada em CAD (integridade dos sólidos, dimensões, giro na célula, massa e montagem) e depois no robô impresso e montado. A Tabela~\ref{tab:t-estrutura} resume os 24 itens. A Figura~\ref{fig:giro} mostra a verificação do giro dentro de uma célula de 168 mm, com as distâncias dos sensores até as paredes, e a Figura~\ref{fig:corte} mostra o corte de rodas e esferas, usado para conferir que ambas tocam o chão juntas.
+
+{\small
+\begin{longtable}{p{1cm} p{5cm} p{8.3cm}}
+\caption{Resumo dos testes de estrutura.}\label{tab:t-estrutura}\\
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Resultado} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Resultado} \\
+\midrule\endhead
+1.1--1.6 & Labirinto em CAD: dimensões, células, paredes e modelos de fixação & 720 × 720 mm, células de 180 mm e paredes de 168 mm; dois modelos montados virtualmente \\
+1.7 & Integridade do arquivo de montagem & Todas as peças impressas são sólidos fechados \\
+1.8 & Dimensões externas & 120 × 108,7 × 81,2 mm; atende o RNF01 (máx. 165 mm) \\
+1.9 & Passagem em corredor de 168 mm & Folga de 29,6 mm por lado \\
+1.10 & Giro na célula & Raio de 72,0 mm, folga de 12,0 mm \\
+1.11 & Massa e centro de massa & Até 143,1 g em PETG maciço; CG a 3 mm do eixo das rodas \\
+1.12 & Montagem da base e do 2º andar & Sem interferência; 4 espaçadores de 55 mm com parafusos M3 \\
+1.13--1.15 & Tração e compatibilidade motor--driver--bateria & Torque com folga de 3,9×; velocidade de até 0,43 m/s; tração validada no robô montado \\
+1.16 & Fabricação e montagem & Peças impressas conforme o CAD; falhas do protótipo v1 corrigidas \\
+1.17 & Fixação da PCB & Suportes parafusados e presilhas; PCB firme, sem folga nem quebra \\
+1.18 & Rodas e esferas na mesma altura & Esfera de 3/8" compensada pelo rebaixo na base; esfera dianteira fixada com silicone para evitar giros em falso \\
+1.19 & Fixação da bateria & Bateria firme sob o 2º andar, presa por abraçadeiras \\
+1.20 & Integração dos módulos de \textit{hardware} & Todos os módulos montados, com os fios pelos rasgos do 2º andar \\
+1.21 & Distância dos sensores às paredes & Geométrica: frontal 27 mm e diagonais 58 mm; nas corridas, paredes lidas entre 105 e 146 mm \\
+1.22 & Labirinto físico & Construído em MDF e usado em todas as corridas \\
+1.23 & Resistência da estrutura & Sem trincas, folgas ou parafusos soltos após as corridas; ressalva no encaixe da chave geral \\
+1.24 & Teste de integração geral (24/11/2026) & Estrutura resistente, suportes e encaixes de acordo e tração adequada \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/fig5_giro_na_celula.png}
+\caption{Giro do robô dentro de uma célula de 168 mm, em seis ângulos, com as leituras geométricas dos VL53L0X.}
+\label{fig:giro}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/corte_rodas_esferas.png}
+\caption{Corte das rodas e das esferas de apoio na estrutura final.}
+\label{fig:corte}
+\end{figure}
+
+Depois das corridas de 01/12/2026, a estrutura passou por uma inspeção de integridade. O procedimento foi visual e manual: conferir o aperto de cada fixação, procurar trincas e deformações no chassi, verificar a posição dos sensores e o nivelamento das rodas e das esferas, somado às evidências de funcionamento nas corridas. O resultado está na Tabela~\ref{tab:integridade}.
+
+\begin{table}[H]
+\centering
+\caption{Inspeção de integridade da estrutura após as corridas (01/12/2026).}
+\label{tab:integridade}
+\small
+\begin{tabularx}{\textwidth}{l X c}
+\toprule
+\textbf{Elemento} & \textbf{Condição observada} & \textbf{Resultado} \\
+\midrule
+Parafusos e fixações & Sem folgas & Conforme \\
+Suportes dos sensores & Sensores firmes e na posição & Conforme \\
+Esferas de apoio & Niveladas com as rodas & Conforme \\
+Chassi & Sem trincas nem deformações aparentes & Conforme \\
+Motores & Encaixados e fixos & Conforme \\
+Placas eletrônicas & Fixas na estrutura & Conforme \\
+Bateria & Fixa, sem interferir nos demais componentes & Conforme \\
+Chave liga/desliga & Encaixe quebrado; a chave funciona fora do encaixe & Ressalva \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ficaram como peças de reposição 4 espaçadores e 10 abraçadeiras. Não foram feitos ensaios destrutivos nem de impacto provocado, para preservar o único protótipo, e o bom desempenho nas corridas não substitui um ensaio formal de resistência a impacto. Na demonstração, o robô resolveu o labirinto na primeira tentativa, em cerca de 30 segundos.
+
+Ficaram duas limitações da estrutura. A primeira é que, no teste 5.11, 5 corridas terminaram com o robô preso numa quina de parede: o canto do chassi encosta na quina durante a curva. O \textit{firmware} reduziu o problema com o desvio de quina e a ré curta antes do giro, mas chanfrar ou arredondar os cantos da base resolveria na origem. A segunda é que a espessura real das paredes do labirinto não foi registrada; como a verificação de giro em CAD considerou paredes de 12 mm, as folgas medidas no robô podem ser um pouco diferentes das calculadas.
+
+As Figuras~\ref{fig:base-fiacao} e~\ref{fig:pcb-ligacoes} mostram a posição dos componentes e o caminho dos fios nos dois andares.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{.48\textwidth}\centering
+\includegraphics[width=\textwidth]{figuras/fig1_base_componentes_fiacao.png}
+\caption{Base: componentes e passagem dos fios.}
+\label{fig:base-fiacao}
+\end{minipage}\hfill
+\begin{minipage}{.48\textwidth}\centering
+\includegraphics[width=\textwidth]{figuras/fig2_tampa_pcb_ligacoes.png}
+\caption{2º andar: PCB e ligações.}
+\label{fig:pcb-ligacoes}
+\end{minipage}
+\end{figure}
 
 \section{Testes de \textit{hardware}}
 
-% Escreva aqui.
+Os testes de \textit{hardware} começaram com cada componente isolado e terminaram com a placa final montada no robô (Tabela~\ref{tab:t-hardware}). A calibração dos VL53L0X com régua mostrou leituras estáveis e lineares, mas com desvio de 57 a 86 mm a mais que a distância real, o que levou a uma correção por sensor no \textit{firmware} (Figura~\ref{fig:calib}). A integração dos quatro dispositivos I²C no mesmo barramento foi validada com 499 amostras seriais sem falha (Figura~\ref{fig:i2c}).
+
+{\small
+\begin{longtable}{p{1cm} p{5.2cm} p{1.7cm} p{6.4cm}}
+\caption{Resumo dos testes de \textit{hardware}.}\label{tab:t-hardware}\\
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Data} & \textbf{Resultado} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Data} & \textbf{Resultado} \\
+\midrule\endhead
+3.1 & Alimentação e linhas de tensão & 21/10 & Estabilidade de 3,3 V e de VBAT confirmada \\
+3.3 & Acionamento dos motores (DRV8833) & 22/10 & Motores acionados a 6 V \\
+3.4 & IMU MPU-6050 & 26/10 & Orientação acompanha as rotações manuais \\
+3.6 & Protótipo em protoboard: 3 VL53L0X e MPU-6050 & 23/10 & Sucesso parcial: cerca de 100 amostras/s; dados congelavam após zerar a orientação \\
+3.7 & Calibração do VL53L0X com régua & 26/10 & Estável (desvio-padrão de 1 a 4 mm) e linear; desvio de 57 a 86 mm corrigido por sensor \\
+3.8 & Integração dos sensores I²C & 26/10 & 499 amostras sem falha, 49 a 51 amostras/s \\
+3.9 & Reguladores sob carga & 29/10 & 5,0 V, 3,3 V e 6,0 V com Wi-Fi e motores em operação \\
+3.10 & DRV8833 e N20 na DevKit V1 & 29/10 & Avanço, recuo e parada sem falhas \\
+3.11 & VL53L0X e MPU-6050 na DevKit V1 & 29/10 & Os 4 dispositivos reconhecidos e respondendo em tempo real \\
+3.12 & Telemetria por Wi-Fi & 29/10 & Corrida criada e 3 lotes de 5 amostras gravados no banco \\
+3.13 & Alimentação na PCB física & 19/11 & Sistema alimentado pela LiPo, sem USB: 3,3 V, 5,1 V e 6,6 V \\
+3.14 & Integração na placa final & 21/11 & Robô avançou entre as paredes e mudou de direção \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/vl53l0x-calibracao-comparativo.png}
+\caption{Calibração dos VL53L0X: comparação entre a leitura e a distância real.}
+\label{fig:calib}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figuras/integracao-i2c-painel.png}
+\caption{Leitura simultânea dos três VL53L0X e da MPU-6050 no mesmo barramento I²C.}
+\label{fig:i2c}
+\end{figure}
 
 \section{Testes de consumo energético}
 
-% Escreva aqui.
+A energia foi verificada em bancada antes da integração e depois na PCB física (Tabela~\ref{tab:t-energia}). O ensaio de autonomia (Figura~\ref{fig:autonomia}) comprovou 34 min 49 s de operação contínua a 0,90 A, acima dos 30 minutos exigidos pelo RNF04 para três labirintos seguidos.
+
+{\small
+\begin{longtable}{p{1cm} p{5.4cm} p{1.7cm} p{6.2cm}}
+\caption{Resumo dos testes de energia.}\label{tab:t-energia}\\
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Data} & \textbf{Resultado} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Data} & \textbf{Resultado} \\
+\midrule\endhead
+2.1 & Corte por subtensão (BMS / UVLO) & 17/10 & Corte UVLO em 6,60 V \\
+2.2 & Tempo de desarme do fusível rearmável & 17/10 & Estável em 1,85 A; desarme em 9,1 s a 3,6 A \\
+2.3 & Inspeção e carga da LiPo 2S & 21/10 & Bateria balanceada e carregada com o iMAX B6 V3 \\
+2.4 & Autonomia contínua & 24/10 & 34 min 49 s a 0,90 A \\
+2.5 & Reguladores \textit{buck} sob carga & 25/10 & Tensões dentro de 2\% em 6,0 V, 5,0 V e 3,3 V \\
+2.6 & Ondulação teórica de saída & 25/10 & 6,0, 4,9 e 4,8 mVpp \\
+2.7 & Continuidade e isolamento da chave geral & 25/10 & Aprovado: cerca de 0,2 \ensuremath{\Omega} ligada e circuito aberto desligada \\
+2.8 & Soldagem dos barramentos na PCB & 19/11 & Aprovado com adaptações \\
+2.9 & Polaridade, proteções e chave geral & 19/11 & Aprovado: XT60 polarizado e sem curtos \\
+2.10 & Alimentação do sistema completo & 19/11 & Aprovado: 3,3 V, 5,1 V e 6,6 V pela LiPo, sem USB \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.45\textwidth]{figuras/ensaio-autonomia-b6v3.png}
+\caption{Ensaio de autonomia da bateria LiPo 2S em bancada.}
+\label{fig:autonomia}
+\end{figure}
 
 \section{Testes de \textit{software}}
 
-% Escreva aqui.
+O \textit{software} foi testado em três camadas, sem \textit{hardware}, com testes unitários e de integração, e depois no robô real. O \textit{firmware} usa PlatformIO e Unity rodando no computador, com sensores, motores, Wi-Fi e labirinto simulados; o \textit{backend} usa \texttt{node:test} com um PostgreSQL em WebAssembly (PGlite); o \textit{frontend} usa Vitest e Testing Library. A integração contínua roda os testes e exige pelo menos 80\% de cobertura de linhas a cada \textit{pull request}. A Tabela~\ref{tab:t-software} traz os resultados da ED1 e da versão final (\texttt{apt-v1}).
+
+\begin{table}[H]
+\centering
+\caption{Testes automatizados de \textit{software}.}
+\label{tab:t-software}
+\small
+\begin{tabularx}{\textwidth}{l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+\toprule
+\textbf{Camada} & \textbf{Testes na ED1} & \textbf{Cobertura de linhas (ED1)} & \textbf{Testes na versão final} & \textbf{Resultado} \\
+\midrule
+\textit{Firmware} & 797 & 98,2\% & 847 & Todos aprovados \\
+\textit{Backend} & 109 & 99,8\% & 145 & Todos aprovados \\
+\textit{Frontend} & 132 & 94,3\% & 187 & Todos aprovados \\
+\textit{Scripts} de bancada & --- & --- & 73 & Todos aprovados \\
+\midrule
+\textbf{Total} & \textbf{1.038} & & \textbf{1.252} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Os testes de integração do \textit{firmware} colocam o robô simulado num labirinto de referência, de modo que o código só vê o que veria na placa. Assim foram verificados percepção, mapeamento, odometria, navegação até o objetivo, colisões, falhas do I²C e reenvio da telemetria antes do robô físico existir. Na versão final, o \textit{firmware} compila nos 6 ambientes da placa e ocupa 36,1\% da RAM e 81,7\% da Flash. As histórias de usuário com interface foram ligadas às telas do \textit{dashboard}: HU-06, HU-08 e HU-14 à tela ao vivo, e HU-09, HU-10 e HU-15 à tela de histórico. O teste ponta a ponta foi feito com o robô real (seção~\ref{sec:t-integracao}).
 
 \section{Testes de integração}
 \label{sec:t-integracao}
 
-% Escreva aqui.
+Os testes de integração reuniram as quatro frentes (Tabela~\ref{tab:t-integracao}). Primeiro o circuito completo foi montado em protoboard (Figura~\ref{fig:protoboard}); depois, na PCB física e no robô montado, com corridas completas no labirinto de testes.
+
+{\small
+\begin{longtable}{p{1cm} p{5.2cm} p{1.7cm} p{6.4cm}}
+\caption{Resumo dos testes de integração.}\label{tab:t-integracao}\\
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Data} & \textbf{Resultado} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Teste} & \textbf{Data} & \textbf{Resultado} \\
+\midrule\endhead
+5.1 & Ensaio integrado em protoboard & 29/10 & Circuito completo energizado, sensores lidos e telemetria enviada \\
+5.2 & Telemetria por Wi-Fi e rede reserva & 10/11 & Troca de rede em 11 s; queda de 39 s sem perda nem duplicata \\
+5.3 & Energia na PCB física & 19/11 & PCB sem curtos; LiPo alimentando todo o sistema \\
+5.4 & Corrida autônoma no labirinto 4 × 4 & 23/11 & Concluída nos dois desenhos: 21,8 a 22,9 s e 31,2 s \\
+5.5 & Ponta a ponta: robô, banco e \textit{dashboard} & 23/11 & Corrida ao vivo e no histórico com tempo, velocidade e desafio cumprido \\
+5.6 & Mapeamento com becos e entradas laterais & 23/11 & Mapa completo até o objetivo, sem reiniciar \\
+5.7 & Motores de tração no robô & 23/11 & Avanço, giro no eixo e parada sem \textit{brownout} \\
+5.8 & Largada e parada remotas & 23/11 & Largada pelo \textit{dashboard}, sem tocar no robô \\
+5.9 & Histórico de corridas & 23/11 & Corridas reais abertas com trajeto, gráfico e logs \\
+5.10 & Regressão da versão da APT & 30/11 & 1.252 testes aprovados; versão marcada como \texttt{apt-v1} \\
+5.11 & Colisão e recuperação no labirinto & 01/12 & 36 paradas diante da parede, nenhuma encostando; 5 corridas encerradas com o robô preso em quinas \\
+5.12 & Latência da telemetria & 01/12 & 98,8\% das amostras abaixo de 2 s (mediana 0,09 s) \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.38\textwidth]{figuras/integracao-protoboard-circuito-completo.jpg}
+\caption{Ensaio integrado em protoboard.}
+\label{fig:protoboard}
+\end{figure}
+
+As corridas mostraram problemas que só apareceram no labirinto real, e todos foram corrigidos no \textit{firmware}: o robô prendia em quinas de parede (desvio de quina e ré curta antes do giro), parava antes do centro da última célula (ajuste pela leitura frontal), lia aberturas laterais como paredes (perfil das leituras laterais, com limiar de 190 mm) e mostrava velocidade zero no \textit{dashboard} (cálculo pelo deslocamento das rodas). Na demonstração registrada em 01/12/2026, o robô resolveu o labirinto na primeira tentativa, em cerca de 30 segundos.
