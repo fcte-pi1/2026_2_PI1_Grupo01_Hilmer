@@ -1,32 +1,123 @@
 \chapter{Termo de Abertura do Projeto}
 \label{cap:tap}
 
-% Escreva aqui.
+Este capítulo resume o Termo de Abertura do Projeto (TAP), mantido no repositório e atualizado ao longo do semestre, e registra a situação final de cada requisito.
 
 \section{Dados do projeto}
 
-% Escreva aqui.
+\begin{table}[H]
+\centering
+\caption{Dados gerais do projeto.}
+\label{tab:dados}
+\begin{tabularx}{\textwidth}{>{\bfseries}l X}
+\toprule
+Nome & Desenvolvimento de um Micromouse Autônomo com Sistema de Telemetria \\
+Disciplina & Projeto Integrador de Engenharia 1 (PI1) -- FCTE/UnB, 2026/2, Grupo 01, Turma 05 \\
+Orientador & Prof. Dr. Hilmer Rodrigues Neri \\
+Gerência geral & Ana Carolina Fialho (desde outubro de 2026; antes, Bruno Bernardes Duarte) \\
+Período & 07/09/2026 a 04/12/2026 \\
+Equipe & 18 estudantes, em quatro frentes: estrutura, eletrônica, energia e \textit{software} \\
+Repositório & \url{https://github.com/fcte-pi1/2026_2_PI1_Grupo01_Hilmer} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Objetivos}
 
-% Escreva aqui.
+Desenvolver um sistema robótico autônomo capaz de navegar e completar diferentes configurações de um labirinto desconhecido, alcançando a área de objetivo sem intervenção humana e sem danificar a pista, no limite de 10 minutos por labirinto. Além do robô, o projeto deveria entregar um sistema de telemetria que apresentasse os dados de operação em tempo real e um sistema de armazenamento que permitisse consultar e analisar as corridas depois. As configurações previstas eram as da Tabela~\ref{tab:labirintos}.
+
+\begin{table}[H]
+\centering
+\caption{Configurações de labirinto do tema.}
+\label{tab:labirintos}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Labirinto} & \textbf{Células} & \textbf{Dimensão} \\
+\midrule
+1º & 4 × 4 & 72 × 72 cm \\
+2º & 8 × 4 & 144 × 72 cm \\
+3º & 12 × 4 & 216 × 72 cm \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Mercado-alvo}
 
-% Escreva aqui.
+Os principais interessados são os professores e avaliadores da disciplina, que avaliam o desempenho técnico e o processo de desenvolvimento, e a comunidade acadêmica interessada em competições de robótica, que pode usar o projeto como referência. Como produto, o conjunto de robô, telemetria e labirinto de testes atende equipes de robótica estudantis e disciplinas de engenharia que precisem de uma plataforma de baixo custo para ensinar navegação autônoma, sistemas embarcados e integração de sistemas.
 
 \section{Requisitos}
 
-% Escreva aqui.
+Os requisitos foram registrados como \textit{issues} no GitHub Projects. A Tabela~\ref{tab:rf} e a Tabela~\ref{tab:rnf} trazem a situação de cada um no fim do projeto, com o teste que a comprova (numeração da documentação de testes do repositório).
+
+{\small
+\begin{longtable}{>{\centering\arraybackslash}p{1.3cm} p{3.7cm} p{6.4cm} >{\centering\arraybackslash}p{1.3cm}}
+\caption{Requisitos funcionais e situação final.}\label{tab:rf}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Situação final} & \textbf{Issue} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Situação final} & \textbf{Issue} \\
+\midrule\endhead
+RF01 & Navegação pelo labirinto & Atendido no 4 × 4: corridas de 21,8 a 31,2 s (5.4). Os labirintos 8 × 4 e 12 × 4 não foram construídos & \#3 \\
+RF02 & Reconhecimento de ambiente & Atendido com 3 VL53L0X e MPU-6050, no lugar do LiDAR (5.6) & \#5 \\
+RF03 & Construção do mapa & Atendido: mapa montado durante a corrida e exibido no \textit{dashboard} (5.6) & \#6 \\
+RF04 & Armazenamento do mapa & Atendido: mapa em memória e mapa final enviado ao banco & \#7 \\
+RF05 & Localização do robô & Atendido: odometria pelos \textit{encoders} e rumo pela IMU (5.4, 5.7) & \#8 \\
+RF06 & Percurso do robô & Atendido: trajeto ao vivo e com reprodução no histórico (5.5, 5.9) & \#9 \\
+RF07 & Detecção do objetivo & Atendido: parada na célula objetivo e registro ``desafio cumprido'' (5.4) & \#10 \\
+RF08 & Telemetria em tempo real & Atendido (5.5) & \#11 \\
+RF09 & Armazenamento em banco & Atendido no Supabase (5.5) & \#12 \\
+RF10 & Consulta de todos os labirintos & Atendido (5.9) & \#13 \\
+RF11 & Condições do solo & Testado no robô simulado; sem ensaio físico com irregularidades & \#14 \\
+RF12 & Tratamento de colisões & Atendido: 36 paradas diante da parede, nenhuma encostando (5.11) & \#15 \\
+RF13 & Calibração de \textit{hardware} & Atendido: rotina de calibração dos ToF e do giroscópio antes da largada & \#16 \\
+RF14 & \textit{Dashboard} de telemetria & Atendido, exceto o consumo de bateria, exibido como ``sem medida'' (INA226 desconectado) & \#17 \\
+RF15 & Gestão de corridas & Atendido: identificador único e filtro por tipo de labirinto & \#18 \\
+RF16 & Estabilização da telemetria & Atendido: \textit{buffer} de 600 amostras, sem perda nem duplicata após queda de rede (5.2) & \#28 \\
+RF17 & Recuperação de impacto & Parcial: recua e retoma com o mapa preservado, mas 5 corridas terminaram com o robô preso em quinas (5.11) & \#29 \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{>{\centering\arraybackslash}p{1.3cm} p{3.7cm} p{6.4cm} >{\centering\arraybackslash}p{1.3cm}}
+\caption{Requisitos não funcionais e situação final.}\label{tab:rnf}\\
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Situação final} & \textbf{Issue} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{Situação final} & \textbf{Issue} \\
+\midrule\endhead
+RNF01 & Dimensão máxima (16,5 cm) & Atendido: 120 mm de comprimento e 108,7 mm de largura (1.8) & \#19 \\
+RNF02 & Locomoção proibida & Atendido: só rodas & \#20 \\
+RNF03 & Tempo limite de 10 min & Atendido: corridas de 21,8 a 31,2 s (5.4) & \#21 \\
+RNF04 & Autonomia para 3 labirintos & Atendido em bancada: 34 min 49 s a 0,90 A, contra 30 min exigidos (2.4) & \#22 \\
+RNF05 & Latência da telemetria (2 s) & Atendido no trecho robô--banco: 98,8\% das 2029 amostras abaixo de 2 s; trecho banco--tela não medido (5.12) & \#23 \\
+RNF06 & Resistência mecânica & Atendido, com ressalva no encaixe da chave geral (1.23) & \#24 \\
+RNF07 & Autonomia do sistema & Atendido: largada pelo \textit{dashboard} e nenhum toque durante a corrida (5.8) & \#25 \\
+RNF08 & Inicialização de \textit{hardware} em 1 s & Rotina implementada; medição no robô em andamento & \#26 \\
+RNF09 & Inicialização de \textit{software} em 2 s & Medição no robô em andamento & \#27 \\
+\bottomrule
+\end{longtable}
+}
 
 \section{Justificativa}
 
-% Escreva aqui.
+O projeto responde ao tema da disciplina e integra, num prazo de um semestre, todas as etapas de desenvolvimento de um produto de engenharia. A escolha de componentes comerciais de baixo custo (ESP32, VL53L0X, N20, MP1584EN) e de serviços gratuitos para a telemetria (Supabase e GitHub Pages) mantém o custo baixo e torna o produto reproduzível por outras equipes, enquanto a telemetria permite avaliar o comportamento do robô durante a corrida, e não só o tempo final.
 
 \section{Indicadores}
 
-% Escreva aqui.
+\begin{enumerate}
+  \item Tempo até o objetivo no labirinto 4 × 4: 21,8 a 31,2 s.
+  \item Corridas concluídas com ``desafio cumprido'' no histórico do \textit{dashboard}: 6 registradas na documentação de testes.
+  \item Latência da telemetria: mediana de 0,09 s e P95 de 0,56 s no trecho robô--banco.
+  \item Autonomia da bateria em bancada: 34 min 49 s a 0,90 A.
+  \item Testes automatizados na versão final: 847 do \textit{firmware}, 145 do \textit{backend}, 187 do \textit{frontend} e 73 dos \textit{scripts} de bancada.
+  \item Cobertura de código: acima de 80\% nas três camadas, exigida pela integração contínua.
+  \item Uso de memória do \textit{firmware}: 36,1\% da RAM e 81,7\% da Flash.
+  \item Dimensões do robô: 120 × 108,7 × 81,2 mm, dentro do limite de 165 mm.
+\end{enumerate}
 
 \section{Aprovações}
 
-% Escreva aqui.
+\vspace{1cm}
+\assinatura{\textbf{Prof. Dr. Hilmer Rodrigues Neri} \\ Orientador}
+\assinatura{\textbf{Ana Carolina Fialho} \\ Gerente geral do projeto}
