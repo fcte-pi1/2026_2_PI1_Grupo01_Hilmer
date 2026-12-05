@@ -1,0 +1,68 @@
+\begin{landscape}
+
+\chapter{Orçamento}
+\label{cap:orcamento}
+
+O orçamento foi estimado em duas etapas. O TAP previu R\$ 780,00 em materiais, ou R\$ 924,00 com contingência. O plano de custos detalhado, feito depois, chegou a R\$ 1.220,51 em materiais e equipamentos e a R\$ 95.628,60 em mão de obra, calculada pelo custo da hora do estudante da UnB (R\$ 59,03) e pelas 1.620 horas da equipe (Tabela~\ref{tab:orc-geral}). A coluna ``Realizado'' vem do Splitwise da equipe, onde foram lançadas as compras divididas entre os integrantes: 28 despesas entre 15/10 e 23/11/2026, somando R\$ 1.082,62, cerca de R\$ 60 por integrante. Os itens comprados fora dessa divisão não aparecem no Splitwise e ficaram sem valor realizado. \textcolor{red}{Conferir se a bateria, o carregador, o \textit{driver}, o LiDAR, a MPU-6050 e a impressão 3D foram comprados à parte ou já eram de integrantes.}
+
+\begin{table}[H]
+\centering
+\caption{Orçamento geral.}
+\label{tab:orc-geral}
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{Geral} & \textbf{Previsto (R\$)} & \textbf{Realizado (R\$)} \\ \hline
+Componentes embarcados do robô (BOM) & 623,41 & 402,03 \\ \hline
+Consumíveis de montagem & 128,17 & 103,38 \\ \hline
+Ferramentas e instrumentação & 468,93 & --- \\ \hline
+Soldagem & --- & 250,00 \\ \hline
+Labirinto de testes (MDF, cola, tinta e verniz) & --- & 327,21 \\ \hline
+\textbf{Subtotal de materiais} & \textbf{1.220,51} & \textbf{1.082,62} \\ \hline
+Mão de obra (1.620 horas-aluno) & 95.628,60 & 95.628,60 \\ \hline
+\textbf{Total} & \textbf{96.849,11} & \textbf{96.711,22} \\ \hline
+\end{tabular}
+\end{table}
+
+{\small
+\begin{longtable}{|p{6.2cm}|p{3.6cm}|r|r|p{4.6cm}|}
+\caption{Orçamento por aquisição. Realizado: despesas lançadas no Splitwise da equipe; ``---'' indica item sem lançamento.}\label{tab:orc-itens}\\ \hline
+\textbf{Item} & \textbf{Tipo} & \textbf{Previsto (R\$)} & \textbf{Realizado (R\$)} & \textbf{Situação no produto final} \\ \hline\endfirsthead
+\hline \textbf{Item} & \textbf{Tipo} & \textbf{Previsto (R\$)} & \textbf{Realizado (R\$)} & \textbf{Situação no produto final} \\ \hline\endhead
+Bateria 2S & Componente elétrico & 45,00 & --- & Trocada por LiPo 2S \\ \hline
+Chave de potência & Componente elétrico & 9,40 & 3,89 & Usada (chave mini on-on) \\ \hline
+Conversores \textit{buck} 6 V, 5 V e 3,3 V & Componente elétrico & 53,58 & 27,78 & Usados (3 MP1584EN) \\ \hline
+Carregador 2S & Componente elétrico & 49,99 & --- & iMAX B6 V3 \\ \hline
+Placa de desenvolvimento & Componente eletrônico & 58,13 & 69,90 & ESP32 DevKit V1 de 38 pinos (uma placa substituída) \\ \hline
+Driver de motores & Componente eletrônico & 19,00 & --- & DRV8833 \\ \hline
+Motores DC com \textit{encoder} e rodas & Componente eletrônico & 39,31 & 28,22 & N20 6 V 300 rpm \\ \hline
+Suportes de motor (2) & Matéria-prima & 12,90 & --- & Substituídos por suportes impressos \\ \hline
+Sensor LiDAR & Componente eletrônico & 64,59 & --- & Comprado e não usado \\ \hline
+Sensores VL53L0X (3) e IMU MPU-6050 & Componente eletrônico & --- & 18,50 & Usados; no Splitwise só consta um VL53L0X \\ \hline
+Sensor INA226 & Componente eletrônico & --- & 24,56 & Comprado; desconectado na versão final \\ \hline
+Capacitores, resistores e barras de pinos & Componente eletrônico & 71,51 & 90,20 & Usados \\ \hline
+Placas perfuradas, PCB e \textit{protoboard} & Componente eletrônico & --- & 51,04 & Usadas na montagem da eletrônica \\ \hline
+Chassi (impressão 3D em PETG) & Matéria-prima & 200,00 & --- & Usado \\ \hline
+Espaçadores do robô & Matéria-prima & --- & 36,16 & Usados (4 entre a base e o 2º andar) \\ \hline
+Esferas deslizantes (2) & Componente mecânico & --- & 51,78 & Usadas \\ \hline
+Consumíveis (\textit{jumpers}, termorretrátil, abraçadeiras, pasta térmica e cabos) & Consumível & 128,17 & 103,38 & Usados \\ \hline
+Soldagem & Serviço/consumível & --- & 250,00 & Lançada em duas despesas (R\$ 100,00 e R\$ 150,00) \\ \hline
+Labirinto: MDF, cola, tinta, verniz e materiais de pintura & Matéria-prima & --- & 327,21 & Usado (não constava no plano) \\ \hline
+\textbf{Total} & & \textbf{751,58} & \textbf{1.082,62} & \\ \hline
+\end{longtable}
+}
+
+\begin{table}[H]
+\centering
+\caption{Justificativas para itens trocados após a aquisição.}
+\label{tab:orc-trocas}
+\begin{tabular}{|p{5cm}|p{15cm}|} \hline
+\textbf{Item} & \textbf{Justificativa} \\ \hline
+LiDAR ST-L50B2 & Abandonado por massa, complexidade de integração e altura do robô; substituído por 3 VL53L0X e uma MPU-6050 (revisão 2.0 do \textit{hardware}, 21/10/2026). \\ \hline
+ESP32-C3 & Trocada pela ESP32 DevKit V1 (10/11/2026), com mais pinos e periféricos para os sensores, \textit{encoders} e driver. \\ \hline
+Bateria Li-ion 2S & Trocada por LiPo 2S, mais leve, com alta taxa de descarga e procedimento de recarga balanceada. \\ \hline
+ESP32 DevKit V1 & Uma placa foi substituída depois que um pino queimou com o robô montado; a causa segue como hipótese. \\ \hline
+INA226 e fusível PPTC & Previstos no esquemático, não usados na PCB final. \\ \hline
+\end{tabular}
+\end{table}
+
+\end{landscape}
